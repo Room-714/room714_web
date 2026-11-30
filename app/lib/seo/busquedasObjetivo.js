@@ -24,16 +24,22 @@ export const BUSQUEDAS_OBJETIVO = {
     "business case de un producto digital",
     "roadmap de producto digital: cómo hacerlo",
   ],
-  // Diseño y experiencia de cliente.
+  // Diseño y experiencia de cliente. Lista renovada el 2026-11-30: las ocho
+  // de octubre ya tenían post y el cron se quedó sin artículo (PR #109). Cada
+  // una se comprobó contra el blog con /api/admin/generate-draft en preview.
+  // Primero las que apoyan la página Producto para tus clientes (alta,
+  // contratación y área de cliente); la multimarca, la última, porque es la
+  // más cercana al post de sistema de diseño del 2026-12-01.
   C2: [
-    "cómo medir la experiencia de cliente en un producto digital",
-    "diferencia entre diseño de producto y diseño UX",
-    "métricas de experiencia de usuario en productos digitales",
-    "cómo mejorar la experiencia de cliente en una app",
-    "customer journey de un producto digital",
-    "investigación de usuarios para productos digitales",
-    "experiencia de empleado en herramientas internas",
-    "sistema de diseño: cuándo merece la pena",
+    "cómo reducir el abandono en el alta de clientes",
+    "diseño del área de cliente: qué debe tener",
+    "autoservicio digital para clientes: cómo diseñarlo",
+    "cómo diseñar formularios que los clientes completan",
+    "IA en la experiencia de cliente: dónde aporta y dónde no",
+    "test de usabilidad: cómo hacerlo con usuarios reales",
+    "UX writing: cómo escribir los textos de un producto digital",
+    "accesibilidad digital: qué exige la ley europea a tu producto",
+    "sistema de diseño multimarca",
   ],
   // Desarrollo.
   C3: [
