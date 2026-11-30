@@ -653,6 +653,94 @@
         "Saying yes to everything. If the problem isn't a product problem, we'll tell you in the first session."
       ]
     },
+    "fases": {
+      "title": "Digital product design and development",
+      "lead": "The method plays out in three service phases. You don't need to go through all three: some projects start with an idea, others with a product that already earns money and loses customers. What doesn't change is that design, technology and business are decided at the same table, with customer experience as the yardstick.",
+      "labels": {
+        "hacemos": "What we do",
+        "entregamos": "What we deliver"
+      },
+      "items": [
+        {
+          "cluster": "C1",
+          "title": "Ideation and discovery",
+          "hacemos": "Before designing a single screen, we find out whether the idea solves a problem someone would pay to have solved. We talk to real users, look at the business behind it and separate what needs validating from what is already known. If the idea can't survive that conversation, it is better to know now than after building it.",
+          "entregamos": "Value proposition, user personas and customer journey, the scope of the first product worth building and a prioritised plan with an estimate.",
+          "enlace": "What digital product discovery is"
+        },
+        {
+          "cluster": "C2",
+          "title": "Product design and customer experience",
+          "hacemos": "We redesign the flows your customers use to sign up, get started, operate and come back: onboarding, activation, customer area, app. We start from the real flow (analytics, sessions, customer support and internal process) and remove steps, decisions and fields until the customer knows what to do on the first screen.",
+          "entregamos": "A diagnosis of the flow, the target metric agreed at the start, flows and screens decided with the architecture in view and, when there are several brands, a design system that supports all of them.",
+          "enlace": "How to measure customer experience in a digital product"
+        },
+        {
+          "cluster": "C3",
+          "title": "Product software development",
+          "hacemos": "We build the product your customers use and the one your team uses: front end, back end and integrations with what you already have, without \"rebuild everything\" as a condition. We go into production in the first weeks, in increments, alongside your current systems and without stopping operations.",
+          "entregamos": "Software in production, separate environments, continuous integration and end-to-end and regression tests. The code is yours: if another team takes it over tomorrow, they can.",
+          "enlace": "The phases of digital product development"
+        }
+      ]
+    },
+    "resultados": {
+      "title": "Results",
+      "lead": "Real cases, kept anonymous by agreement with each client. The figures are the ones we have published for each case.",
+      "items": [
+        {
+          "sector": "Telecoms · bundle activation",
+          "cifra": "+45%",
+          "texto": "successfully completed activations after redesigning purchase and activation around the type of customer, and 12% more ARPU by making it easier to add services.",
+          "ruta": "casos"
+        },
+        {
+          "sector": "Wealth management · digital onboarding",
+          "cifra": "weeks → 48 h",
+          "texto": "to open an account, with biometrics (e-KYC) and advanced digital signatures in a 100% online flow. Onboarding completion rose by 41%.",
+          "ruta": "casos"
+        },
+        {
+          "sector": "B2B2C platform · activation",
+          "cifra": "×2.3",
+          "texto": "activations of a service users received for free and didn't use, over 50% more platform usage and a back-end API ten times smaller.",
+          "ruta": "activacionCanonico"
+        },
+        {
+          "sector": "Regulated B2B SaaS · customer self-service",
+          "cifra": "10 → 1",
+          "texto": "support interventions per task, and a data model that went from over two hundred tables to fewer than twenty. In two years the company went from an almost zero operating margin to a double-digit one.",
+          "ruta": "saasAutogestion"
+        }
+      ],
+      "verCaso": "See case",
+      "verCasos": "See cases"
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "items": [
+        {
+          "q": "How much does a digital product project cost?",
+          "a": "It depends on where you are and what needs solving: validating an idea doesn't cost the same as redesigning sign-up for a product with thousands of customers or modernising the system your team uses. We don't work with hourly rates or fixed packages. In the diagnostic session we give you a rough investment range and, if we carry on, a prioritised plan with an estimate per phase, so you decide with the cost in front of you."
+        },
+        {
+          "q": "How long does a digital product project take?",
+          "a": "The scope sets it, not a template. What is the same in every project is the way we work: in increments, with software in production from the first weeks instead of waiting for a big final launch. Every delivery moves the metric we agreed or explains why not, and we carry on for as long as we add value."
+        },
+        {
+          "q": "Do you work remotely?",
+          "a": "Yes. We are based in Madrid and work remotely with the client's team, using the tools they already use. What matters is not where we are, but that product, design and technology decisions are made together and with the people who know the business."
+        },
+        {
+          "q": "What is the diagnostic session?",
+          "a": "A free half hour to understand what is going on with your digital product. It is not a sales meeting: it is the first half hour of work. You tell us what product you have, what isn't performing and what you have tried; we ask the uncomfortable questions about product, technology and business, and tell you what we think is going on and what we would do first. If we are not the right team for your case, we say so."
+        },
+        {
+          "q": "How do I book the diagnostic session?",
+          "a": "From the \"Let's talk\" page: three questions about what the product is, what isn't working and how to reach you. A person replies, not a form, within 24 working hours, and we set a time. You take away a preliminary diagnosis, the first steps we recommend and a rough estimate, whether you work with us or not."
+        }
+      ]
+    },
     "cta": "Tell us about your case",
     "seo": {
       "title": "How we work: a digital product studio in Madrid | Room 714",

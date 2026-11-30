@@ -65,6 +65,10 @@ export async function POST(request) {
       chosenIdea,
       trending,
       recentPosts,
+      slugsPropios: {
+        es: post.translations.find((t) => t.lang === "es")?.slug,
+        en: post.translations.find((t) => t.lang === "en")?.slug,
+      },
     });
 
     const datePrefix = new Date().toISOString().split("T")[0];

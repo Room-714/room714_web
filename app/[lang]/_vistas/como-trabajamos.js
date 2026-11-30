@@ -1,6 +1,7 @@
 import { getDictionary } from "@/app/dictionaries";
 import Image from "next/image";
-import { Phone } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Phone } from "lucide-react";
 import Navbar from "@/app/components/Navbar";
 import PrimaryButton from "@/app/components/PrimaryButton";
 import RulesSlider from "@/app/components/RulesSlider";
@@ -9,7 +10,9 @@ import { SITE_URL, buildAlternates, langPaths } from "@/app/lib/seo/urls";
 import { socialMeta } from "@/app/lib/seo/social";
 import { path, pathsOf } from "@/app/lib/routes.mjs";
 import { LINKEDIN_FOUNDER, withUtm } from "@/app/lib/links";
-import { AIRE_TRAS_BOTON, CANAL } from "@/app/lib/layout";
+import { AIRE_TRAS_BOTON, CANAL, FILETE, TARJETA } from "@/app/lib/layout";
+import { faqSchema, jsonLdGraph, serviceSchema } from "@/app/lib/seo/schema";
+import { CLUSTERS, pillarHref } from "@/app/lib/seo/clusters";
 
 export async function generateMetadata({ params }) {
   const { lang = "en" } = await params;
@@ -35,9 +38,42 @@ export default async function ComoTrabajamosPage({ params }) {
   const dict = await getDictionary(lang);
   const t = dict.about;
   const rules = getRules(dict);
+  const url = `${SITE_URL}${path("comoTrabajamos", lang)}`;
+
+  // Service (el servicio completo, con sus tres fases como catálogo) y
+  // FAQPage, con el mismo texto que se pinta abajo.
+  const servicio = serviceSchema({
+    clave: "comoTrabajamos",
+    lang,
+    url,
+    description: t.seo.description,
+  });
+  const jsonLd = jsonLdGraph(
+    servicio && {
+      ...servicio,
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: t.fases.title,
+        itemListElement: t.fases.items.map((fase) => ({
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: fase.title,
+            serviceType: CLUSTERS[fase.cluster].topic[lang],
+            description: fase.hacemos,
+          },
+        })),
+      },
+    },
+    faqSchema({ url, items: t.faq.items }),
+  );
 
   return (
     <div className="bg-white flex flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       {/* Blanco, no rojo: el rojo asomaba por las esquinas redondeadas de
           las secciones de abajo y dejaba dos piquitos en cada una. */}
       <Navbar dict={dict} isDark={false} />
@@ -97,6 +133,101 @@ export default async function ComoTrabajamosPage({ params }) {
                     </strong>{" "}
                     {paso.body}
                   </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Diseño y desarrollo de producto digital: las tres fases de
+            servicio, que son los tres clusters del posicionamiento. Cada una
+            enlaza a su post principal (PILLAR_POSTS en clusters.js). Tarjeta
+            con filete rojo, como las cifras de los casos. */}
+        <section className={`w-full bg-white ${CANAL} pb-16`}>
+          <div className="w-full">
+            <h2 className="font-title font-black text-2xl md:text-4xl lg:text-5xl text-black mb-6 leading-tight">
+              {t.fases.title}
+            </h2>
+            <p className="font-body text-lg md:text-xl lg:text-2xl text-gray-700 leading-normal mb-10">
+              {t.fases.lead}
+            </p>
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              {t.fases.items.map((fase, index) => (
+                <article key={fase.cluster} className={`${TARJETA} flex flex-col`}>
+                  <div className={FILETE} />
+                  <div className="px-6 py-8 flex flex-col h-full">
+                    <span className="font-hand text-xl md:text-2xl text-red-500 leading-[1.45] mb-2">
+                      {`0${index + 1}`}
+                    </span>
+                    <h3 className="font-title font-black text-xl md:text-2xl lg:text-3xl text-black leading-tight mb-6">
+                      {fase.title}
+                    </h3>
+                    <p className="font-hand text-lg md:text-xl text-red-500 leading-[1.45] mb-1">
+                      {t.fases.labels.hacemos}
+                    </p>
+                    <p className="font-body text-base md:text-lg text-gray-700 leading-normal mb-5">
+                      {fase.hacemos}
+                    </p>
+                    <p className="font-hand text-lg md:text-xl text-red-500 leading-[1.45] mb-1">
+                      {t.fases.labels.entregamos}
+                    </p>
+                    <p className="font-body text-base md:text-lg text-gray-700 leading-normal mb-8">
+                      {fase.entregamos}
+                    </p>
+                    <Link
+                      href={pillarHref(fase.cluster, lang)}
+                      className="group mt-auto inline-flex items-start gap-2 font-body font-bold text-base md:text-lg text-black hover:text-red-500 transition-colors"
+                    >
+                      <span>{fase.enlace}</span>
+                      <ArrowRight
+                        size={20}
+                        strokeWidth={2.5}
+                        className="shrink-0 mt-1 transform group-hover:translate-x-1 transition-transform"
+                      />
+                    </Link>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Resultados: solo casos y cifras ya publicados en la web (casos y
+            "otros proyectos" de Producto para tus clientes). */}
+        <section className={`w-full bg-white ${CANAL} pb-24`}>
+          <div className="w-full">
+            <h2 className="font-title font-black text-2xl md:text-4xl lg:text-5xl text-black mb-6 leading-tight">
+              {t.resultados.title}
+            </h2>
+            <p className="font-body text-lg md:text-xl lg:text-2xl text-gray-700 leading-normal mb-10">
+              {t.resultados.lead}
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {t.resultados.items.map((r) => (
+                <div key={r.sector} className={`${TARJETA} flex flex-col`}>
+                  <div className={FILETE} />
+                  <div className="px-6 py-8 flex flex-col h-full">
+                    <p className="font-body text-sm md:text-base text-gray-500 leading-snug mb-4">
+                      {r.sector}
+                    </p>
+                    <p className="font-hand font-black text-red-500 text-2xl md:text-3xl lg:text-4xl mb-4">
+                      {r.cifra}
+                    </p>
+                    <p className="font-body text-base md:text-lg text-gray-700 leading-normal mb-6">
+                      {r.texto}
+                    </p>
+                    <Link
+                      href={path(r.ruta, lang)}
+                      className="group mt-auto inline-flex items-center gap-2 font-body font-bold text-base md:text-lg text-black hover:text-red-500 transition-colors"
+                    >
+                      {r.ruta === "casos" ? t.resultados.verCasos : t.resultados.verCaso}
+                      <ArrowRight
+                        size={20}
+                        strokeWidth={2.5}
+                        className="transform group-hover:translate-x-1 transition-transform"
+                      />
+                    </Link>
+                  </div>
                 </div>
               ))}
             </div>
@@ -182,13 +313,31 @@ export default async function ComoTrabajamosPage({ params }) {
           <RulesSlider rules={rules} />
         </section>
 
-        {/* Lo que no hacemos. En blanco y redondeada arriba, como la roja:
+        {/* Preguntas frecuentes y lo que no hacemos. En blanco y redondeada arriba, como la roja:
             las dos son tarjetas apiladas. Cierra la página, así que el botón
             va dentro y ya no hace falta una sección aparte para él. */}
         <section
           className={`w-full bg-white rounded-t-[50px] -mt-10 relative z-20 ${CANAL} pt-16`}
         >
           <div className="w-full">
+            {/* Preguntas frecuentes. El texto es el mismo que va en el
+                FAQPage del JSON-LD de arriba. */}
+            <h2 className="font-title font-black text-2xl md:text-4xl lg:text-5xl text-black mb-10 leading-tight">
+              {t.faq.title}
+            </h2>
+            <div className="flex flex-col gap-8 mb-16">
+              {t.faq.items.map((item) => (
+                <div key={item.q}>
+                  <h3 className="font-title font-bold text-xl md:text-2xl lg:text-3xl text-black leading-tight mb-3">
+                    {item.q}
+                  </h3>
+                  <p className="font-body text-base md:text-lg lg:text-xl text-gray-700 leading-normal">
+                    {item.a}
+                  </p>
+                </div>
+              ))}
+            </div>
+
             <h2 className="font-title font-black text-2xl md:text-4xl lg:text-5xl text-black mb-10 leading-tight">
               {t.noHacemos.title}
             </h2>

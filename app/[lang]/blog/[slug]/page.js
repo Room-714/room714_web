@@ -12,7 +12,12 @@ import {
   breadcrumbSchema,
   jsonLdGraph,
 } from "@/app/lib/seo/schema";
-import { CLUSTERS, clusterOfContent } from "@/app/lib/seo/clusters";
+import {
+  CLUSTERS,
+  clusterOfContent,
+  pillarForRelated,
+  relatedConPilar,
+} from "@/app/lib/seo/clusters";
 import { LINKEDIN_FOUNDER, withUtm } from "@/app/lib/links";
 import { prisma } from "@/app/lib/prisma";
 import { ArrowLeft } from "lucide-react";
@@ -159,6 +164,13 @@ export default async function PostPage({ params }) {
             .slice(0, fillNeeded),
         ]
       : sameCategory;
+  // El post principal del cluster siempre, y delante (salvo en él mismo).
+  // Sale de `allPosts`, que ya está cargado: ninguna consulta más.
+  const relatedFinal = relatedConPilar(
+    relatedArticles,
+    pillarForRelated({ cluster, slug: post.slug, lang, posts: others }),
+    RELATED_LIMIT,
+  );
 
   return (
     <main className="flex flex-col bg-white">
@@ -296,7 +308,7 @@ export default async function PostPage({ params }) {
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-            {relatedArticles.map((article, index) => (
+            {relatedFinal.map((article, index) => (
               <div
                 key={article.id}
                 className={`

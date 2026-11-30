@@ -4,11 +4,17 @@ import {
   CASES,
   CLUSTERS,
   CLUSTERS_POSICIONAMIENTO,
+  FALLBACK_ABOUT_SENTENCE,
   FALLBACK_LINK_SENTENCE,
+  FALLBACK_PILLAR_SENTENCE,
   RESERVED_QUERIES,
+  aboutAnchorFor,
+  aboutHref,
   caseHrefs,
   clusterForCategory,
   clusterHref,
+  pillarHref,
+  pillarSlug,
   reservedQueriesIn,
 } from "../seo/clusters";
 import { respondeABusqueda } from "../seo/busquedasObjetivo";
@@ -142,13 +148,19 @@ export const META_DESCRIPTION_MAX = 155;
  * deja de ser una sugerencia; con `targetQuery` la búsqueda objetivo también.
  * Exportada solo para poder probarla.
  */
-export function buildSeoBlock(category, { cluster, targetQuery } = {}) {
+export function buildSeoBlock(category, { cluster, targetQuery, anchorSeed } = {}) {
   const suggested = cluster ?? clusterForCategory(category);
+  // El anclaje sugerido para Cómo trabajamos cambia de un día a otro para que
+  // los posts no repitan todos el mismo texto de enlace.
+  const semilla = anchorSeed ?? `${targetQuery ?? category}-${new Date().toISOString().slice(0, 10)}`;
+  const anclaEs = aboutAnchorFor(semilla, "es");
+  const anclaEn = aboutAnchorFor(semilla, "en");
   const clusters = CLUSTERS_POSICIONAMIENTO.map((key) => [key, CLUSTERS[key]])
     .map(
       ([key, c]) =>
         `- **${key}** — ${c.name.es}${key === suggested ? (cluster ? " ← CLUSTER DEL DÍA" : " ← SUGERIDO para hoy") : ""}\n` +
         `  - Página del cluster: ES \`${clusterHref(key, "es")}\` · EN \`${clusterHref(key, "en")}\`\n` +
+        `  - Post principal del cluster: ES \`${pillarHref(key, "es")}\` · EN \`${pillarHref(key, "en")}\`\n` +
         `  - Búsquedas libres para posts: ES ${c.postQueries.es.map((q) => `"${q}"`).join(", ")} · EN ${c.postQueries.en.map((q) => `"${q}"`).join(", ")}`,
     )
     .join("\n");
@@ -185,6 +197,9 @@ ${
 - \`title_es\`/\`title_en\` orientados a esa búsqueda, sin perder el tono punzante de la guía.
 - \`meta_title_es\`/\`meta_title_en\` de MÁXIMO ${META_TITLE_MAX} caracteres y \`meta_description_es\`/\`meta_description_en\` de 120-${META_DESCRIPTION_MAX}.
 - Exactamente UN enlace por idioma a la página del cluster elegido, con su URL literal, dentro de un <p> (normalmente en el cierre), con anclaje natural.
+- Exactamente UN enlace por idioma al **post principal del cluster elegido**, con su URL literal, dentro de un <p> del cuerpo (no en el cierre), donde el lector quiera profundizar. Anclaje descriptivo de lo que va a encontrar, no "aquí" ni "este artículo".
+- Exactamente UN enlace por idioma a **Cómo trabajamos** (ES \`${aboutHref("es")}\` · EN \`${aboutHref("en")}\`), dentro de un <p>, con anclaje natural. Anclaje sugerido para hoy: ES "${anclaEs}" · EN "${anclaEn}" (puedes declinarlo o ajustarlo para que encaje en la frase, pero no uses el mismo texto que en el enlace a la página del cluster).
+- Los tres enlaces van a URLs distintas y en párrafos distintos; ninguno se repite.
 - Ángulo: la experiencia de cliente primero.`;
 }
 
@@ -392,6 +407,37 @@ function keepFirstLinkTo(html, href) {
   );
 }
 
+/** Convierte en texto todos los enlaces a `href`. */
+function unlinkAll(html, href) {
+  return html.replace(new RegExp(`<a\\s+href="${escapeRe(href)}"[^>]*>([^<]*)<\\/a>`, "g"), "$1");
+}
+
+/**
+ * Añade `sentenceHtml` al último párrafo antes del segundo <h2> (el cuerpo,
+ * no el cierre); si no lo hay, al último párrafo.
+ */
+function appendToBodyParagraph(html, sentenceHtml) {
+  const h2s = [...html.matchAll(/<h2[\s>]/g)];
+  const corte = h2s[1]?.index ?? -1;
+  const i = corte > 0 ? html.lastIndexOf("</p>", corte) : -1;
+  if (i === -1) return appendToLastParagraph(html, sentenceHtml);
+  return `${html.slice(0, i).replace(/\s+$/, "")} ${sentenceHtml}${html.slice(i)}`;
+}
+
+/**
+ * Si el post principal de un cluster se puede enlazar desde un post: existe
+ * un principal para el cluster, no es el propio post y, con `corpus`
+ * (duplicados.js, ya cargado por el orquestador: sin consultas nuevas), sigue
+ * publicado y visible. Sin corpus no hay con qué comprobarlo y se da por
+ * bueno el slug de PILLAR_POSTS.
+ */
+export function pilarEnlazable(cluster, lang, { corpus, slugPropio, ahora = new Date() } = {}) {
+  const slug = pillarSlug(cluster, lang);
+  if (!slug || slug === slugPropio) return false;
+  if (!corpus) return true;
+  return corpus.some((p) => p[lang]?.slug === slug && p.published && new Date(p.date) <= ahora);
+}
+
 /** Añade `sentenceHtml` al final del último párrafo. */
 function appendToLastParagraph(html, sentenceHtml) {
   const i = html.lastIndexOf("</p>");
@@ -472,7 +518,7 @@ export async function reescribirDescripcion({ client, texto, busqueda, lang, max
  * corregir sin reescribir el post y deja el resto en `seo.warnings`, que
  * sale en el resultado de la generación para la revisión manual.
  */
-function applySeoRules(data, category, { cluster: clusterDelDia, targetQuery } = {}) {
+function applySeoRules(data, category, { cluster: clusterDelDia, targetQuery, pilares = {} } = {}) {
   const warnings = [];
   // Las descripciones que se pasaron de largo, enteras, para que
   // generateViaCreateBlogPostTool intente reescribirlas en vez de recortarlas.
@@ -501,7 +547,47 @@ function applySeoRules(data, category, { cluster: clusterDelDia, targetQuery } =
       warnings.push(`${lang}: ${count} enlaces a ${href}; se deja el primero`);
       data[key] = keepFirstLinkTo(data[key], href);
     }
-    const cases = caseHrefs(lang).filter((h) => data[key].includes(`href="${h}"`));
+
+    // Post principal del cluster: uno, salvo que no se pueda enlazar (no
+    // publicado o es el propio post); entonces ninguno.
+    const pilar = pillarHref(cluster, lang);
+    if (pilar) {
+      const enlazable = pilares[lang] ?? true;
+      const n = (data[key].match(new RegExp(`href="${escapeRe(pilar)}"`, "g")) || []).length;
+      if (!enlazable) {
+        if (n > 0) {
+          warnings.push(`${lang}: el post principal ${pilar} no se puede enlazar (no publicado o es este post); se quita`);
+          data[key] = unlinkAll(data[key], pilar);
+        }
+      } else if (n === 0) {
+        warnings.push(`${lang}: sin enlace al post principal ${pilar}; se añade la frase de respaldo`);
+        const sentence = FALLBACK_PILLAR_SENTENCE[cluster][lang].replace(
+          /\[\[(.+?)\]\]/,
+          `<a href="${pilar}">$1</a>`,
+        );
+        data[key] = appendToBodyParagraph(data[key], sentence);
+      } else if (n > 1) {
+        warnings.push(`${lang}: ${n} enlaces a ${pilar}; se deja el primero`);
+        data[key] = keepFirstLinkTo(data[key], pilar);
+      }
+    }
+
+    // Cómo trabajamos: exactamente uno.
+    const about = aboutHref(lang);
+    const nAbout = (data[key].match(new RegExp(`href="${escapeRe(about)}"`, "g")) || []).length;
+    if (nAbout === 0) {
+      warnings.push(`${lang}: sin enlace a ${about}; se añade la frase de respaldo`);
+      const ancla = aboutAnchorFor(data[`slug_${lang}`] || data[`title_${lang}`], lang);
+      const sentence = FALLBACK_ABOUT_SENTENCE[lang]
+        .replace("{anchor}", ancla)
+        .replace(/\[\[(.+?)\]\]/, `<a href="${about}">$1</a>`);
+      data[key] = appendToLastParagraph(data[key], sentence);
+    } else if (nAbout > 1) {
+      warnings.push(`${lang}: ${nAbout} enlaces a ${about}; se deja el primero`);
+      data[key] = keepFirstLinkTo(data[key], about);
+    }
+
+    const cases =caseHrefs(lang).filter((h) => data[key].includes(`href="${h}"`));
     for (const extra of cases.slice(1)) {
       warnings.push(`${lang}: más de un caso enlazado; se quita ${extra}`);
       data[key] = data[key].replace(
@@ -570,7 +656,10 @@ function countInternalLinks(html, lang) {
 }
 
 // Exportada solo para poder probarla.
-export function validateGenerated(data, { recentPosts = [], category, cluster: clusterDelDia, targetQuery } = {}) {
+export function validateGenerated(
+  data,
+  { recentPosts = [], category, cluster: clusterDelDia, targetQuery, corpus, slugsPropios = {} } = {},
+) {
   const required = [
     "title_es",
     "title_en",
@@ -614,7 +703,23 @@ export function validateGenerated(data, { recentPosts = [], category, cluster: c
   // su cluster y los casos. Un cluster inválido lo corrige applySeoRules.
   const cluster =
     clusterDelDia ?? (CLUSTERS_POSICIONAMIENTO.includes(data.cluster) ? data.cluster : clusterForCategory(category));
-  const allowed = (lang) => new Set([clusterHref(cluster, lang), ...caseHrefs(lang)]);
+  // Además, Cómo trabajamos y el post principal del cluster. El principal
+  // pasa siempre el saneado: si no se puede enlazar (no publicado o es el
+  // propio post), lo quita applySeoRules dejando aviso.
+  const pilares = {};
+  for (const lang of ["es", "en"]) {
+    pilares[lang] = pilarEnlazable(cluster, lang, {
+      corpus,
+      slugPropio: slugsPropios[lang] ?? data[`slug_${lang}`],
+    });
+  }
+  const allowed = (lang) =>
+    new Set([
+      clusterHref(cluster, lang),
+      aboutHref(lang),
+      ...(pillarHref(cluster, lang) ? [pillarHref(cluster, lang)] : []),
+      ...caseHrefs(lang),
+    ]);
   data.content_es = sanitizeInvalidLinks(data.content_es, validSlugsEs, "es", allowed("es"));
   data.content_en = sanitizeInvalidLinks(data.content_en, validSlugsEn, "en", allowed("en"));
   data.internalLinks = {
@@ -622,7 +727,7 @@ export function validateGenerated(data, { recentPosts = [], category, cluster: c
     en: countInternalLinks(data.content_en, "en"),
   };
 
-  return applySeoRules(data, category, { cluster: clusterDelDia, targetQuery });
+  return applySeoRules(data, category, { cluster: clusterDelDia, targetQuery, pilares });
 }
 
 function buildUserPromptFromIdea({ category, chosenIdea, trending, recentPosts }) {
@@ -740,6 +845,7 @@ async function generateViaCreateBlogPostTool({
   cluster,
   targetQuery,
   corpus,
+  slugsPropios,
   reloj = crearReloj(),
 }) {
   const client = getAnthropicClient();
@@ -811,7 +917,7 @@ async function generateViaCreateBlogPostTool({
     }
 
     try {
-      const validated = validateGenerated(toolUse.input, { recentPosts, category, cluster, targetQuery });
+      const validated = validateGenerated(toolUse.input, { recentPosts, category, cluster, targetQuery, corpus, slugsPropios });
       await reescribirDescripcionesLargas(validated, client);
       comprobarMetasUnicas(validated, corpus);
       return {
@@ -873,6 +979,9 @@ export async function generatePostFromIdea({
   chosenIdea,
   trending,
   recentPosts,
+  // Slugs actuales del post que se regenera: no se enlaza a sí mismo si es
+  // el post principal de su cluster.
+  slugsPropios,
 }) {
   const userPrompt = buildUserPromptFromIdea({
     category,
@@ -880,7 +989,7 @@ export async function generatePostFromIdea({
     trending,
     recentPosts,
   });
-  return generateViaCreateBlogPostTool({ userPrompt, recentPosts, category });
+  return generateViaCreateBlogPostTool({ userPrompt, recentPosts, category, slugsPropios });
 }
 
 /* ─── Tomas de LinkedIn ──────────────────────────────────────────────────────

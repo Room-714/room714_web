@@ -132,6 +132,119 @@ export function caseHrefs(lang) {
   return CASES.map((c) => path(c.key, lang));
 }
 
+/**
+ * El post principal de cada cluster (slug por idioma). Los posts nuevos lo
+ * enlazan en el cuerpo, el bloque "Artículos relacionados" lo muestra siempre
+ * y la página Cómo trabajamos enlaza a los tres. IA no tiene. Si se
+ * despublica o cambia de slug, cambia aquí: el generador comprueba contra el
+ * corpus que siga publicado antes de enlazarlo.
+ */
+export const PILLAR_POSTS = {
+  C1: { es: "que-es-el-discovery-de-producto-digital", en: "what-is-digital-product-discovery" },
+  C2: {
+    es: "como-medir-la-experiencia-de-cliente-en-un-producto-digital",
+    en: "how-to-measure-customer-experience-digital-product",
+  },
+  C3: { es: "fases-del-desarrollo-de-un-producto-digital", en: "phases-of-digital-product-development" },
+};
+
+export function pillarSlug(cluster, lang) {
+  return PILLAR_POSTS[cluster]?.[lang] ?? null;
+}
+
+/** URL relativa del post principal de un cluster: "/es/blog/…". */
+export function pillarHref(cluster, lang) {
+  const slug = pillarSlug(cluster, lang);
+  return slug ? `/${lang}/blog/${slug}` : null;
+}
+
+/** URL relativa de Cómo trabajamos, a la que enlaza cada post nuevo. */
+export function aboutHref(lang) {
+  return path("comoTrabajamos", lang);
+}
+
+/**
+ * Anclajes del enlace a Cómo trabajamos. Se reparten entre posts (uno por
+ * post, elegido por su slug) para que no todos los enlaces lleven el mismo
+ * texto. Sin "empresa de producto digital": esa búsqueda es de la home
+ * (seo/posicionamiento.md).
+ */
+export const ABOUT_ANCHORS = {
+  es: [
+    "diseño y desarrollo de producto digital",
+    "estudio de producto digital",
+    "cómo trabajamos",
+    "nuestro método de trabajo",
+  ],
+  en: [
+    "digital product design and development",
+    "digital product studio",
+    "how we work",
+    "our way of working",
+  ],
+};
+
+/**
+ * Frases de respaldo para el post generado que llegue sin alguno de los dos
+ * enlaces. `[[…]]` marca el anclaje; en la de Cómo trabajamos, `{anchor}` se
+ * sustituye por uno de ABOUT_ANCHORS.
+ */
+export const FALLBACK_PILLAR_SENTENCE = {
+  C1: {
+    es: "Si quieres el proceso completo, aquí explicamos [[qué es el discovery de producto digital]].",
+    en: "For the full process, here is [[what digital product discovery is]].",
+  },
+  C2: {
+    es: "Para ponerle números, aquí contamos [[cómo medir la experiencia de cliente en un producto digital]].",
+    en: "To put numbers on it, here is [[how to measure customer experience in a digital product]].",
+  },
+  C3: {
+    es: "Para verlo en contexto, aquí repasamos [[las fases del desarrollo de un producto digital]].",
+    en: "To see it in context, here we go through [[the phases of digital product development]].",
+  },
+};
+
+export const FALLBACK_ABOUT_SENTENCE = {
+  es: "Así lo abordamos en Room 714: [[{anchor}]].",
+  en: "This is how we approach it at Room 714: [[{anchor}]].",
+};
+
+/** Índice estable a partir de un texto (el slug del post): mismo post, mismo anclaje. */
+export function indiceEstable(texto, n) {
+  let h = 0;
+  for (const ch of String(texto || "")) h = (h * 31 + ch.codePointAt(0)) >>> 0;
+  return n > 0 ? h % n : 0;
+}
+
+/** El anclaje sugerido para el enlace a Cómo trabajamos de un post. */
+export function aboutAnchorFor(semilla, lang) {
+  const lista = ABOUT_ANCHORS[lang] || ABOUT_ANCHORS.es;
+  return lista[indiceEstable(semilla, lista.length)];
+}
+
+/**
+ * El post principal que debe aparecer en "Artículos relacionados": el del
+ * cluster del post, salvo que sea él mismo, buscado en la lista de posts que
+ * la página ya ha cargado (sin consultas nuevas). null si no toca o si el
+ * principal no está publicado.
+ */
+export function pillarForRelated({ cluster, slug, lang, posts }) {
+  const pilar = pillarSlug(cluster, lang);
+  if (!pilar || pilar === slug) return null;
+  return (posts || []).find((p) => p.slug === pilar) ?? null;
+}
+
+/**
+ * Los relacionados con el post principal del cluster delante. Si ya estaba
+ * entre ellos se mueve al principio; si no, entra y sale el último, para que
+ * el bloque mantenga su tamaño y el principal se vea también en móvil.
+ */
+export function relatedConPilar(relacionados, pilar, limite = relacionados.length) {
+  if (!pilar) return relacionados;
+  const resto = relacionados.filter((p) => p.id !== pilar.id);
+  return [pilar, ...resto].slice(0, Math.max(limite, 1));
+}
+
 /** Los tres clusters del posicionamiento. IA se queda solo para los posts que ya lo tenían. */
 export const CLUSTERS_POSICIONAMIENTO = ["C1", "C2", "C3"];
 
