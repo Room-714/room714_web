@@ -37,18 +37,21 @@ const PLAN_TOOL = {
         enum: [...CLUSTERS_POSICIONAMIENTO, SIN_CLUSTER],
         description: `Cluster del tema. ${SIN_CLUSTER} si no encaja con claridad en ninguno.`,
       },
-      duplicado_de: {
-        type: "integer",
-        description:
-          "Número (de la lista de posts existentes) del post que ya cubre este tema: misma pregunta o misma tesis central, aunque cambien las palabras o el enfoque. 0 si ninguno lo cubre.",
-      },
+      // motivo va ANTES que duplicado_de: el modelo rellena los campos en
+      // orden, y con duplicado_de primero se comprometía con un número y
+      // luego escribía en motivo que "no es un duplicado real" (30-11-2026).
       motivo: {
         type: "string",
         description:
-          "Una frase: por qué es duplicado, o por qué no encaja en ningún cluster. Nombra los posts por su título, nunca por su número de la lista (el panel no lo enseña). Vacío si nada de eso.",
+          "Una o dos frases: si algún post existente ya cubre este tema, cuál y por qué; si no encaja en ningún cluster, por qué. Nombra los posts por su título, nunca por su número de la lista (el panel no lo enseña). Vacío si nada de eso.",
+      },
+      duplicado_de: {
+        type: "integer",
+        description:
+          "Número (de la lista de posts existentes) del post que ya cubre este tema: misma pregunta o misma tesis central, aunque cambien las palabras o el enfoque. 0 si ninguno lo cubre. Tiene que ser coherente con motivo: si motivo concluye que no es duplicado, 0.",
       },
     },
-    required: ["tema_es", "tema_en", "angulo_es", "cluster", "duplicado_de", "motivo"],
+    required: ["tema_es", "tema_en", "angulo_es", "cluster", "motivo", "duplicado_de"],
   },
 };
 

@@ -28,11 +28,14 @@ export async function GET(request) {
 
   try {
     // Sin nadie delante que elija: si el tema del día duplica un post, se
-    // descarta y se prueba otro una vez. Si también duplica, no se genera
-    // (el briefing de las 08:50 avisa de que no hay artículo).
+    // descarta y se prueba otro (hasta INTENTOS_CRON). Si todos duplican, no
+    // se genera (el briefing de las 08:50 avisa de que no hay artículo).
     const result = await generateDraftForToday({ alDuplicar: "otroAngulo" });
 
     if (result.skipped) {
+      // Sin esto el log solo enseñaba el primer descarte, nunca por qué se
+      // quedó el día sin artículo.
+      console.warn(`cron/generate: generación saltada. ${result.reason}`);
       return NextResponse.json({
         message: "Generación saltada",
         reason: result.reason,
