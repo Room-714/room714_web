@@ -3,6 +3,7 @@
 Fuente de verdad para todo lo que Google lee de room714.com y para todo lo que se publique a partir de ahora: metadatos de las páginas, JSON-LD, posts existentes y generación automática de posts. Si algo de lo que se publique contradice este documento, se corrige el contenido, no el documento (salvo decisión explícita).
 
 *Versión 1 · aprobada el 2026-09-25.*
+*Versión 1.1 · 2026-11-30: post principal de cada cluster, Cómo trabajamos como página de apoyo de "diseño y desarrollo de producto digital" y enlaces de los posts a Cómo trabajamos (PR #111).*
 
 ## 1. Posicionamiento
 
@@ -10,6 +11,7 @@ Fuente de verdad para todo lo que Google lee de room714.com y para todo lo que s
 
 - **Comprador:** CEO/DG de pyme con producto digital, CTO, directores de producto o digital, y startups/scale-ups. Sobre todo, **dueños de un producto existente que no rinde**.
 - **Conversión:** sesión de diagnóstico gratuita — `/es/hablemos` · `/en/lets-talk`.
+- **Modalidad:** base en Madrid; trabajamos en remoto con el equipo del cliente.
 - **Idiomas:** ES y EN, con la misma estrategia (cada búsqueda EN es la equivalente de la ES).
 - **Clientes y casos:** siempre anónimos. Nunca un nombre de cliente, ni en páginas ni en posts.
 
@@ -25,6 +27,25 @@ Fuente de verdad para todo lo que Google lee de room714.com y para todo lo que s
 - **El cluster no se guarda en la BD** (decisión del plan: no se cambia la arquitectura de datos). Se deriva de la categoría con la tabla de arriba y se usa en la generación de posts y en la clasificación de los existentes. Si en el futuro se quiere medir por cluster en el admin, haría falta un campo nuevo.
 - **La correspondencia categoría → cluster es un punto de partida, no una regla rígida**: un post TECH sobre la experiencia del usuario final puede ser del cluster 2. La clasificación de los posts existentes (paso 3) se hace post a post.
 - **Un post de IA** enlaza a la página de IA *solo* si su tema central es llevar IA al producto; si la IA es un ejemplo dentro de otro tema, enlaza a la página de su cluster.
+
+### 2.1 Post principal de cada cluster (desde el 2026-11-30)
+
+| Cluster | Post principal (ES · EN) |
+|---|---|
+| 1 | `/es/blog/que-es-el-discovery-de-producto-digital` · `/en/blog/what-is-digital-product-discovery` |
+| 2 | `/es/blog/como-medir-la-experiencia-de-cliente-en-un-producto-digital` · `/en/blog/how-to-measure-customer-experience-digital-product` |
+| 3 | `/es/blog/fases-del-desarrollo-de-un-producto-digital` · `/en/blog/phases-of-digital-product-development` |
+
+El cluster de IA no tiene post principal. En código: `PILLAR_POSTS` en `app/lib/seo/clusters.js`.
+
+**Enlaces de cada post nuevo** (los exige y valida el generador). Exactamente uno de cada, sin repetir:
+1. A la página de su cluster (tabla de arriba), normalmente en el cierre.
+2. Al post principal de su cluster, en el cuerpo. Nunca desde el propio post principal, y solo si sigue publicado.
+3. A Cómo trabajamos (`/es/como-trabajamos` · `/en/how-we-work`), con el texto del enlace variado: "diseño y desarrollo de producto digital", "estudio de producto digital", "cómo trabajamos", "nuestro método de trabajo" (y sus equivalentes en EN). Nunca "empresa de producto digital", que es de la home.
+
+**"Artículos relacionados"** muestra siempre en primer lugar el post principal del cluster del post (también en los posts antiguos), salvo en el propio post principal. El texto de los posts publicados no se toca.
+
+**Cómo trabajamos** enlaza a los tres posts principales desde su sección "Diseño y desarrollo de producto digital", una fase de servicio por cluster.
 
 ## 3. Búsquedas objetivo
 
@@ -69,7 +90,7 @@ Sin datos de volumen (no se inventan). Son candidatas razonables por intención 
 | Búsqueda fija (ES / EN) | Página asignada | Por qué esta página |
 |---|---|---|
 | empresa de producto digital / digital product company | **Home** | Es la búsqueda de marca-categoría: quien la hace busca *quién* hace producto digital, y la home es la respuesta completa (qué hacemos, para quién, casos, diagnóstico). Pedido explícito del encargo. |
-| diseño y desarrollo de producto digital / digital product design and development | **Home** | Es la definición completa del servicio (diseño + desarrollo), que solo la home cubre entera; las páginas de servicio cubren cada una una parte. Pedido explícito del encargo. |
+| diseño y desarrollo de producto digital / digital product design and development | **Home** (apoyo: **Cómo trabajamos**) | Es la definición completa del servicio (diseño + desarrollo), que solo la home cubre entera; las páginas de servicio cubren cada una una parte. Pedido explícito del encargo. Desde el 2026-11-30, Cómo trabajamos la refuerza: la lleva como título de sección (H2) con las tres fases del servicio y recibe enlaces de los posts con ese texto. No la lleva en su title ni en su H1, que siguen siendo de "estudio de producto digital". |
 | estudio de producto digital Madrid / digital product studio | **Cómo trabajamos** | Intención de "quién es y cómo trabaja el estudio": equipo senior, método, fundador, Madrid. Es la página de identidad, y así la home no carga con una tercera búsqueda. En EN la búsqueda fija no lleva ciudad; el title y la description sí dicen Madrid. |
 | desarrollo de producto digital / digital product development | **Empezar de cero** | Es la única página cuyo contenido es el desarrollo de un producto de principio a fin ("de idea a producto digital en producción"). |
 | diseño de producto digital / digital product design | **Producto para tus clientes** | La página trata de diseñar (rediseñar) el producto que usa el cliente final, medido en conversión y abandono: es diseño de producto digital en su sentido más buscado. |
@@ -79,6 +100,7 @@ Sin datos de volumen (no se inventan). Son candidatas razonables por intención 
 - Ninguna otra página ni ningún post lleva en su title una búsqueda fija asignada a otra página.
 - Las páginas de caso no persiguen búsquedas fijas: viven de su long tail y enlazan a su página de servicio.
 - **Riesgo conocido de canibalización:** "diseño y desarrollo de producto digital" (home), "desarrollo de producto digital" (Empezar de cero) y "diseño de producto digital" (Producto para tus clientes) comparten palabras. Mientras no exista la página pilar (sección 6), Google puede preferir la home para las tres. Lo mitigan títulos que no se pisan (tabla de abajo) y enlaces internos coherentes: los posts enlazan a la página del cluster, no a la home. Hay que vigilarlo en Search Console (qué URL sale para cada búsqueda).
+- **Riesgo añadido el 2026-11-30:** con la sección de Cómo trabajamos y los enlaces de los posts, Google puede elegir Cómo trabajamos en lugar de la home para "diseño y desarrollo de producto digital". Es aceptable mientras alguna de las dos salga. Si se reparten las impresiones sin que ninguna suba, hay que decidir: o la búsqueda pasa a Cómo trabajamos (y entonces sale del title de la home), o se quita ese texto de los enlaces de los posts (`ABOUT_ANCHORS` en `app/lib/seo/clusters.js`).
 
 ## 5. Metadatos propuestos
 
@@ -120,5 +142,5 @@ Sin datos de volumen (no se inventan). Son candidatas razonables por intención 
 
 - **URL propuesta:** `/es/producto-digital` · `/en/digital-product`
 - **Búsqueda objetivo:** "producto digital" / "digital product" (y, como secundaria, "qué es un producto digital" / "what is a digital product").
-- **Encaje:** sería el centro del que cuelgan los tres clusters; al crearla, las páginas de servicio y los posts enlazarían a ella además de a su página de cluster, y habría que revisar la asignación de la sección 4 (sobre todo "diseño y desarrollo de producto digital").
+- **Encaje:** sería el centro del que cuelgan los tres clusters; al crearla, las páginas de servicio y los posts enlazarían a ella además de a su página de cluster, y habría que revisar la asignación de la sección 4 (sobre todo "diseño y desarrollo de producto digital", que hoy comparten la home y Cómo trabajamos) y los posts principales de la sección 2.1.
 - **No se crea ahora.** Requiere contenido nuevo y una entrada en el mapa de rutas (`app/lib/routes.mjs`).
