@@ -84,6 +84,11 @@ const SERVICES = {
     es: "Desarrollo de producto digital desde la idea",
     en: "Digital product development from the idea",
   },
+  // Cómo trabajamos: el servicio completo, en sus tres fases.
+  comoTrabajamos: {
+    es: "Diseño y desarrollo de producto digital",
+    en: "Digital product design and development",
+  },
   // Landing de campaña, solo en castellano y solo para España.
   incorporarIa: {
     es: "Consultoría para incorporar la IA en la empresa",
@@ -110,6 +115,23 @@ export function serviceSchema({ clave, lang, url, description }) {
     ...(SERVICES[clave].areaServed
       ? { areaServed: SERVICES[clave].areaServed }
       : {}),
+  };
+}
+
+/**
+ * Preguntas frecuentes. `items`: [{ q, a }] con el mismo texto que se pinta
+ * en la página (Google exige que el contenido marcado sea visible).
+ */
+export function faqSchema({ url, items }) {
+  if (!items?.length) return null;
+  return {
+    "@type": "FAQPage",
+    "@id": `${url}#faq`,
+    mainEntity: items.map(({ q, a }) => ({
+      "@type": "Question",
+      name: q,
+      acceptedAnswer: { "@type": "Answer", text: a },
+    })),
   };
 }
 

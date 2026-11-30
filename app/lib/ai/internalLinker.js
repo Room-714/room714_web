@@ -154,6 +154,15 @@ Llama a select_outbound_links con tus selecciones.`;
       skipped.push({ slug_es: cand.slug_es, why: "destino duplicado" });
       continue;
     }
+    // El generador ya pudo enlazarlo (p. ej. el post principal del cluster):
+    // un segundo enlace al mismo destino no aporta y repite.
+    if (
+      es.includes(`href="/es/blog/${cand.slug_es}"`) ||
+      en.includes(`href="/en/blog/${cand.slug_en}"`)
+    ) {
+      skipped.push({ slug_es: cand.slug_es, why: "ya enlazado en el post" });
+      continue;
+    }
 
     const esRes = insertLinkAroundPhrase({
       html: es,

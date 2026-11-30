@@ -659,6 +659,94 @@
         "Decir que sí a todo. Si el problema no es de producto, te lo diremos en la primera sesión."
       ]
     },
+    "fases": {
+      "title": "Diseño y desarrollo de producto digital",
+      "lead": "El método se aplica en tres fases de servicio. No hace falta pasar por las tres: hay proyectos que empiezan con una idea y otros con un producto que ya factura y pierde clientes. Lo que no cambia es que diseño, tecnología y negocio se deciden en la misma mesa, con la experiencia de cliente como medida.",
+      "labels": {
+        "hacemos": "Qué hacemos",
+        "entregamos": "Qué entregamos"
+      },
+      "items": [
+        {
+          "cluster": "C1",
+          "title": "Ideación y discovery",
+          "hacemos": "Antes de diseñar una pantalla, averiguamos si la idea resuelve un problema por el que alguien pagaría. Hablamos con usuarios reales, revisamos el negocio que hay detrás y separamos lo que hay que validar de lo que ya se sabe. Si la idea no aguanta esa conversación, es mejor saberlo ahora que después de construir.",
+          "entregamos": "Propuesta de valor, user personas y customer journey, el alcance del primer producto que merece la pena construir y un plan priorizado con estimación.",
+          "enlace": "Qué es el discovery de producto digital"
+        },
+        {
+          "cluster": "C2",
+          "title": "Diseño de producto y experiencia de cliente",
+          "hacemos": "Rediseñamos los flujos que tus clientes usan para contratar, darse de alta, operar y volver: onboarding, activación, área de cliente, app. Partimos del flujo real (analítica, sesiones, atención al cliente y proceso interno) y quitamos pasos, decisiones y campos hasta que el cliente sabe qué hacer en la primera pantalla.",
+          "entregamos": "Diagnóstico del flujo, la métrica objetivo acordada desde el principio, flujos y pantallas decididos con la arquitectura delante y, cuando hay varias marcas, un sistema de diseño que las sostiene a todas.",
+          "enlace": "Cómo medir la experiencia de cliente en un producto digital"
+        },
+        {
+          "cluster": "C3",
+          "title": "Desarrollo de software de producto",
+          "hacemos": "Construimos el producto que usan tus clientes y el que usa tu equipo: front, back e integraciones con lo que ya tienes, sin «rehacer todo» como condición. Ponemos en producción desde las primeras semanas, por entregas, conviviendo con los sistemas actuales y sin parar la operación.",
+          "entregamos": "Software en producción, entornos separados, integración continua y pruebas end-to-end y de regresión. El código es tuyo: si mañana lo lleva otro equipo, podrá hacerlo.",
+          "enlace": "Las fases del desarrollo de un producto digital"
+        }
+      ]
+    },
+    "resultados": {
+      "title": "Resultados",
+      "lead": "Casos reales, anónimos por acuerdo con cada cliente. Las cifras son las que hemos publicado en cada caso.",
+      "items": [
+        {
+          "sector": "Telecomunicaciones · activación de paquetes",
+          "cifra": "+45 %",
+          "texto": "activaciones completadas con éxito tras rediseñar la compra y la activación desde el tipo de cliente, y un 12 % más de ARPU al facilitar la contratación de servicios adicionales.",
+          "ruta": "casos"
+        },
+        {
+          "sector": "Gestión de patrimonios · onboarding digital",
+          "cifra": "de semanas a 48 h",
+          "texto": "para abrir una cuenta, con biometría (e-KYC) y firma digital avanzada en un flujo 100 % online. La tasa de finalización del alta subió un 41 %.",
+          "ruta": "casos"
+        },
+        {
+          "sector": "Plataforma B2B2C · activación",
+          "cifra": "×2,3",
+          "texto": "activaciones de un servicio que los usuarios recibían gratis y no usaban, más de un 50 % más de uso de la plataforma y una API del backend diez veces más pequeña.",
+          "ruta": "activacionCanonico"
+        },
+        {
+          "sector": "SaaS B2B regulado · autogestión del cliente",
+          "cifra": "10 → 1",
+          "texto": "intervenciones de soporte por gestión, y un modelo de datos que pasó de más de doscientas tablas a menos de veinte. En dos años, la empresa pasó de un margen operativo casi nulo a uno de dos dígitos.",
+          "ruta": "saasAutogestion"
+        }
+      ],
+      "verCaso": "Ver caso",
+      "verCasos": "Ver casos"
+    },
+    "faq": {
+      "title": "Preguntas frecuentes",
+      "items": [
+        {
+          "q": "¿Cuánto cuesta un proyecto de producto digital?",
+          "a": "Depende de dónde estés y de qué haya que resolver: no cuesta lo mismo validar una idea que rediseñar el alta de un producto con miles de clientes o modernizar el sistema que usa tu equipo. No trabajamos con tarifas por horas ni con paquetes cerrados. En la sesión de diagnóstico te damos un rango de inversión orientativo y, si seguimos, un plan priorizado con estimación por fases, para que decidas con el coste delante."
+        },
+        {
+          "q": "¿Cuánto dura un proyecto de producto digital?",
+          "a": "Lo marca el alcance, no una plantilla. Lo que sí es igual en todos es la forma: trabajamos por entregas y ponemos software en producción desde las primeras semanas, en lugar de esperar a un lanzamiento final. Cada entrega mueve la métrica que acordamos o explica por qué no, y seguimos mientras aportemos."
+        },
+        {
+          "q": "¿Trabajáis en remoto?",
+          "a": "Sí. Tenemos base en Madrid y trabajamos en remoto con el equipo del cliente, con las herramientas que ya use. Lo que importa no es dónde estemos, sino que las decisiones de producto, diseño y tecnología se tomen juntas y con las personas que conocen el negocio."
+        },
+        {
+          "q": "¿Qué es la sesión de diagnóstico?",
+          "a": "Media hora gratuita para entender qué le pasa a tu producto digital. No es una reunión comercial: es la primera media hora de trabajo. Nos cuentas qué producto tienes, qué no rinde y qué has intentado; hacemos las preguntas incómodas sobre producto, tecnología y negocio, y te decimos qué creemos que pasa y qué haríamos primero. Si no somos el equipo adecuado para tu caso, te lo decimos."
+        },
+        {
+          "q": "¿Cómo pido la sesión de diagnóstico?",
+          "a": "Desde la página «Hablemos»: tres preguntas sobre qué producto es, qué no está funcionando y cómo contactarte. Te responde una persona, no un formulario, en 24 horas laborables, y fijamos la hora. Te llevas un diagnóstico preliminar, los primeros pasos que recomendamos y una estimación orientativa, lo hagas con nosotros o no."
+        }
+      ]
+    },
     "cta": "Cuéntanos tu caso",
     "seo": {
       "title": "Estudio de producto digital en Madrid | Room 714",
