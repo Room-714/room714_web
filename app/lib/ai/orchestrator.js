@@ -82,6 +82,34 @@ export function decidirDuplicado(plan, corpus, ahora = new Date()) {
 }
 
 /**
+ * La primera búsqueda objetivo del cluster que no esté descartada ni la tumbe
+ * ya la comprobación léxica, o null si no queda ninguna. elegirBusqueda solo
+ * da una búsqueda por cubierta si algún título contiene TODAS sus palabras;
+ * decidirDuplicado es más estricta, así que el cron elegía búsquedas que luego
+ * rechazaba: el 30 de noviembre de 2026 gastó sus dos intentos en dos de ellas
+ * y no publicó. Las que caen aquí se añaden a `rechazados` (y llegan al
+ * planificador como temas descartados). Pura y exportada para probarla.
+ */
+export function elegirBusquedaLibre(cluster, existentes, corpus, rechazados, lista = BUSQUEDAS_OBJETIVO) {
+  for (;;) {
+    const objetivo = elegirBusqueda(cluster, existentes, lista, rechazados);
+    if (!objetivo) return null;
+    const parecido = buscarParecidos({ es: objetivo.busqueda }, corpus)[0];
+    if (!parecido) return objetivo;
+    console.warn(
+      `generateDraftForToday: la búsqueda "${objetivo.busqueda}" ya la cubre el post ${parecido.post.id}; se salta`,
+    );
+    rechazados.push(objetivo.busqueda);
+  }
+}
+
+/** Intentos de planificación del cron cuando el tema sale duplicado o de otro cluster. */
+export const INTENTOS_CRON = 4;
+
+/** Por debajo de este tope de planificación no se empieza otro intento. */
+const MIN_PLANIFICADOR_MS = 15_000;
+
+/**
  * Categoría con la que se guarda un post de `cluster`. El cluster no tiene
  * columna propia (seo/posicionamiento.md): queda en el enlace a la página del
  * cluster y en la categoría, así que las dos tienen que coincidir. Si la
@@ -156,15 +184,15 @@ export async function generateDraftForToday({
   // Las tendencias son HTTP externo, no BD. Con un tema pedido a mano no hacen falta.
   const trending = temaManual ? [] : await getCrossSourceTrending(category);
 
-  // Planificar → comprobar → (en el cron) un intento más con otro tema.
+  // Planificar → comprobar → (en el cron) más intentos con otros temas.
   const rechazados = [...evitar];
-  const intentos = alDuplicar === "otroAngulo" ? 2 : 1;
+  const intentos = alDuplicar === "otroAngulo" ? INTENTOS_CRON : 1;
   let objetivo = null;
   let plan;
   for (let intento = 1; ; intento += 1) {
     // La primera búsqueda del cluster que ningún post existente cubre. Si no
     // queda ninguna, el planificador propone tema y el correo lo avisa.
-    objetivo = dia ? elegirBusqueda(dia.cluster, existentes, BUSQUEDAS_OBJETIVO, rechazados) : null;
+    objetivo = dia ? elegirBusquedaLibre(dia.cluster, existentes, corpus, rechazados) : null;
     const temaFijo = temaManual ?? objetivo?.busqueda ?? null;
 
     plan = await planificarTema({
@@ -186,7 +214,10 @@ export async function generateDraftForToday({
       !duplicado && dia && !objetivo && plan.cluster && plan.cluster !== dia.cluster;
     if (!duplicado && !fueraDeCluster) break;
 
-    if (intento >= intentos) {
+    // Otro intento solo si queda tiempo para planificar y, después, generar.
+    const sinTiempo =
+      intento < intentos && reloj.tope(MAX_PLANIFICADOR_MS, RESERVA_TRAS_GENERAR_MS + 60_000) < MIN_PLANIFICADOR_MS;
+    if (intento >= intentos || sinTiempo) {
       if (fueraDeCluster) {
         return {
           skipped: true,

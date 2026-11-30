@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { buildTakeRows, categoriaParaCluster, decidirDuplicado } from "./orchestrator";
-import { agruparFilas } from "./duplicados";
+import { buildTakeRows, categoriaParaCluster, decidirDuplicado, elegirBusquedaLibre } from "./orchestrator";
+import { agruparFilas, titulosExistentes } from "./duplicados";
 import { variantScheduleFor } from "@/app/lib/time/linkedinSchedule";
 
 const AHORA = new Date("2026-11-05T12:00:00Z");
@@ -116,5 +116,40 @@ describe("buildTakeRows", () => {
       images: ["https://blob/1.jpg"],
     });
     expect(rows[0].crossNote).toBeNull();
+  });
+});
+
+describe("elegirBusquedaLibre", () => {
+  // El caso del 30-11-2026: elegirBusqueda daba la búsqueda de métricas por
+  // libre (ningún título dice "usuario") y la comprobación léxica la tumbaba.
+  const corpus = agruparFilas([
+    {
+      id: 157,
+      date: "2026-11-12T06:30:00Z",
+      createdAt: "2026-11-12T05:00:00Z",
+      category: "UX",
+      published: true,
+      lang: "es",
+      slug: "como-medir-la-experiencia-de-cliente-en-un-producto-digital",
+      title: "Cómo Medir la Experiencia de Cliente en un Producto Digital: Las Métricas que Importan",
+      metaTitle: null,
+      metaDescription: null,
+      tags: [],
+    },
+  ]);
+  const lista = {
+    C2: ["métricas de experiencia de usuario en productos digitales", "sistema de diseño: cuándo merece la pena"],
+  };
+
+  it("salta la búsqueda que ya cubre un post y la apunta como rechazada", () => {
+    const rechazados = [];
+    const objetivo = elegirBusquedaLibre("C2", titulosExistentes(corpus, AHORA), corpus, rechazados, lista);
+    expect(objetivo).toMatchObject({ busqueda: "sistema de diseño: cuándo merece la pena", posicion: 2 });
+    expect(rechazados).toEqual(["métricas de experiencia de usuario en productos digitales"]);
+  });
+
+  it("devuelve null si no queda ninguna libre", () => {
+    const rechazados = ["sistema de diseño: cuándo merece la pena"];
+    expect(elegirBusquedaLibre("C2", titulosExistentes(corpus, AHORA), corpus, rechazados, lista)).toBeNull();
   });
 });
