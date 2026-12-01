@@ -132,6 +132,9 @@ export function construirPublicacionPerfil(post, texto) {
     canal: "personal",
     texto,
     post_id: post.id,
+    // Portada del artículo. La imagen de la toma es para la página de empresa,
+    // que el viernes puede publicar el mismo post: así no se repite foto.
+    image: post.image ?? null,
     // Solo para el registro del escenario: el texto NO lleva enlace.
     articulo: `${SITE}/es/blog/${post.translations[0].slug}`,
   };

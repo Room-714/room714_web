@@ -336,6 +336,8 @@ describe("perfil de José (martes y jueves 08:30)", () => {
     const payload = JSON.parse(init.body);
     expect(payload.canal).toBe("personal");
     expect(payload.post_id).toBe(2);
+    // La portada del artículo, no la imagen de la toma de empresa.
+    expect(payload.image).toBe("https://img/portada.jpg");
     expect(payload.texto).not.toMatch(/https?:|www\./);
     // A Make llega escapado al formato de LinkedIn: paréntesis con barra, # tal cual.
     expect(payload.texto).toContain("pide una sesión de diagnóstico \\(enlace en mi perfil\\).");
