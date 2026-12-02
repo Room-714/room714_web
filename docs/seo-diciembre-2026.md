@@ -79,7 +79,15 @@ Las fusiones y podas del blog no están en `next.config.mjs`: están en la tabla
 
 El fallo está en la página del post. Desde el 25/09, `generateMetadata` llama a `notFound()` si el slug no es un post publicado, y la consulta a `PostRedirect` solo estaba en el componente de la página. Next resuelve los dos a la vez: si el `notFound()` llega antes, una URL fusionada responde 404 en vez de redirigir. Es exactamente el tipo de URL antigua que Google vuelve a rastrear y anota como 404.
 
-Corregido en `app/[lang]/blog/[slug]/page.js`: `generateMetadata` consulta `PostRedirect` antes de declarar el 404. Solo añade una consulta en las URLs que no existen. No lo he podido probar contra una base de datos (la local apunta a producción): **tras desplegar, comprobar** con `curl -sI https://www.room714.com/es/blog/el-arte-de-decir-no` que responde 308 con `location: /es/blog/la-trampa-de-la-escucha-activa-feedback-vs-vision`.
+**Comprobado en producción el 02/12/2026** (antes del arreglo), con `/es/blog/el-arte-de-decir-no`: sin agente de usuario y con el de `Google-InspectionTool` responde 308 a `/es/blog/la-trampa-de-la-escucha-activa-feedback-vs-vision`; con el de Bingbot responde **404**. Bingbot está en la lista de bots a los que Next envía los metadatos de forma bloqueante, y ahí el `notFound()` de los metadatos gana a la redirección. El fallo es real y depende de quién pregunta.
+
+Corregido en `app/[lang]/blog/[slug]/page.js`: `generateMetadata` consulta `PostRedirect` antes de declarar el 404. Solo añade una consulta en las URLs que no existen. **Tras desplegar, comprobar** que los tres casos dan 308 (en PowerShell, `curl.exe`, no `curl`):
+
+```
+curl.exe -sI https://www.room714.com/es/blog/el-arte-de-decir-no
+curl.exe -sI -A "Mozilla/5.0 (compatible; Google-InspectionTool/1.0)" https://www.room714.com/es/blog/el-arte-de-decir-no
+curl.exe -sI -A "Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)" https://www.room714.com/es/blog/el-arte-de-decir-no
+```
 
 ### 2.3 Para completar las 20 con el export de Search Console
 
