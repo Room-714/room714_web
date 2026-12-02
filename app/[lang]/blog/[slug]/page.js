@@ -42,7 +42,14 @@ export async function generateMetadata({ params }) {
 
   // 404 real también desde los metadatos: devolver un title de "no
   // encontrado" dejaba la página en 200 con la canónica del layout.
-  if (!post) notFound();
+  // Pero antes, la redirección: metadatos y página se resuelven a la vez, y
+  // si este notFound() llega antes que el permanentRedirect de la página, una
+  // URL de PostRedirect (fusiones y podas) responde 404 en vez de redirigir.
+  // Solo cuesta una consulta en las URLs que no son un post publicado.
+  if (!post) {
+    await maybeRedirect(slug, lang);
+    notFound();
+  }
 
   const { title, content, image, alternateSlugs, metaDescription } = post;
   // Google corta el <title> hacia los 60 caracteres, sufijo incluido. El H1
