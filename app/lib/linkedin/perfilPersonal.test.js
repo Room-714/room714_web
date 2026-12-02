@@ -4,12 +4,14 @@ import {
   CIERRE,
   MAX_CARACTERES,
   MIN_CARACTERES,
+  buildAcortarPrompt,
   buildPerfilPrompt,
   buscarRepeticion,
   fraseInicial,
   generarTextoPerfil,
   incumplimientos,
   montarTextoPerfil,
+  recortarAlMaximo,
 } from "./perfilPersonal";
 
 // Un cuerpo de ~700 caracteres, como lo escribiría el modelo.
@@ -154,9 +156,14 @@ describe("generarTextoPerfil", () => {
     expect(client.messages.create.mock.calls[1][0].messages[0].content).toMatch(/frase inicial repite/);
   });
 
-  it("si tampoco vale el segundo intento, lanza un error con el motivo", async () => {
-    const client = clienteFalso(respuesta({ texto: "Corto." }), respuesta({ texto: "Corto también." }));
-    await expect(generarTextoPerfil({ post: POST, client })).rejects.toThrow(/2 intentos.*mínimo/);
+  it("si no vale ninguno de los tres intentos, lanza un error con el motivo", async () => {
+    const client = clienteFalso(
+      respuesta({ texto: "Corto." }),
+      respuesta({ texto: "Corto también." }),
+      respuesta({ texto: "Y corto." }),
+    );
+    await expect(generarTextoPerfil({ post: POST, client })).rejects.toThrow(/3 intentos.*mínimo/);
+    expect(client.messages.create).toHaveBeenCalledTimes(3);
   });
 
   it("si el modelo rechaza, lanza un error", async () => {
@@ -175,5 +182,99 @@ describe("generarTextoPerfil", () => {
     expect(prompt).toMatch(/Prohibido el contenido genérico sobre IA/);
     expect(prompt).toContain("«Primera frase usada.»");
     expect(prompt).toContain("Idea usada");
+  });
+
+  it("el prompt pide explícitamente como mucho 1.000 caracteres", () => {
+    expect(buildPerfilPrompt({ titulo: "T", contenidoHtml: "" })).toContain("máximo 1.000 caracteres");
+  });
+});
+
+/* ─── Textos demasiado largos (vista previa del 2/12/2026: 1.314 caracteres) ─ */
+
+// Cinco párrafos que, montados con el cierre y un hashtag, miden exactamente
+// 1.314 caracteres: lo que devolvió el modelo en la vista previa que falló.
+const PARRAFOS_LARGOS = [
+  "Una aseguradora perdía a la mitad de sus clientes en el alta digital.",
+  "El formulario pedía catorce datos antes de enseñar un solo precio y nadie en el equipo lo veía como un problema, porque cada campo tenía un dueño que lo defendía en su comité.",
+  "Lo que había detrás no era diseño: era que cada área había añadido su pregunta por si acaso, sin medir lo que costaba en abandonos ni quién la usaba después.",
+  "Quitamos todo lo que no hacía falta para dar un precio y dejamos el resto para cuando el cliente ya había decidido. Las altas completas subieron y el soporte dejó de recibir llamadas de gente atascada en el paso tres.",
+  "La lección no fue sobre formularios. Fue sobre quién decide qué se le pide al cliente y con qué dato se defiende cada pregunta, porque sin ese dato cualquier campo parece imprescindible y el coste lo paga siempre el que está al otro lado de la pantalla.",
+];
+const relleno = (n) => ` ${"Cada paso que se añade sin medirlo acaba pagándolo el cliente.".repeat(8)}`.slice(0, n);
+const cuerpoDe = (largoFinal) => {
+  const base = PARRAFOS_LARGOS.join("\n\n");
+  const sinRelleno = montarTextoPerfil({ texto: base, hashtags: ["ExperienciaDeCliente"] });
+  const falta = largoFinal - [...sinRelleno].length;
+  // El relleno va en el último párrafo y termina en punto: frases completas.
+  const parrafos = [...PARRAFOS_LARGOS];
+  if (falta > 0) parrafos[4] = `${parrafos[4]}${relleno(falta - 1)}.`;
+  return parrafos.join("\n\n");
+};
+const TEXTO_1314 = cuerpoDe(1314);
+const largoDe = (t) => [...t].length;
+
+describe("textos demasiado largos", () => {
+  it("el texto de prueba mide 1.314 caracteres y hoy no pasa", () => {
+    const final = montarTextoPerfil({ texto: TEXTO_1314, hashtags: ["ExperienciaDeCliente"] });
+    expect(largoDe(final)).toBe(1314);
+    expect(incumplimientos(final)).toEqual(["tiene 1314 caracteres y el máximo es 1200"]);
+  });
+
+  it("si se pasa, el segundo intento pide acortar ese mismo texto a 1.100, no uno nuevo", async () => {
+    const client = clienteFalso(
+      respuesta({ texto: TEXTO_1314 }),
+      respuesta({ texto: cuerpo() }),
+    );
+    const r = await generarTextoPerfil({ post: POST, client });
+    expect(r.intentos).toBe(2);
+    expect(r.recortado).toBe(false);
+    expect(r.texto.startsWith("Una aseguradora perdía")).toBe(true);
+
+    const segundo = client.messages.create.mock.calls[1][0].messages[0].content;
+    expect(segundo).toContain("tiene 1314 caracteres");
+    expect(segundo).toContain("1.100 caracteres como mucho");
+    expect(segundo).toContain(PARRAFOS_LARGOS[1]);
+    expect(segundo).toMatch(/Conserva el problema del cliente/);
+    expect(segundo).toMatch(/sesión de diagnóstico/);
+    expect(segundo).not.toContain("## Artículo");
+    // Suma el consumo de los dos intentos.
+    expect(r.usage).toEqual({ input_tokens: 20, output_tokens: 40 });
+  });
+
+  it("el prompt de acortar descuenta el cierre y los hashtags del cuerpo", () => {
+    const prompt = buildAcortarPrompt({ anterior: TEXTO_1314, hashtags: ["ExperienciaDeCliente"], largoActual: 1314 });
+    const fijo = largoDe(montarTextoPerfil({ texto: "", hashtags: ["ExperienciaDeCliente"] })) + 2;
+    expect(prompt).toContain(`como mucho ${1100 - fijo} caracteres`);
+  });
+
+  it("tres intentos y sigue largo: recorta por párrafos completos y conserva cierre y hashtags", async () => {
+    const client = clienteFalso(
+      respuesta({ texto: TEXTO_1314 }),
+      respuesta({ texto: TEXTO_1314 }),
+      respuesta({ texto: TEXTO_1314 }),
+    );
+    const r = await generarTextoPerfil({ post: POST, client });
+    expect(client.messages.create).toHaveBeenCalledTimes(3);
+    expect(r.recortado).toBe(true);
+    expect(largoDe(r.texto)).toBeLessThanOrEqual(MAX_CARACTERES);
+    expect(incumplimientos(r.texto)).toEqual([]);
+    expect(r.texto.endsWith(`${CIERRE}\n\n#ExperienciaDeCliente`)).toBe(true);
+    // Solo sobra el último párrafo: los cuatro primeros quedan enteros.
+    const cuerpoFinal = r.texto.split(`\n\n${CIERRE}`)[0];
+    expect(cuerpoFinal).toBe(PARRAFOS_LARGOS.slice(0, 4).join("\n\n"));
+  });
+
+  it("recortarAlMaximo no corta frases aunque el primer párrafo no quepa", () => {
+    const frase = "El alta pedía catorce datos antes de dar un precio. ";
+    const texto = frase.repeat(30).trim();
+    const final = recortarAlMaximo({ texto, hashtags: [] }, 600);
+    expect(largoDe(final)).toBeLessThanOrEqual(600);
+    expect(final.split(`\n\n${CIERRE}`)[0].endsWith("precio.")).toBe(true);
+    expect(final.endsWith(CIERRE)).toBe(true);
+  });
+
+  it("un texto que cabe no se toca", () => {
+    const final = recortarAlMaximo({ texto: cuerpo(), hashtags: ["UX"] });
+    expect(final).toBe(montarTextoPerfil({ texto: cuerpo(), hashtags: ["UX"] }));
   });
 });
