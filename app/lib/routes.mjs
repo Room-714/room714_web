@@ -127,6 +127,15 @@ export const RENOMBRADAS = [
   { de: "/en/careers/senior-ai-data-specialist", a: path("ofertaIaData", "en") },
   { de: "/es/careers/senior-ai-data-specialist", a: path("ofertaIaData", "es") },
   { de: "/en/careers/especialista-senior-ia-data", a: path("ofertaIaData", "en") },
+  // «Qué hacemos» se eliminó el 2026-09-04 (repetía un bloque de la portada).
+  // El commit anunciaba su 301 a la portada, pero nunca se añadió: estuvo un
+  // día en el sitemap y Google la registra como 404 (revisión SEO de
+  // noviembre de 2026). También sus cruces de idioma, que entonces resolvían
+  // por las guardas.
+  { de: "/es/que-hacemos", a: path("home", "es") },
+  { de: "/en/what-we-do", a: path("home", "en") },
+  { de: "/en/que-hacemos", a: path("home", "en") },
+  { de: "/es/what-we-do", a: path("home", "es") },
 ];
 
 /**
