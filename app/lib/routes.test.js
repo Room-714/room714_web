@@ -77,8 +77,8 @@ describe("pathsOf", () => {
 });
 
 describe("RENOMBRADAS", () => {
-  it("cubre las URLs antiguas: las seis del menú viejo, el diagnóstico y la oferta", () => {
-    expect(RENOMBRADAS).toHaveLength(12);
+  it("cubre las URLs antiguas: las seis del menú viejo, el diagnóstico, la oferta y Qué hacemos", () => {
+    expect(RENOMBRADAS).toHaveLength(16);
     const origenes = RENOMBRADAS.map((r) => r.de);
     // El diagnóstico automático se eliminó, pero su URL está indexada.
     expect(origenes).toContain("/es/diagnostic");
@@ -104,6 +104,13 @@ describe("RENOMBRADAS", () => {
       de: "/en/careers/senior-ai-data-specialist",
       a: "/en/careers/ai-data-specialist",
     });
+  });
+
+  it("Qué hacemos, eliminada sin redirección en septiembre, va a la portada en su idioma", () => {
+    expect(RENOMBRADAS).toContainEqual({ de: "/es/que-hacemos", a: "/es" });
+    expect(RENOMBRADAS).toContainEqual({ de: "/en/what-we-do", a: "/en" });
+    expect(RENOMBRADAS).toContainEqual({ de: "/en/que-hacemos", a: "/en" });
+    expect(RENOMBRADAS).toContainEqual({ de: "/es/what-we-do", a: "/es" });
   });
 
   it("ningún destino es a su vez un origen: cero cadenas de redirección", () => {

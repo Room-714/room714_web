@@ -7,6 +7,10 @@
 // - Perfil de José: martes y jueves 08:30. Un texto nuevo a partir del post
 //   más reciente que no se haya usado en el perfil, al escenario de Make del
 //   perfil (MAKE_WEBHOOK_LINKEDIN_PERSONAL).
+// - Idempotencia: nada sale si en los últimos 14 días ya salió en ese canal
+//   el mismo post de origen o el mismo texto, lo registre quien lo registre
+//   (LinkedInEnvio, tomas del calendario antiguo o flujo de aprobación). Ver
+//   idempotencia.js.
 // - Fallo: se guarda como FALLIDO y la ejecución de las 08:45 lo reintenta
 //   una vez (reenvía lo mismo; si ni siquiera se llegó a generar, lo genera).
 //   Si vuelve a fallar, correo a José y nada más ese día.
@@ -30,6 +34,12 @@ import {
   siguientePostPerfil,
 } from "./selectores";
 import { sendLinkedInFalloEmail } from "@/app/lib/notifications/linkedinFallo";
+import {
+  VENTANA_MS,
+  normalizarPublicadas,
+  postsPublicadosRecientes,
+  publicacionRepetida,
+} from "./idempotencia";
 
 const CANAL_BD = { empresa: "EMPRESA", personal: "PERSONAL" };
 const TIMEOUT_MAKE_MS = 60_000;
@@ -72,18 +82,23 @@ export function normalizarEstado(fila = {}) {
     recientesPerfil: (fila.recientesPerfil || []).map(envio),
     usadosPerfil: (fila.usadosPerfil || []).filter((id) => id != null),
     enviosSemana: (fila.enviosSemana || []).map(envio),
+    publicadas: normalizarPublicadas(fila.publicadas || []),
   };
 }
 
 /**
  * Todo lo que necesitan los dos canales, en UNA sentencia: los últimos posts
  * publicados (con su traducción española y sus tomas), los últimos 20 textos
- * del perfil, los posts ya usados en el perfil y los envíos de esta semana.
+ * del perfil, los posts ya usados en el perfil, los envíos de esta semana y
+ * todo lo publicado en LinkedIn en la ventana de idempotencia (14 días), venga
+ * de LinkedInEnvio, de las tomas del calendario antiguo o del flujo de
+ * aprobación.
  */
 export async function leerEstado(ahora = new Date()) {
   const hasta = ahora.toISOString();
   const desde = new Date(ahora.getTime() - DIAS_ATRAS * 86_400_000).toISOString();
   const lunes = madridDateString(semanaMadrid(ahora).inicio);
+  const ventana = new Date(ahora.getTime() - VENTANA_MS).toISOString();
   const [fila] = await prisma.$queryRaw`
     SELECT
       (SELECT COALESCE(json_agg(x ORDER BY x."date" DESC, x."id" DESC), '[]'::json) FROM (
@@ -119,7 +134,21 @@ export async function leerEstado(ahora = new Date()) {
                 e."intentos", e."error", e."enviadoAt"
          FROM "LinkedInEnvio" e
          WHERE e."dia" >= ${lunes}::date
-      ) s) AS "enviosSemana"`;
+      ) s) AS "enviosSemana",
+      (SELECT COALESCE(json_agg(q), '[]'::json) FROM (
+         SELECT e."canal"::text AS "canal", e."postId", e."texto", e."enviadoAt" AS "fecha",
+                NULL::int AS "variant"
+         FROM "LinkedInEnvio" e
+         WHERE e."estado" = 'ENVIADO' AND e."enviadoAt" >= ${ventana}::timestamp
+         UNION ALL
+         SELECT NULL::text, v."postId", v."text", v."sentAt", v."variant"
+         FROM "LinkedInVariant" v
+         WHERE v."sent" = true AND v."sentAt" >= ${ventana}::timestamp
+         UNION ALL
+         SELECT 'EMPRESA', p."id", NULL::text, p."linkedinPublicadoAt", NULL::int
+         FROM "Post" p
+         WHERE p."linkedinPublicadoAt" >= ${ventana}::timestamp
+      ) q) AS "publicadas"`;
   return normalizarEstado(fila);
 }
 
@@ -145,20 +174,39 @@ export function construirPublicacionPerfil(post, texto) {
  * o { omitido: motivo }. Lanza si falla la generación del texto.
  */
 export async function prepararEnvio(canal, estado, ahora, deps = {}) {
+  const publicadas = estado.publicadas ?? [];
+  const yaPublicados = postsPublicadosRecientes(publicadas, CANAL_BD[canal], ahora);
+  const repetida = (post, texto) =>
+    publicacionRepetida({ canal: CANAL_BD[canal], postId: post.id, texto, publicadas, ahora });
+
   if (canal === "empresa") {
-    const post = mejorPostDeLaSemana(estado.posts, ahora);
-    if (!post) return { omitido: "Esta semana no hay posts nuevos en el blog" };
+    if (!mejorPostDeLaSemana(estado.posts, ahora)) {
+      return { omitido: "Esta semana no hay posts nuevos en el blog" };
+    }
+    // Los posts de la semana que ya salieron en la página de empresa no se
+    // repiten: se elige el mejor de los que quedan.
+    const post = mejorPostDeLaSemana(
+      estado.posts.filter((p) => !yaPublicados.has(Number(p.id))),
+      ahora,
+    );
+    if (!post) {
+      return { omitido: "Los posts de esta semana ya salieron en la página de empresa en los últimos 14 días" };
+    }
     const payload = construirPublicacion(post);
+    const motivo = repetida(post, payload.linkedin_post);
+    if (motivo) return { omitido: motivo };
     return { post, payload, texto: payload.linkedin_post, idea: null };
   }
 
-  const post = siguientePostPerfil(estado.posts, estado.usadosPerfil, ahora);
+  const post = siguientePostPerfil(estado.posts, [...estado.usadosPerfil, ...yaPublicados], ahora);
   if (!post) return { omitido: "No queda ningún post del blog sin usar en el perfil" };
   const es = post.translations[0];
   const { texto, idea } = await (deps.generarTextoPerfil ?? generarTextoPerfil)({
     post: { id: post.id, titulo: es.title, contenidoHtml: es.content },
     recientes: estado.recientesPerfil,
   });
+  const motivo = repetida(post, texto);
+  if (motivo) return { omitido: motivo };
   return { post, payload: construirPublicacionPerfil(post, texto), texto, idea };
 }
 
@@ -261,6 +309,19 @@ export async function ejecutarCanal({ canal, modo, ahora = new Date(), deps = {}
   if (!deHoy) return { canal, modo, omitido: "Hoy no hay ningún envío fallido que reintentar" };
   if (deHoy.estado === "ENVIADO") return { canal, modo, omitido: "El envío de hoy ya salió" };
   if (deHoy.intentos >= 2) return { canal, modo, omitido: "Ya se reintentó hoy" };
+
+  // Lo que se va a reenviar tampoco puede estar ya publicado (otro registro
+  // pudo publicarlo entre las 08:30 y las 08:45). Sin escribir nada.
+  if (deHoy.payload) {
+    const motivo = publicacionRepetida({
+      canal: CANAL_BD[canal],
+      postId: deHoy.postId,
+      texto: deHoy.texto,
+      publicadas: estado.publicadas,
+      ahora,
+    });
+    if (motivo) return { canal, modo, omitido: motivo };
+  }
 
   let prep = deHoy.payload
     ? { payload: deHoy.payload, texto: deHoy.texto, idea: deHoy.idea, post: estado.posts.find((p) => p.id === deHoy.postId) ?? null }

@@ -209,6 +209,79 @@ describe("página de empresa (viernes 08:30)", () => {
     expect(escrituras()).toBe(0);
   });
 
+  // Lo que pasó el 19 y el 20/11/2026: el calendario antiguo publicó el
+  // jueves la toma 2 del artículo del miércoles en la página de empresa, y el
+  // viernes la publicación automática eligió el mismo artículo y la misma
+  // toma, porque solo miraba LinkedInEnvio y ahí no había nada.
+  describe("idempotencia (duplicado del 19 y 20/11)", () => {
+    const TEXTO_TTV = "El time-to-value no es una métrica de onboarding. Es el latido del journey entero…";
+    const postMiercoles = filaPost(3, "UX", "2026-11-18T06:30:00Z", "customer-journey", [
+      { id: 31, variant: 1, angle: "data", text: "Toma del perfil", hashtags: [], imageBlobUrl: "https://img/1.jpg" },
+      { id: 32, variant: 2, angle: "polemica", text: TEXTO_TTV, hashtags: ["CX"], imageBlobUrl: "https://img/2.jpg" },
+    ]);
+    // La toma 2 salió el jueves por el calendario antiguo (LinkedInVariant.sent).
+    const tomaAntiguaEnviada = {
+      canal: null, postId: 3, texto: TEXTO_TTV, fecha: "2026-11-19T06:31:00", variant: 2,
+    };
+
+    it("no vuelve a publicar el post que ya salió el jueves: pasa al siguiente mejor de la semana", async () => {
+      prismaMock.$queryRaw.mockResolvedValue([
+        fila({ posts: [postMiercoles, ...POSTS_SEMANA], publicadas: [tomaAntiguaEnviada] }),
+      ]);
+      ahora(VIERNES_0830);
+      const body = await (await GET(peticion())).json();
+
+      expect(body.automatico.enviado).toBe(true);
+      expect(body.automatico.post.id).toBe(1);
+      const payload = JSON.parse(fetchMock.mock.calls[0][1].body);
+      expect(payload.post_id).toBe(1);
+      expect(payload.linkedin_post).not.toMatch(/time-to-value/);
+      expect(consultas()).toBe(1);
+      expect(escrituras()).toBe(1);
+    });
+
+    it("si el único post de la semana ya salió en los últimos 14 días, no publica nada", async () => {
+      prismaMock.$queryRaw.mockResolvedValue([
+        fila({ posts: [postMiercoles, POSTS_SEMANA[2]], publicadas: [tomaAntiguaEnviada] }),
+      ]);
+      ahora(VIERNES_0830);
+      const body = await (await GET(peticion())).json();
+      expect(body.automatico.omitido).toMatch(/14 días/);
+      expect(fetchMock).not.toHaveBeenCalled();
+      expect(escrituras()).toBe(0);
+    });
+
+    it("tampoco publica el mismo texto colgado de otro post", async () => {
+      const otro = filaPost(3, "UX", "2026-11-18T06:30:00Z", "otro", [
+        { id: 40, variant: 1, angle: "data", text: TEXTO_TTV, hashtags: [], imageBlobUrl: "https://img/4.jpg" },
+      ]);
+      prismaMock.$queryRaw.mockResolvedValue([
+        fila({
+          posts: [otro, POSTS_SEMANA[2]],
+          publicadas: [{ canal: "EMPRESA", postId: 99, texto: `${TEXTO_TTV}\n\nhttps://www.room714.com/es/blog/x?utm_source=linkedin`, fecha: "2026-11-13T07:30:00" }],
+        }),
+      ]);
+      ahora(VIERNES_0830);
+      const body = await (await GET(peticion())).json();
+      expect(body.automatico.omitido).toMatch(/mismo texto/);
+      expect(fetchMock).not.toHaveBeenCalled();
+      expect(escrituras()).toBe(0);
+    });
+
+    it("lo publicado por el flujo de aprobación (Post.linkedinPublicadoAt) también cuenta", async () => {
+      prismaMock.$queryRaw.mockResolvedValue([
+        fila({
+          posts: [postMiercoles, POSTS_SEMANA[2]],
+          publicadas: [{ canal: "EMPRESA", postId: 3, texto: null, fecha: "2026-11-19T11:00:00" }],
+        }),
+      ]);
+      ahora(VIERNES_0830);
+      const body = await (await GET(peticion())).json();
+      expect(body.automatico.omitido).toBeDefined();
+      expect(fetchMock).not.toHaveBeenCalled();
+    });
+  });
+
   it("si ya publicó esta semana, no repite", async () => {
     prismaMock.$queryRaw.mockResolvedValue([
       fila({ enviosSemana: [{ id: 5, canal: "EMPRESA", dia: "2026-11-20", estado: "ENVIADO", intentos: 1 }] }),
@@ -316,6 +389,21 @@ describe("fallos de envío y reintento", () => {
     expect(escrituras()).toBe(0);
   });
 
+  it("08:45: no reintenta si eso mismo ya se publicó en los últimos 14 días", async () => {
+    prismaMock.$queryRaw.mockResolvedValue([
+      fila({
+        enviosSemana: [fallido()],
+        publicadas: [{ canal: "EMPRESA", postId: 1, texto: "Texto de empresa 10", fecha: "2026-11-19T06:31:00" }],
+      }),
+    ]);
+    ahora(VIERNES_0845);
+    const body = await (await GET(peticion())).json();
+    expect(body.automatico.omitido).toMatch(/14 días/);
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(escrituras()).toBe(0);
+    expect(avisar).not.toHaveBeenCalled();
+  });
+
   it("08:45: sin fallo de hoy no hay nada que reintentar", async () => {
     ahora(VIERNES_0845);
     const body = await (await GET(peticion())).json();
@@ -361,6 +449,17 @@ describe("perfil de José (martes y jueves 08:30)", () => {
 
   it("no reutiliza posts: si el más reciente ya se usó, coge el anterior", async () => {
     prismaMock.$queryRaw.mockResolvedValue([fila({ usadosPerfil: [2] })]);
+    ahora(JUEVES_0830);
+    const body = await (await GET(peticion())).json();
+    expect(body.automatico.post.id).toBe(1);
+  });
+
+  it("no usa un post que salió en el perfil en los últimos 14 días por el calendario antiguo", async () => {
+    prismaMock.$queryRaw.mockResolvedValue([
+      fila({
+        publicadas: [{ canal: null, postId: 2, texto: "Toma 1", fecha: "2026-11-18T07:35:00", variant: 1 }],
+      }),
+    ]);
     ahora(JUEVES_0830);
     const body = await (await GET(peticion())).json();
     expect(body.automatico.post.id).toBe(1);

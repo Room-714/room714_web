@@ -46,6 +46,14 @@ export const POSTS_REDIRIGIDOS = [
     de: "product-design-vs-ux-design-when-it-matters",
     a: "difference-between-product-design-and-ux-design",
   },
+  // 2026-12: slug que nunca existió con este nombre, pero dos posts en inglés
+  // lo enlazaban (auditoría de octubre, docs/seo-audit-2026-10.md) y Google
+  // lo registra como 404. Es el título antiguo del post de user research.
+  {
+    lang: "en",
+    de: "user-research-dies-when-it-becomes-a-deliverable",
+    a: "user-research-the-asset-that-dies-the-moment-it-becomes-a-deliverable",
+  },
 ];
 
 /** Filas { de, a } con la ruta completa, en el formato de RENOMBRADAS. */
