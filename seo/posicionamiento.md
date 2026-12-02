@@ -144,3 +144,7 @@ Sin datos de volumen (no se inventan). Son candidatas razonables por intención 
 - **Búsqueda objetivo:** "producto digital" / "digital product" (y, como secundaria, "qué es un producto digital" / "what is a digital product").
 - **Encaje:** sería el centro del que cuelgan los tres clusters; al crearla, las páginas de servicio y los posts enlazarían a ella además de a su página de cluster, y habría que revisar la asignación de la sección 4 (sobre todo "diseño y desarrollo de producto digital", que hoy comparten la home y Cómo trabajamos) y los posts principales de la sección 2.1.
 - **No se crea ahora.** Requiere contenido nuevo y una entrada en el mapa de rutas (`app/lib/routes.mjs`).
+
+## Excepción aprobada el 2026-12-02: 8 temas con búsquedas de página
+
+José aprobó los 8 temas de la sección 4 de `docs/seo-diciembre-2026.md`, aunque cinco contienen búsquedas reservadas a páginas (empresa, estudio, diseño, desarrollo y diseño y desarrollo de producto digital). La reserva sigue en pie para todo lo demás: solo esos 8 posts pueden usar esas palabras en su título y metaTitle. Están en `TEMAS_APROBADOS_DIC_2026` (`app/lib/seo/busquedasObjetivo.js`), al principio de la cola de su cluster. Si compiten con su página en Search Console, se revisa.

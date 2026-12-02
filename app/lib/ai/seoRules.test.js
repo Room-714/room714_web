@@ -386,3 +386,18 @@ describe("buildSeoBlock · enlaces al principal y a Cómo trabajamos", () => {
     expect(ABOUT_ANCHORS.es.some((a) => bloque.includes(`"${a}"`))).toBe(true);
   });
 });
+
+describe("buildSeoBlock · temas aprobados con una búsqueda reservada", () => {
+  it("permite solo las reservadas del tema del día, en los dos idiomas", () => {
+    const bloque = buildSeoBlock("UX", {
+      cluster: "C2",
+      targetQuery: "Cómo elegir un estudio de producto digital en Madrid",
+    });
+    expect(bloque).toContain('Excepción de hoy: la búsqueda objetivo está aprobada aunque contiene "estudio de producto digital" (EN: "digital product studio")');
+  });
+
+  it("sin tema aprobado no hay excepción", () => {
+    const bloque = buildSeoBlock("UX", { cluster: "C2", targetQuery: "cómo reducir el abandono en el alta de clientes" });
+    expect(bloque).not.toContain("Excepción de hoy");
+  });
+});

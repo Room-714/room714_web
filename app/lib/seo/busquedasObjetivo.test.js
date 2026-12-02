@@ -2,12 +2,13 @@ import { describe, expect, it } from "vitest";
 import {
   BUSQUEDAS_OBJETIVO,
   CATEGORIA_DEL_CLUSTER,
+  TEMAS_APROBADOS_DIC_2026,
   clusterQueToca,
   elegirBusqueda,
   respondeABusqueda,
   semanaIso,
 } from "./busquedasObjetivo";
-import { CATEGORY_CLUSTER, RESERVED_QUERIES, reservedQueriesIn } from "./clusters";
+import { CATEGORY_CLUSTER, RESERVED_QUERIES, reservadasPermitidas, reservedQueriesIn } from "./clusters";
 
 // 07:30 de Madrid en octubre (UTC+2) son las 05:30 UTC.
 const publicacion = (dia) => new Date(`${dia}T05:30:00.000Z`);
@@ -150,11 +151,44 @@ describe("BUSQUEDAS_OBJETIVO (la lista real)", () => {
     expect(new Set(todas).size).toBe(todas.length);
   });
 
-  it("ninguna es una búsqueda reservada a una página de servicio", () => {
+  it("ninguna es una búsqueda reservada a una página de servicio, salvo los temas aprobados", () => {
+    const aprobados = new Set(TEMAS_APROBADOS_DIC_2026.map((t) => t.tema));
     const reservadas = Object.values(BUSQUEDAS_OBJETIVO)
       .flat()
+      .filter((b) => !aprobados.has(b))
       .map((b) => ({ busqueda: b, reservadas: reservedQueriesIn(b, "es") }))
       .filter((b) => b.reservadas.length);
     expect(reservadas, `Reservadas: ${RESERVED_QUERIES.es.join(", ")}`).toEqual([]);
+  });
+
+  it("los 8 temas aprobados el 2/12 van al principio de su cluster, en su orden", () => {
+    expect(TEMAS_APROBADOS_DIC_2026).toHaveLength(8);
+    for (const cluster of ["C1", "C2", "C3"]) {
+      const suyos = TEMAS_APROBADOS_DIC_2026.filter((t) => t.cluster === cluster).map((t) => t.tema);
+      expect(BUSQUEDAS_OBJETIVO[cluster].slice(0, suyos.length)).toEqual(suyos);
+    }
+    // Con el blog sin posts que los cubran, el primero de cada cluster es un tema aprobado.
+    expect(elegirBusqueda("C2", []).busqueda).toBe("Qué hace una empresa de producto digital (y cuándo contratar una)");
+    expect(elegirBusqueda("C3", []).busqueda).toBe("Diseño y desarrollo de producto digital: cómo es el proceso de principio a fin");
+    expect(elegirBusqueda("C1", []).busqueda).toBe("Discovery de producto digital: cómo validar antes de construir");
+  });
+});
+
+describe("reservadasPermitidas (excepción de los temas aprobados)", () => {
+  it("permite en los dos idiomas solo las reservadas que contiene la búsqueda del día", () => {
+    expect(reservadasPermitidas("Cómo elegir un estudio de producto digital en Madrid")).toEqual({
+      es: ["estudio de producto digital"],
+      en: ["digital product studio"],
+    });
+    const permitidas = reservadasPermitidas("Cómo elegir un estudio de producto digital en Madrid").es;
+    expect(reservedQueriesIn("Estudio de producto digital en Madrid", "es", permitidas)).toEqual([]);
+    expect(reservedQueriesIn("Estudio de producto digital y empresa de producto digital", "es", permitidas)).toEqual([
+      "empresa de producto digital",
+    ]);
+  });
+
+  it("sin búsqueda o con una normal no permite nada", () => {
+    expect(reservadasPermitidas(null)).toEqual({ es: [], en: [] });
+    expect(reservadasPermitidas("cómo reducir el abandono en el alta de clientes")).toEqual({ es: [], en: [] });
   });
 });

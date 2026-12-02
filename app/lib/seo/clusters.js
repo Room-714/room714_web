@@ -265,8 +265,23 @@ export function clusterOfContent(content, lang) {
   return clusterFromHrefs(hrefs, lang);
 }
 
-/** Las búsquedas reservadas que aparecen en un texto (sin distinguir mayúsculas). */
-export function reservedQueriesIn(text, lang) {
+/**
+ * Las búsquedas reservadas que aparecen en un texto (sin distinguir
+ * mayúsculas). `permitidas`: las que no cuentan (ver reservadasPermitidas).
+ */
+export function reservedQueriesIn(text, lang, permitidas = []) {
   const t = String(text || "").toLowerCase();
-  return (RESERVED_QUERIES[lang] || []).filter((q) => t.includes(q.toLowerCase()));
+  return (RESERVED_QUERIES[lang] || []).filter((q) => t.includes(q.toLowerCase()) && !permitidas.includes(q));
+}
+
+/**
+ * Las reservadas que contiene la búsqueda objetivo del día, en los dos idiomas
+ * (las listas es y en van en paralelo). Solo pasa con los temas aprobados
+ * expresamente en la cola (TEMAS_APROBADOS_DIC_2026): ese post puede usarlas.
+ */
+export function reservadasPermitidas(targetQuery) {
+  if (!targetQuery) return { es: [], en: [] };
+  const t = String(targetQuery).toLowerCase();
+  const indices = RESERVED_QUERIES.es.map((q, i) => (t.includes(q.toLowerCase()) ? i : -1)).filter((i) => i >= 0);
+  return { es: indices.map((i) => RESERVED_QUERIES.es[i]), en: indices.map((i) => RESERVED_QUERIES.en[i]) };
 }

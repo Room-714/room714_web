@@ -16,6 +16,7 @@ import {
   pillarHref,
   pillarSlug,
   reservedQueriesIn,
+  reservadasPermitidas,
 } from "../seo/clusters";
 import { respondeABusqueda } from "../seo/busquedasObjetivo";
 import { metasRepetidas } from "./duplicados";
@@ -184,7 +185,7 @@ ${clusters}
 ### Búsquedas PROHIBIDAS (son de las páginas de servicio; no las uses en title, meta_title ni target_query)
 - ES: ${RESERVED_QUERIES.es.map((q) => `"${q}"`).join(", ")}
 - EN: ${RESERVED_QUERIES.en.map((q) => `"${q}"`).join(", ")}
-
+${excepcionReservadas(targetQuery)}
 ### Casos anónimos (enlaza a uno SOLO si el tema encaja de verdad; máximo uno por idioma)
 ${cases}
 
@@ -205,6 +206,15 @@ ${
 
 // La búsqueda objetivo del día (app/lib/seo/busquedasObjetivo.js): fija el
 // tema del post y qué piezas tienen que responder a ella.
+// Los temas aprobados expresamente (TEMAS_APROBADOS_DIC_2026) pueden contener
+// una búsqueda reservada: ese día, y solo para esas palabras, no está prohibida.
+function excepcionReservadas(targetQuery) {
+  const { es, en } = reservadasPermitidas(targetQuery);
+  if (!es.length) return "";
+  return `- Excepción de hoy: la búsqueda objetivo está aprobada aunque contiene ${es.map((q) => `"${q}"`).join(", ")} (EN: ${en.map((q) => `"${q}"`).join(", ")}). En este post sí puedes usarlas en title, meta_title y target_query; las demás siguen prohibidas.
+`;
+}
+
 function buildTargetQueryBlock(targetQuery) {
   return `
 ### Búsqueda objetivo de hoy (OBLIGATORIA)
@@ -612,7 +622,7 @@ function applySeoRules(data, category, { cluster: clusterDelDia, targetQuery, pi
     }
 
     for (const field of [`title_${lang}`, `meta_title_${lang}`, `target_query_${lang}`]) {
-      for (const q of reservedQueriesIn(data[field], lang)) {
+      for (const q of reservedQueriesIn(data[field], lang, reservadasPermitidas(targetQuery)[lang])) {
         warnings.push(`${lang}: ${field} contiene la búsqueda reservada "${q}"`);
       }
     }
