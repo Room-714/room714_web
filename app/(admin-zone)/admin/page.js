@@ -1,7 +1,7 @@
 "use client";
 import { useState, useEffect, useCallback } from "react";
 import RichTextEditor from "./components/Editor";
-import { savePost, getPostsList, deletePost } from "./actions";
+import { savePost, getPostsList, deletePost, cambiarPublicado } from "./actions";
 import { configLinkedInPanel, marcarLinkedIn } from "./linkedinActions";
 import Image from "next/image";
 import Link from "next/link";
@@ -170,6 +170,33 @@ export default function AdminPage() {
         if (updated) handleEdit(updated);
       }
     }
+  };
+
+  // Interruptor «Publicado»: se guarda al momento y solo cambia ese campo.
+  // Despublicar no pasa por el modal de publicación (que reescribiría la fecha).
+  const handleTogglePublicado = async () => {
+    if (!formData.id) return;
+    const nuevo = !formData.published;
+    if (
+      !nuevo &&
+      !window.confirm(
+        `¿Despublicar este post?
+
+"${formData.title_es}"
+
+Desaparecerá del blog, del sitemap, de los relacionados y de los enlaces internos automáticos. Su URL dará 404 salvo que tenga una redirección.`,
+      )
+    )
+      return;
+    setIsSubmitting(true);
+    const result = await cambiarPublicado(formData.id, nuevo);
+    if (result?.success) {
+      setFormData((p) => ({ ...p, published: result.post.published }));
+      await loadPosts();
+    } else {
+      alert("Error al cambiar el estado de publicación");
+    }
+    setIsSubmitting(false);
   };
 
   const handleReject = async () => {
@@ -669,6 +696,36 @@ export default function AdminPage() {
         >
           <div className="bg-white p-4 md:p-8 rounded-3xl shadow-xl border border-gray-200 mb-8">
             <form onSubmit={handleSubmit} className="space-y-8">
+              {formData.id && (
+                <div className="flex items-center justify-between bg-gray-50 px-6 py-4 rounded-2xl border border-gray-200">
+                  <div>
+                    <span className="text-lg font-black text-gray-400">Publicado</span>
+                    <p className="text-xs text-gray-500">
+                      {formData.published
+                        ? "Visible en el blog (si su fecha ya ha pasado)."
+                        : "Oculto: fuera del blog, del sitemap y de los enlaces internos."}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={Boolean(formData.published)}
+                    aria-label="Publicado"
+                    onClick={handleTogglePublicado}
+                    disabled={isSubmitting}
+                    className={`relative inline-flex h-8 w-14 shrink-0 items-center rounded-full transition-colors disabled:opacity-50 ${
+                      formData.published ? "bg-green-600" : "bg-gray-300"
+                    }`}
+                  >
+                    <span
+                      className={`inline-block h-6 w-6 rounded-full bg-white shadow transition-transform ${
+                        formData.published ? "translate-x-7" : "translate-x-1"
+                      }`}
+                    />
+                  </button>
+                </div>
+              )}
+
               {/* Sección Categoría e Imagen */}
               <div className="bg-gray-50 p-6 rounded-2xl border border-gray-200 grid grid-cols-1 md:grid-cols-2 gap-8">
                 {/* Categorías verticales */}

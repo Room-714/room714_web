@@ -94,6 +94,7 @@ export async function savePost(data) {
         where: { id: Number(id) },
         select: {
           published: true,
+          published_sent: true,
           translations: {
             select: {
               lang: true,
@@ -118,8 +119,10 @@ export async function savePost(data) {
           t.metaTitle = resolverMeta(metaEnviada[t.lang].metaTitle, prev.metaTitle);
           // Congelamos el slug de un post ya publicado: cambiar su URL
           // rompería enlaces existentes (web, LinkedIn, Google). Los
-          // borradores sí regeneran el slug desde el título.
-          if (existingPost.published && prev.slug) {
+          // borradores sí regeneran el slug desde el título. Un post
+          // despublicado (published_sent: llegó a salir) también lo conserva:
+          // si se vuelve a publicar, debe hacerlo en la misma URL.
+          if ((existingPost.published || existingPost.published_sent) && prev.slug) {
             t.slug = prev.slug;
           }
         }
@@ -163,6 +166,28 @@ export async function savePost(data) {
     return { success: true, post }; // Retornamos el objeto post completo
   } catch (error) {
     console.error("Error en savePost:", error);
+    return { success: false, error: error.message };
+  }
+}
+
+/**
+ * Interruptor «Publicado» del editor: publica o despublica un post sin tocar
+ * nada más (ni fecha, ni contenido, ni slug). Un post despublicado desaparece
+ * del blog, de los relacionados, del sitemap, de llms.txt y de los enlaces
+ * internos automáticos, porque todos filtran por `published: true`; su URL da
+ * 404 salvo que tenga una redirección.
+ */
+export async function cambiarPublicado(id, publicado) {
+  try {
+    const post = await prisma.post.update({
+      where: { id: Number(id) },
+      data: { published: Boolean(publicado) },
+      select: { id: true, published: true },
+    });
+    revalidatePath("/", "layout");
+    return { success: true, post };
+  } catch (error) {
+    console.error("Error en cambiarPublicado:", error);
     return { success: false, error: error.message };
   }
 }
