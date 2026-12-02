@@ -7,14 +7,36 @@
 // generador vuelve a su comportamiento anterior y el correo lo avisa.
 //
 // Ninguna búsqueda puede ser una reservada a una página de servicio
-// (RESERVED_QUERIES en clusters.js): lo comprueba busquedasObjetivo.test.js.
+// (RESERVED_QUERIES en clusters.js), salvo los temas aprobados uno a uno en
+// TEMAS_APROBADOS_DIC_2026: lo comprueba busquedasObjetivo.test.js.
 
 import { CATEGORY_CLUSTER } from "./clusters";
+
+/**
+ * Los 8 temas de la sección 4 de docs/seo-diciembre-2026.md, aprobados por
+ * José el 2026-12-02 aunque cinco contienen búsquedas reservadas a páginas:
+ * para ellos (y solo para ellos) el generador admite esas palabras en el
+ * título y el metaTitle. Van al principio de la cola de su cluster, en este
+ * orden. Cuál sale cada lunes o jueves lo sigue decidiendo clusterQueToca.
+ */
+export const TEMAS_APROBADOS_DIC_2026 = [
+  { cluster: "C2", tema: "Qué hace una empresa de producto digital (y cuándo contratar una)" },
+  { cluster: "C3", tema: "Diseño y desarrollo de producto digital: cómo es el proceso de principio a fin" },
+  { cluster: "C2", tema: "Diseño de producto digital: qué es y qué entregables esperar" },
+  { cluster: "C2", tema: "Cómo elegir un estudio de producto digital en Madrid" },
+  { cluster: "C2", tema: "Experiencia de cliente en producto digital: dónde se gana o se pierde" },
+  { cluster: "C3", tema: "Desarrollo de producto digital: errores que encarecen el proyecto" },
+  { cluster: "C1", tema: "Discovery de producto digital: cómo validar antes de construir" },
+  { cluster: "C2", tema: "Métricas de experiencia de cliente en un producto digital" },
+];
+
+const aprobados = (cluster) => TEMAS_APROBADOS_DIC_2026.filter((t) => t.cluster === cluster).map((t) => t.tema);
 
 /** En orden de prioridad: la primera sin cubrir es la que se usa. Lista de José, 2026-10-06. */
 export const BUSQUEDAS_OBJETIVO = {
   // Ideación y discovery.
   C1: [
+    ...aprobados("C1"),
     "qué es el discovery de producto digital",
     "cómo validar una idea de producto digital",
     "cómo definir el MVP de un producto digital",
@@ -31,6 +53,7 @@ export const BUSQUEDAS_OBJETIVO = {
   // contratación y área de cliente); la multimarca, la última, porque es la
   // más cercana al post de sistema de diseño del 2026-12-01.
   C2: [
+    ...aprobados("C2"),
     "cómo reducir el abandono en el alta de clientes",
     "diseño del área de cliente: qué debe tener",
     "autoservicio digital para clientes: cómo diseñarlo",
@@ -43,6 +66,7 @@ export const BUSQUEDAS_OBJETIVO = {
   ],
   // Desarrollo.
   C3: [
+    ...aprobados("C3"),
     "fases del desarrollo de un producto digital",
     "cuánto cuesta desarrollar un producto digital",
     "software a medida o estándar: cómo decidir",

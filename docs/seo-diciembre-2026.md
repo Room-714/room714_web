@@ -124,7 +124,9 @@ Tests: `app/lib/linkedin/idempotencia.test.js` y cinco casos en `app/api/cron/pu
 - Dos ejecuciones del cron en el mismo minuto enviarían las dos antes de que la segunda choque con el único de `LinkedInEnvio`. Se arregla reservando la fila antes de enviar (una escritura más por ejecución).
 - El flujo de aprobación (`LINKEDIN_APPROVAL_FLOW=true`, hoy apagado) no consulta `LinkedInEnvio`.
 
-## 4. Temas de los próximos posts del blog: no aplicado
+## 4. Temas de los próximos posts del blog
+
+**Aprobados por José el 2/12/2026 y aplicados** (rama `seo/temas-diciembre`): los 8, al principio de la cola de su cluster y en este orden, con una excepción a las búsquedas reservadas solo para ellos (`TEMAS_APROBADOS_DIC_2026`). Lo de abajo es el análisis previo.
 
 Los temas salen de una cola: `BUSQUEDAS_OBJETIVO` en `app/lib/seo/busquedasObjetivo.js`, una lista por cluster en orden de prioridad. Cada lunes y jueves el cron toma el cluster que lleva más tiempo sin post (`clusterQueToca`) y, dentro de él, la primera búsqueda que ningún post publicado cubre (`elegirBusqueda`).
 
