@@ -3,6 +3,9 @@ import { getToken } from "next-auth/jwt";
 
 let locales = ["en", "es"];
 
+// Ver la redirección de idioma, abajo.
+export const MARCAS_DE_REACT = new Set(["/$", "/&", "/%24", "/%26"]);
+
 export async function proxy(request) {
   const { pathname } = request.nextUrl;
   const hostname = request.headers.get("host") || "";
@@ -62,7 +65,12 @@ export async function proxy(request) {
   // preferencia clara en el navegador debe ver el sitio en español.
   const locale = preferred?.lang || "es";
   const url = request.nextUrl.clone();
-  url.pathname = `/${locale}${pathname}`;
+  // "/$" y "/&" no son páginas: son las marcas de comentario con que React
+  // cierra los bloques en streaming (<!--/$-->), que están como cadenas en su
+  // bundle y Googlebot rastrea como si fueran enlaces (404 en Search Console,
+  // noviembre de 2026). Van a la portada como "/", en un solo salto: una 301 a
+  // "/" encadenaría esta misma redirección de idioma.
+  url.pathname = MARCAS_DE_REACT.has(pathname) ? `/${locale}` : `/${locale}${pathname}`;
 
   return NextResponse.redirect(url, { status: 301 });
 }
