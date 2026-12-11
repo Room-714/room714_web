@@ -2,7 +2,7 @@
 import { useEffect } from "react";
 import { useEditor, EditorContent } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
-import Link from "@tiptap/extension-link";
+import { EnlaceRoom714 } from "./enlaceTiptap";
 import {
   Bold,
   Italic,
@@ -31,13 +31,10 @@ const MenuButton = ({ onClick, isActive, children }) => (
 export default function RichTextEditor({ content, onChange }) {
   const editor = useEditor({
     extensions: [
-      StarterKit,
-      Link.configure({
-        openOnClick: false,
-        HTMLAttributes: {
-          class: "text-red-500 underline cursor-pointer",
-        },
-      }),
+      // StarterKit v3 ya trae Link: se apaga para usar la nuestra, que decide
+      // target y rel según el href (enlaceTiptap.js).
+      StarterKit.configure({ link: false }),
+      EnlaceRoom714,
     ],
     content: content,
     immediatelyRender: false,

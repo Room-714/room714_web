@@ -97,10 +97,17 @@ export async function POST(request) {
             postId,
           );
 
+    // Si sigue incumpliendo los términos principales tras regenerar
+    // (generator.js), un post que aún no se ve queda como borrador. Uno que ya
+    // está en el blog no se despublica: los avisos vuelven en `seo`.
+    const enVivo = post.published && new Date(post.date) <= new Date();
+    const aBorrador = Boolean(draft.seo?.borrador) && !enVivo;
+
     const updated = await prisma.post.update({
       where: { id: postId },
       data: {
         image: cover.url,
+        ...(aBorrador ? { published: false } : {}),
         translations: {
           deleteMany: {},
           create: [
@@ -147,6 +154,7 @@ export async function POST(request) {
       // Cluster, búsqueda objetivo y avisos de las reglas de posicionamiento
       // (seo/posicionamiento.md), para la revisión manual.
       seo: draft.seo,
+      published: updated.published,
     });
   } catch (error) {
     console.error("Error en regenerate-from-idea:", error);

@@ -13,6 +13,7 @@
 
 import { getAnthropicClient, MODEL } from "./anthropic";
 import { CLUSTERS, CLUSTERS_POSICIONAMIENTO, RESERVED_QUERIES } from "../seo/clusters";
+import { HEAD_TERMS } from "../seo/headTerms";
 import { MAX_PLANIFICADOR_MS, esTimeout, opcionesDeTiempo, segundos } from "./tiempos";
 
 export const SIN_CLUSTER = "NINGUNO";
@@ -101,7 +102,8 @@ ${tarea}
 1. Comprueba el tema contra la lista de posts existentes. Si alguno ya responde a la misma pregunta o defiende la misma tesis central —aunque el título, las palabras o el enfoque sean distintos—, pon su número en duplicado_de y explica por qué en motivo. Dos posts que compiten por la misma búsqueda en Google son duplicados aunque cada uno tenga su matiz.
 2. Si no es duplicado, propón en angulo_es un ángulo nuevo, que no repita el de ningún post existente.
 3. Asigna el cluster. Si el tema no encaja con claridad en ninguno de los tres, usa ${SIN_CLUSTER} y explica por qué en motivo.
-4. ${temaFijo ? `Las búsquedas reservadas a páginas (${RESERVED_QUERIES.es.join("; ")}) no son motivo para rechazar el tema fijado: lo ha aprobado una persona.` : `Nunca uses como tema una búsqueda reservada a una página: ${RESERVED_QUERIES.es.join("; ")}.`}
+4. Nunca propongas un tema que sea o contenga un término principal, tampoco con artículo o en plural: ${HEAD_TERMS.map((t) => `"${t.es}"`).join("; ")}. Son de páginas comerciales. Elige una variante long tail concreta de lo que tratará el post (por ejemplo "handoff entre diseño y desarrollo", no "diseño y desarrollo de producto digital").
+5. ${temaFijo ? `Las búsquedas reservadas a páginas (${RESERVED_QUERIES.es.join("; ")}) no son motivo para rechazar el tema fijado: lo ha aprobado una persona.` : `Nunca uses como tema una búsqueda reservada a una página: ${RESERVED_QUERIES.es.join("; ")}.`}
 
 ## Clusters
 ${bloqueClusters()}

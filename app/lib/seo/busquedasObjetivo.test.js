@@ -9,6 +9,7 @@ import {
   semanaIso,
 } from "./busquedasObjetivo";
 import { CATEGORY_CLUSTER, RESERVED_QUERIES, reservadasPermitidas, reservedQueriesIn } from "./clusters";
+import { headTermsIn } from "./headTerms";
 
 // 07:30 de Madrid en octubre (UTC+2) son las 05:30 UTC.
 const publicacion = (dia) => new Date(`${dia}T05:30:00.000Z`);
@@ -161,16 +162,26 @@ describe("BUSQUEDAS_OBJETIVO (la lista real)", () => {
     expect(reservadas, `Reservadas: ${RESERVED_QUERIES.es.join(", ")}`).toEqual([]);
   });
 
-  it("los 8 temas aprobados el 2/12 van al principio de su cluster, en su orden", () => {
+  it("ninguna contiene un término principal (HEAD_TERMS), tampoco los temas aprobados", () => {
+    const conTermino = Object.values(BUSQUEDAS_OBJETIVO)
+      .flat()
+      .filter((b) => headTermsIn(b).length);
+    expect(conTermino).toEqual([]);
+  });
+
+  it("los temas aprobados el 2/12 sin término principal van al principio de su cluster, en su orden", () => {
     expect(TEMAS_APROBADOS_DIC_2026).toHaveLength(8);
+    const enCola = TEMAS_APROBADOS_DIC_2026.filter((t) => !headTermsIn(t.tema).length);
+    // Fuera: empresa de producto digital, diseño y desarrollo…, desarrollo de producto digital.
+    expect(enCola).toHaveLength(5);
     for (const cluster of ["C1", "C2", "C3"]) {
-      const suyos = TEMAS_APROBADOS_DIC_2026.filter((t) => t.cluster === cluster).map((t) => t.tema);
+      const suyos = enCola.filter((t) => t.cluster === cluster).map((t) => t.tema);
       expect(BUSQUEDAS_OBJETIVO[cluster].slice(0, suyos.length)).toEqual(suyos);
     }
-    // Con el blog sin posts que los cubran, el primero de cada cluster es un tema aprobado.
-    expect(elegirBusqueda("C2", []).busqueda).toBe("Qué hace una empresa de producto digital (y cuándo contratar una)");
-    expect(elegirBusqueda("C3", []).busqueda).toBe("Diseño y desarrollo de producto digital: cómo es el proceso de principio a fin");
+    // Con el blog sin posts que los cubran, el primero de C2 y C1 es un tema aprobado.
+    expect(elegirBusqueda("C2", []).busqueda).toBe("Diseño de producto digital: qué es y qué entregables esperar");
     expect(elegirBusqueda("C1", []).busqueda).toBe("Discovery de producto digital: cómo validar antes de construir");
+    expect(headTermsIn(elegirBusqueda("C3", []).busqueda)).toEqual([]);
   });
 });
 

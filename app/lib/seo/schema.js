@@ -80,9 +80,10 @@ const SERVICES = {
     es: "IA aplicada al producto digital, de piloto a producción",
     en: "AI in the digital product, from pilot to production",
   },
+  // Sin "desarrollo de producto digital": es del post de fases (headTerms.js).
   empezarDeCero: {
-    es: "Desarrollo de producto digital desde la idea",
-    en: "Digital product development from the idea",
+    es: "De idea a producto digital en producción",
+    en: "From idea to digital product in production",
   },
   // Cómo trabajamos: el servicio completo, en sus tres fases.
   comoTrabajamos: {

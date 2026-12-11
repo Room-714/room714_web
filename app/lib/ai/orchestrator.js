@@ -33,6 +33,7 @@ import {
 } from "@/app/lib/seo/busquedasObjetivo";
 import { flujoAprobacionActivo } from "@/app/lib/linkedin/config";
 import { CATEGORY_CLUSTER, CLUSTERS, clusterForCategory, clusterHref } from "@/app/lib/seo/clusters";
+import { describirProblemas, headTermsIn } from "@/app/lib/seo/headTerms";
 import {
   getMadridWeekday,
   madridDayRange,
@@ -181,6 +182,19 @@ export async function generateDraftForToday({
     );
   }
 
+  // Un tema pedido a mano que persigue un término principal se rechaza antes
+  // de gastar nada: el planificador no puede cambiar un tema fijado.
+  const terminoManual = temaManual ? headTermsIn(temaManual)[0] : null;
+  if (terminoManual) {
+    return {
+      skipped: true,
+      terminoPrincipal: true,
+      tema: temaManual,
+      reason: `El tema contiene "${terminoManual.es}", un término principal que es de ${terminoManual.owner.es}. Pide una variante long tail concreta (por ejemplo, "handoff entre diseño y desarrollo") en lugar del término genérico.`,
+      evitar,
+    };
+  }
+
   // Las tendencias son HTTP externo, no BD. Con un tema pedido a mano no hacen falta.
   const trending = temaManual ? [] : await getCrossSourceTrending(category);
 
@@ -212,12 +226,23 @@ export async function generateDraftForToday({
     // cron se descarta y se prueba otro, como con un duplicado.
     const fueraDeCluster =
       !duplicado && dia && !objetivo && plan.cluster && plan.cluster !== dia.cluster;
-    if (!duplicado && !fueraDeCluster) break;
+    // Un tema propuesto que persigue un término principal, igual.
+    const termino = !duplicado && !fueraDeCluster ? headTermsIn(`${plan.tema_es} ${plan.tema_en}`)[0] : null;
+    if (!duplicado && !fueraDeCluster && !termino) break;
 
     // Otro intento solo si queda tiempo para planificar y, después, generar.
     const sinTiempo =
       intento < intentos && reloj.tope(MAX_PLANIFICADOR_MS, RESERVA_TRAS_GENERAR_MS + 60_000) < MIN_PLANIFICADOR_MS;
     if (intento >= intentos || sinTiempo) {
+      if (termino) {
+        return {
+          skipped: true,
+          terminoPrincipal: true,
+          tema: plan.tema_es,
+          reason: `El tema "${plan.tema_es}" contiene "${termino.es}", un término principal que es de ${termino.owner.es}. Hace falta una variante long tail concreta.`,
+          evitar: [...rechazados, plan.tema_es],
+        };
+      }
       if (fueraDeCluster) {
         return {
           skipped: true,
@@ -235,9 +260,11 @@ export async function generateDraftForToday({
       };
     }
     console.warn(
-      fueraDeCluster
-        ? `generateDraftForToday: "${plan.tema_es}" es de ${plan.cluster} y toca ${dia.cluster}; se prueba otro tema`
-        : `generateDraftForToday: "${duplicado.tema}" duplica el post ${duplicado.existente.id}; se prueba otro tema`,
+      termino
+        ? `generateDraftForToday: "${plan.tema_es}" contiene el término principal "${termino.es}"; se prueba otro tema`
+        : fueraDeCluster
+          ? `generateDraftForToday: "${plan.tema_es}" es de ${plan.cluster} y toca ${dia.cluster}; se prueba otro tema`
+          : `generateDraftForToday: "${duplicado.tema}" duplica el post ${duplicado.existente.id}; se prueba otro tema`,
     );
     rechazados.push(plan.tema_es);
   }
@@ -290,6 +317,12 @@ export async function generateDraftForToday({
     );
   }
 
+  // Si tras regenerar sigue incumpliendo los términos principales
+  // (generator.js), se guarda como borrador: no sale a las 07:30 y el panel lo
+  // marca con el aviso.
+  const problemasTerminos = draft.seo?.headTerms ?? [];
+  const borrador = problemasTerminos.length > 0;
+
   const datePrefix = today.toISOString().split("T")[0];
   const cover = await fetchAndStoreCoverImage(draft.image_query, datePrefix, {
     fallbackQuery: fallbackQueryForCategory(category),
@@ -307,7 +340,7 @@ export async function generateDraftForToday({
       image: cover.url,
       category,
       date: publishDate,
-      published: true,
+      published: !borrador,
       published_sent: false,
       source: "AUTO",
       // Sale en la web a su hora. Con el flujo de aprobación (desactivado por
@@ -352,7 +385,10 @@ export async function generateDraftForToday({
   let backlinks = { skipped: true };
   const tiempoBacklinks = reloj.tope(MAX_ENLAZADO_MS, 5_000);
   try {
-    if (tiempoBacklinks < 8_000) {
+    if (borrador) {
+      // Los posts publicados no pueden enlazar a uno que no se ve.
+      backlinks = { skipped: true, reason: "borrador por términos principales" };
+    } else if (tiempoBacklinks < 8_000) {
       backlinks = { skipped: true, reason: "sin tiempo en el presupuesto" };
     } else {
       backlinks = await backlinkOldPosts({
@@ -420,6 +456,7 @@ export async function generateDraftForToday({
     busquedaDeLaLista: objetivo,
     sinBusquedas,
     clusterDelDia: dia?.cluster ?? null,
+    borradorPorTerminos: borrador ? describirProblemas(problemasTerminos) : null,
     sinEnlaceCluster: ["es", "en"].filter(
       (lang) => cluster && !contenidoFinal[lang].includes(`href="${clusterHref(cluster, lang)}"`),
     ),
@@ -453,6 +490,7 @@ export async function generateDraftForToday({
     image: cover.url,
     imageAttribution: cover.attribution,
     scheduledFor: publishDate.toISOString(),
+    published: !borrador,
     trendingItemsUsed: trending.length,
     trendingBySources: summarizeSources(trending),
     recentPostsConsidered: Math.min(corpus.length, 10),

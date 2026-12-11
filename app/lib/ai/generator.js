@@ -19,6 +19,14 @@ import {
   reservadasPermitidas,
 } from "../seo/clusters";
 import { respondeABusqueda } from "../seo/busquedasObjetivo";
+import { normalizarEnlaces } from "../enlacesContenido";
+import {
+  HEAD_TERMS,
+  MAX_MENCIONES_PROMPT,
+  contarMenciones,
+  describirProblemas,
+  problemasHeadTerms,
+} from "../seo/headTerms";
 import { metasRepetidas } from "./duplicados";
 import {
   MAX_GENERACION_MS,
@@ -40,7 +48,7 @@ const POST_TOOL = {
     properties: {
       title_es: {
         type: "string",
-        description: "Título en español. Punzante, no genérico.",
+        description: "Título en español (es el H1). Punzante, no genérico. Sin ningún TÉRMINO PRINCIPAL del prompt.",
       },
       title_en: {
         type: "string",
@@ -49,7 +57,7 @@ const POST_TOOL = {
       slug_es: {
         type: "string",
         description:
-          "Slug URL en español. Minúsculas, guiones, sin acentos, máx 70 chars.",
+          "Slug URL en español. Minúsculas, guiones, sin acentos, máx 70 chars. Sin ningún TÉRMINO PRINCIPAL del prompt.",
       },
       slug_en: {
         type: "string",
@@ -99,7 +107,7 @@ const POST_TOOL = {
       target_query_es: {
         type: "string",
         description:
-          "Búsqueda objetivo en español: una complementaria de la lista del prompt o una variante long tail cercana. NUNCA una PROHIBIDA.",
+          "Búsqueda objetivo en español: una complementaria de la lista del prompt o una variante long tail concreta. NUNCA una PROHIBIDA ni un TÉRMINO PRINCIPAL (ni que lo contenga).",
       },
       target_query_en: {
         type: "string",
@@ -108,7 +116,7 @@ const POST_TOOL = {
       meta_title_es: {
         type: "string",
         description:
-          "Meta title en español, MÁXIMO 49 caracteres (el sitio añade ' | Room 714'). Orientado a target_query_es. Distinto del título.",
+          "Meta title en español, MÁXIMO 49 caracteres (el sitio añade ' | Room 714'). Orientado a target_query_es. Distinto del título. Sin ningún TÉRMINO PRINCIPAL.",
       },
       meta_title_en: {
         type: "string",
@@ -186,8 +194,12 @@ ${clusters}
 - ES: ${RESERVED_QUERIES.es.map((q) => `"${q}"`).join(", ")}
 - EN: ${RESERVED_QUERIES.en.map((q) => `"${q}"`).join(", ")}
 ${excepcionReservadas(targetQuery)}
-### Casos anónimos (enlaza a uno SOLO si el tema encaja de verdad; máximo uno por idioma)
+${buildHeadTermsBlock()}
+### Casos aprobados (la ÚNICA lista de casos de cliente que puedes usar)
+Enlaza a uno SOLO si el tema encaja de verdad; máximo uno por idioma.
 ${cases}
+
+**No inventes casos de cliente.** No menciones clientes de Room 714, sectores concretos en los que hayamos trabajado ni cifras de proyectos reales (plazos, porcentajes de mejora, presupuestos, tamaños de equipo) salvo lo que dice literalmente la lista de casos aprobados de arriba. Nada de "un cliente del sector seguros", "en un proyecto reciente redujimos un 40 %" ni similares. Si necesitas un ejemplo, usa una empresa pública conocida que no sea cliente o un escenario hipotético presentado como tal ("imagina una empresa que…"), sin atribuírselo a Room 714.
 
 ### Qué tienes que entregar
 ${
@@ -201,7 +213,26 @@ ${
 - Exactamente UN enlace por idioma al **post principal del cluster elegido**, con su URL literal, dentro de un <p> del cuerpo (no en el cierre), donde el lector quiera profundizar. Anclaje descriptivo de lo que va a encontrar, no "aquí" ni "este artículo".
 - Exactamente UN enlace por idioma a **Cómo trabajamos** (ES \`${aboutHref("es")}\` · EN \`${aboutHref("en")}\`), dentro de un <p>, con anclaje natural. Anclaje sugerido para hoy: ES "${anclaEs}" · EN "${anclaEn}" (puedes declinarlo o ajustarlo para que encaje en la frase, pero no uses el mismo texto que en el enlace a la página del cluster).
 - Los tres enlaces van a URLs distintas y en párrafos distintos; ninguno se repite.
+- Ningún TÉRMINO PRINCIPAL en \`slug\`, \`title\` (H1), \`meta_title\` ni \`target_query\`; en el cuerpo, como mucho ${MAX_MENCIONES_PROMPT} veces cada uno y con la primera mención enlazada a su página.
 - Ángulo: la experiencia de cliente primero.`;
+}
+
+/**
+ * Los términos principales (app/lib/seo/headTerms.js) y su página dueña.
+ * Exportada solo para poder probarla.
+ */
+export function buildHeadTermsBlock() {
+  const lista = HEAD_TERMS.map(
+    (t) => `- ES "${t.es}" → \`${t.owner.es}\` · EN "${t.en}" → \`${t.owner.en}\``,
+  ).join("\n");
+  return `### TÉRMINOS PRINCIPALES (cada uno tiene su página dueña; el post no compite con ella)
+${lista}
+
+- No los uses, ni una frase que los contenga (tampoco con artículo o en plural: "desarrollo de un producto digital", "empresas de producto digital"), en \`slug\`, \`title\` (que es el H1), \`meta_title\` ni \`target_query\`, en ningún idioma.
+- En lugar del término genérico, elige una variante long tail concreta de lo que trata el post: por ejemplo "handoff entre diseño y desarrollo" o "cómo estimar un MVP", no "desarrollo de producto digital".
+- En el cuerpo, cada término **como máximo ${MAX_MENCIONES_PROMPT} veces** por idioma.
+- La **primera mención** de cada término en el cuerpo va enlazada a su página dueña, con su URL literal. Si esa URL es la de un enlace que ya tienes que poner (Cómo trabajamos o el post principal del cluster), ese mismo enlace cuenta: no añadas otro a la misma URL.
+`;
 }
 
 // La búsqueda objetivo del día (app/lib/seo/busquedasObjetivo.js): fija el
@@ -626,6 +657,15 @@ function applySeoRules(data, category, { cluster: clusterDelDia, targetQuery, pi
         warnings.push(`${lang}: ${field} contiene la búsqueda reservada "${q}"`);
       }
     }
+
+    // Términos principales mencionados sin enlace a su página dueña. Solo
+    // avisa: lo que bloquea (slug, título, metaTitle, repeticiones) lo mira
+    // problemasHeadTerms después.
+    for (const term of HEAD_TERMS) {
+      if (contarMenciones(data[key], lang).has(term.es) && !data[key].includes(`href="${term.owner[lang]}"`)) {
+        warnings.push(`${lang}: el cuerpo menciona "${term[lang]}" sin enlazar a ${term.owner[lang]}`);
+      }
+    }
   }
 
   if (targetQuery) {
@@ -723,12 +763,22 @@ export function validateGenerated(
       slugPropio: slugsPropios[lang] ?? data[`slug_${lang}`],
     });
   }
+  // Y las páginas dueñas de los términos principales, a las que enlaza su
+  // primera mención. Si la dueña es un post (el de fases), solo si se puede
+  // enlazar, como los principales.
+  const duenas = (lang) =>
+    HEAD_TERMS.map((t) => t.owner[lang]).filter((href) => {
+      if (!href.startsWith(`/${lang}/blog/`)) return true;
+      const c = CLUSTERS_POSICIONAMIENTO.find((k) => pillarHref(k, lang) === href);
+      return c ? pilarEnlazable(c, lang, { corpus, slugPropio: slugsPropios[lang] ?? data[`slug_${lang}`] }) : false;
+    });
   const allowed = (lang) =>
     new Set([
       clusterHref(cluster, lang),
       aboutHref(lang),
       ...(pillarHref(cluster, lang) ? [pillarHref(cluster, lang)] : []),
       ...caseHrefs(lang),
+      ...duenas(lang),
     ]);
   data.content_es = sanitizeInvalidLinks(data.content_es, validSlugsEs, "es", allowed("es"));
   data.content_en = sanitizeInvalidLinks(data.content_en, validSlugsEn, "en", allowed("en"));
@@ -737,7 +787,11 @@ export function validateGenerated(
     en: countInternalLinks(data.content_en, "en"),
   };
 
-  return applySeoRules(data, category, { cluster: clusterDelDia, targetQuery, pilares });
+  const resultado = applySeoRules(data, category, { cluster: clusterDelDia, targetQuery, pilares });
+  // Mismos target y rel que pone el editor del admin (enlacesContenido.js).
+  resultado.content_es = normalizarEnlaces(resultado.content_es);
+  resultado.content_en = normalizarEnlaces(resultado.content_en);
+  return resultado;
 }
 
 function buildUserPromptFromIdea({ category, chosenIdea, trending, recentPosts }) {
@@ -864,6 +918,10 @@ async function generateViaCreateBlogPostTool({
   // Si un intento falla por metadatos repetidos, el siguiente lo sabe: sin
   // esto, el reintento recibe el mismo prompt y puede repetir lo mismo.
   let aviso = "";
+  // El último borrador válido salvo por los términos principales. Si no se
+  // consigue uno limpio, se devuelve este marcado como borrador: mejor un
+  // borrador que revisar que un día sin post.
+  let conTerminos = null;
 
   for (let attempt = 1; attempt <= MAX_GENERATION_ATTEMPTS; attempt += 1) {
     // Lo que queda, descontando lo que hace falta después de generar.
@@ -930,7 +988,7 @@ async function generateViaCreateBlogPostTool({
       const validated = validateGenerated(toolUse.input, { recentPosts, category, cluster, targetQuery, corpus, slugsPropios });
       await reescribirDescripcionesLargas(validated, client);
       comprobarMetasUnicas(validated, corpus);
-      return {
+      const resultado = {
         ...validated,
         usage: {
           input_tokens: response.usage.input_tokens,
@@ -939,6 +997,14 @@ async function generateViaCreateBlogPostTool({
           cache_read_input_tokens: response.usage.cache_read_input_tokens,
         },
       };
+      // Términos principales en slug, título, metaTitle o repetidos en el
+      // cuerpo (app/lib/seo/headTerms.js): se regenera con el aviso.
+      const problemas = problemasHeadTerms(resultado, { slugsPropios });
+      if (!problemas.length) return resultado;
+      conTerminos = { resultado, problemas };
+      lastError = new Error(`términos principales: ${describirProblemas(problemas).join("; ")}`);
+      aviso = avisoTerminos(problemas);
+      console.error(`generatePost intento ${attempt}/${MAX_GENERATION_ATTEMPTS} — ${lastError.message}`);
     } catch (err) {
       lastError = err;
       if (err.metasRepetidas) {
@@ -950,9 +1016,32 @@ async function generateViaCreateBlogPostTool({
     }
   }
 
+  if (conTerminos) return marcarBorradorPorTerminos(conTerminos.resultado, conTerminos.problemas);
+
   throw new Error(
     `No se pudo generar un borrador válido tras ${intentos} ${intentos === 1 ? "intento" : "intentos"}: ${lastError?.message}. No se ha guardado ningún post.`,
   );
+}
+
+/** El aviso que recibe el reintento cuando el intento anterior usó términos principales. */
+function avisoTerminos(problemas) {
+  return `\n\n## AVISO DEL INTENTO ANTERIOR\n\nEl post incumplía la regla de TÉRMINOS PRINCIPALES:\n${describirProblemas(problemas)
+    .map((l) => `- ${l}`)
+    .join("\n")}\n\nEscríbelo de nuevo con una variante long tail concreta en slug, título, meta_title y target_query, y cada término como mucho ${MAX_MENCIONES_PROMPT} veces en el cuerpo.`;
+}
+
+/**
+ * Deja el borrador listo para guardarse SIN publicar: el orquestador lo guarda
+ * con published=false, el correo lo avisa y el panel lo marca. Exportada solo
+ * para poder probarla.
+ */
+export function marcarBorradorPorTerminos(data, problemas) {
+  data.seo = data.seo ?? { warnings: [] };
+  data.seo.headTerms = problemas;
+  data.seo.borrador = true;
+  for (const l of describirProblemas(problemas)) data.seo.warnings.push(`términos principales: ${l}`);
+  data.seo.warnings.push("se guarda como borrador: no se publica hasta que alguien lo revise");
+  return data;
 }
 
 // `cluster` y `targetQuery` son opcionales: sin ellos, el generador elige
