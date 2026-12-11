@@ -19,6 +19,7 @@ import {
   reservadasPermitidas,
 } from "../seo/clusters";
 import { respondeABusqueda } from "../seo/busquedasObjetivo";
+import { normalizarEnlaces } from "../enlacesContenido";
 import {
   HEAD_TERMS,
   MAX_MENCIONES_PROMPT,
@@ -786,7 +787,11 @@ export function validateGenerated(
     en: countInternalLinks(data.content_en, "en"),
   };
 
-  return applySeoRules(data, category, { cluster: clusterDelDia, targetQuery, pilares });
+  const resultado = applySeoRules(data, category, { cluster: clusterDelDia, targetQuery, pilares });
+  // Mismos target y rel que pone el editor del admin (enlacesContenido.js).
+  resultado.content_es = normalizarEnlaces(resultado.content_es);
+  resultado.content_en = normalizarEnlaces(resultado.content_en);
+  return resultado;
 }
 
 function buildUserPromptFromIdea({ category, chosenIdea, trending, recentPosts }) {

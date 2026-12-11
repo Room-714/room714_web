@@ -23,6 +23,7 @@ import { prisma } from "@/app/lib/prisma";
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { CANAL } from "@/app/lib/layout";
+import { normalizarEnlaces } from "@/app/lib/enlacesContenido";
 
 async function maybeRedirect(rawSlug, lang) {
   // Igual que en getPostBySlug: el param llega percent-encoded.
@@ -301,7 +302,9 @@ export default async function PostPage({ params }) {
              prose-h2:text-3xl sm:prose-h2:text-4xl
              prose-strong:text-black prose-strong:font-bold
              prose-img:rounded-xl"
-          dangerouslySetInnerHTML={{ __html: content }}
+          // target y rel según el href: los posts guardados desde el editor
+          // llevan nofollow y pestaña nueva también en los enlaces internos.
+          dangerouslySetInnerHTML={{ __html: normalizarEnlaces(content) }}
         />
 
         <ShareButton title={title} lang={lang} dict={dict.blog} />

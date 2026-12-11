@@ -9,6 +9,7 @@ import {
   problemasDeTraducciones,
 } from "./headTerms";
 import { aboutHref, pillarHref } from "./clusters";
+import { serviceSchema } from "./schema";
 
 // Un borrador que cumple: long tail en slug, título y metaTitle, y cada
 // término principal como mucho dos veces en el cuerpo.
@@ -148,5 +149,27 @@ describe("problemasHeadTerms (validación post-generación)", () => {
       "es:slug_es:empresa de producto digital",
       "en:meta_title_en:digital product company",
     ]);
+  });
+});
+
+describe("metadatos de las páginas y términos principales", () => {
+  const dic = { es: require("../../dictionaries/es.json"), en: require("../../dictionaries/en.json") };
+  const terminos = (texto) => headTermsIn(texto).map((t) => t.es);
+
+  it("la home solo lleva su término: empresa de producto digital", () => {
+    for (const lang of ["es", "en"]) {
+      expect(terminos(dic[lang].home.seo.title), lang).toEqual(["empresa de producto digital"]);
+      expect(terminos(dic[lang].home.seo.description), lang).toEqual(["empresa de producto digital"]);
+    }
+  });
+
+  it("Empezar de cero no compite por ninguno (desarrollo de producto digital es del post de fases)", () => {
+    for (const lang of ["es", "en"]) {
+      const pagina = dic[lang].situaciones.empezarDeCero;
+      expect(terminos(pagina.seoTitle), lang).toEqual([]);
+      expect(terminos(pagina.seoDescription), lang).toEqual([]);
+      const servicio = serviceSchema({ clave: "empezarDeCero", lang, url: "https://www.room714.com/x", description: "" });
+      expect(terminos(servicio.name), lang).toEqual([]);
+    }
   });
 });
