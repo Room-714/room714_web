@@ -14,6 +14,11 @@ const AVISO = "background:#fff4e5;border-left:4px solid #f59e0b;padding:10px 12p
 export function buildSeoSection(seo) {
   if (!seo) return "";
   const avisos = [];
+  if (seo.borradorPorTerminos?.length) {
+    avisos.push(
+      `<strong>Guardado como BORRADOR: no se publicará a las 07:30.</strong> Tras regenerarlo sigue compitiendo con una página comercial por un término principal:<br>${seo.borradorPorTerminos.map(escapar).join("<br>")}<br>Corrige slug, título, metaTitle o repeticiones en el admin y publícalo a mano.`,
+    );
+  }
   if (seo.sinBusquedas) {
     avisos.push(
       `No quedan búsquedas sin cubrir en la lista de ${escapar(seo.clusterDelDia)}: este post se ha generado como antes, con el tema de las tendencias. Hay que ampliar la lista (app/lib/seo/busquedasObjetivo.js).`,
@@ -65,7 +70,9 @@ export async function sendDraftReadyEmail({
     const { error } = await resend.emails.send({
       from: "Room 714 <onboarding@resend.dev>",
       to: [to],
-      subject: `Post de hoy listo: ${translationEs.title}`,
+      subject: seo?.borradorPorTerminos?.length
+        ? `Post de hoy en BORRADOR (revisar): ${translationEs.title}`
+        : `Post de hoy listo: ${translationEs.title}`,
       html: `
 <div style="font-family: sans-serif; color: #333; max-width: 640px;">
   <h2 style="border-bottom: 1px solid #eee; padding-bottom: 10px;">Post generado y programado</h2>

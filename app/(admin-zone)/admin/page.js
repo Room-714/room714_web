@@ -13,6 +13,7 @@ import PublishWorkflowModal from "./components/PublishWorkflowModal";
 import RegenerateModal from "./components/RegenerateModal";
 import LinkedInPanel from "./components/LinkedInPanel";
 import { CLUSTERS, clusterOfContent } from "@/app/lib/seo/clusters";
+import { describirProblemas, problemasDeTraducciones } from "@/app/lib/seo/headTerms";
 import { pedirGeneracion } from "./generacionIa";
 
 // Marca de LinkedIn en el listado. SOLO_WEB no lleva marca: es lo normal.
@@ -334,6 +335,22 @@ Desaparecerá del blog, del sitemap, de los relacionados y de los enlaces intern
 
   const now = new Date();
 
+  // Aviso de términos principales del post abierto, con lo que hay escrito en
+  // el formulario (el slug, el guardado). Solo si aún no está en vivo.
+  const slugsAbierto = posts.find((p) => p.id === formData.id)?.translations ?? [];
+  const avisoTerminosEditor =
+    formData.id && !isLivePost(formData)
+      ? problemasDeTraducciones(
+          ["es", "en"].map((lang) => ({
+            lang,
+            slug: slugsAbierto.find((t) => t.lang === lang)?.slug,
+            title: formData[`title_${lang}`],
+            metaTitle: formData[`metaTitle_${lang}`],
+            content: formData[`content_${lang}`],
+          })),
+        )
+      : [];
+
   // Filtramos por estado y fecha
   const scheduledPosts = posts.filter(
     (p) => p.published && new Date(p.date) > now,
@@ -348,6 +365,10 @@ Desaparecerá del blog, del sitemap, de los relacionados y de los enlaces intern
       post.translations?.find((t) => t.lang === "es")?.content,
       "es",
     );
+    // Aviso de términos principales (app/lib/seo/headTerms.js), calculado al
+    // vuelo como el cluster. Solo en lo que aún no se ve: los posts ya
+    // publicados no se tocan.
+    const problemasTerminos = isLivePost(post) ? [] : problemasDeTraducciones(post.translations);
     return (
       <button
         key={post.id}
@@ -376,6 +397,14 @@ Desaparecerá del blog, del sitemap, de los relacionados y de los enlaces intern
           {post.translations?.find((t) => t.lang === "es")?.title ||
             "Sin título"}
         </p>
+        {problemasTerminos.length > 0 && (
+          <span
+            title={describirProblemas(problemasTerminos).join("\n")}
+            className="mt-1 mr-1 inline-block px-1.5 rounded border text-[10px] font-bold border-red-400 text-red-800 bg-red-50"
+          >
+            ⚠ Compite con una página comercial
+          </span>
+        )}
         {flujoLinkedIn && MARCA_LINKEDIN[post.linkedinEstado] && (
           <span
             className={`mt-1 inline-block px-1.5 rounded border text-[10px] font-bold ${MARCA_LINKEDIN[post.linkedinEstado].clase}`}
@@ -696,6 +725,18 @@ Desaparecerá del blog, del sitemap, de los relacionados y de los enlaces intern
         >
           <div className="bg-white p-4 md:p-8 rounded-3xl shadow-xl border border-gray-200 mb-8">
             <form onSubmit={handleSubmit} className="space-y-8">
+              {avisoTerminosEditor.length > 0 && (
+                <div role="alert" className="bg-red-50 border border-red-300 text-red-900 px-6 py-4 rounded-2xl text-sm">
+                  <p className="font-bold">
+                    Este post compite con una página comercial por un término principal. Corrígelo antes de publicarlo:
+                  </p>
+                  <ul className="list-disc pl-5 mt-2">
+                    {describirProblemas(avisoTerminosEditor).map((l) => (
+                      <li key={l}>{l}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
               {formData.id && (
                 <div className="flex items-center justify-between bg-gray-50 px-6 py-4 rounded-2xl border border-gray-200">
                   <div>

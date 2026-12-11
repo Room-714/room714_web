@@ -36,6 +36,12 @@ describe("buildSeoSection", () => {
     expect(html).toContain("elegida por la IA, no de la lista");
   });
 
+  it("avisa de que el post se guardó como borrador por términos principales", () => {
+    const html = buildSeoSection({ ...base, borradorPorTerminos: ['ES: slug_es contiene "empresa de producto digital"'] });
+    expect(html).toContain("Guardado como BORRADOR: no se publicará a las 07:30.");
+    expect(html).toContain("slug_es contiene &quot;empresa de producto digital&quot;");
+  });
+
   it("escapa el HTML de la búsqueda", () => {
     expect(buildSeoSection({ ...base, busqueda: "<b>x</b>", busquedaDeLaLista: null })).toContain("&lt;b&gt;x&lt;/b&gt;");
   });

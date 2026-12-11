@@ -11,6 +11,7 @@
 // TEMAS_APROBADOS_DIC_2026: lo comprueba busquedasObjetivo.test.js.
 
 import { CATEGORY_CLUSTER } from "./clusters";
+import { headTermsIn } from "./headTerms";
 
 /**
  * Los 8 temas de la sección 4 de docs/seo-diciembre-2026.md, aprobados por
@@ -30,7 +31,11 @@ export const TEMAS_APROBADOS_DIC_2026 = [
   { cluster: "C2", tema: "Métricas de experiencia de cliente en un producto digital" },
 ];
 
-const aprobados = (cluster) => TEMAS_APROBADOS_DIC_2026.filter((t) => t.cluster === cluster).map((t) => t.tema);
+// Los que contienen un término principal (HEAD_TERMS, headTerms.js) se quedan
+// fuera de la cola desde el 2026-12-11: competirían con la página dueña del
+// término. Siguen en la lista de arriba como registro de lo aprobado.
+const aprobados = (cluster) =>
+  TEMAS_APROBADOS_DIC_2026.filter((t) => t.cluster === cluster && !headTermsIn(t.tema).length).map((t) => t.tema);
 
 /** En orden de prioridad: la primera sin cubrir es la que se usa. Lista de José, 2026-10-06. */
 export const BUSQUEDAS_OBJETIVO = {
@@ -67,7 +72,9 @@ export const BUSQUEDAS_OBJETIVO = {
   // Desarrollo.
   C3: [
     ...aprobados("C3"),
-    "fases del desarrollo de un producto digital",
+    // "fases del desarrollo de un producto digital" salió de aquí el
+    // 2026-12-11: es el post principal de C3 y la página dueña de "desarrollo
+    // de producto digital" (headTerms.js). Ya estaba cubierta.
     "cuánto cuesta desarrollar un producto digital",
     "software a medida o estándar: cómo decidir",
     "cómo modernizar software interno heredado",

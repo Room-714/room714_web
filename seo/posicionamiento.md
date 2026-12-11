@@ -4,6 +4,7 @@ Fuente de verdad para todo lo que Google lee de room714.com y para todo lo que s
 
 *Versión 1 · aprobada el 2026-09-25.*
 *Versión 1.1 · 2026-11-30: post principal de cada cluster, Cómo trabajamos como página de apoyo de "diseño y desarrollo de producto digital" y enlaces de los posts a Cómo trabajamos (PR #111).*
+*Versión 1.2 · 2026-12-11: términos principales con página dueña (sección 4.1). "Diseño y desarrollo de producto digital" pasa a Cómo trabajamos y "desarrollo de producto digital" al post de fases. Ningún post nuevo los persigue.*
 
 ## 1. Posicionamiento
 
@@ -90,9 +91,9 @@ Sin datos de volumen (no se inventan). Son candidatas razonables por intención 
 | Búsqueda fija (ES / EN) | Página asignada | Por qué esta página |
 |---|---|---|
 | empresa de producto digital / digital product company | **Home** | Es la búsqueda de marca-categoría: quien la hace busca *quién* hace producto digital, y la home es la respuesta completa (qué hacemos, para quién, casos, diagnóstico). Pedido explícito del encargo. |
-| diseño y desarrollo de producto digital / digital product design and development | **Home** (apoyo: **Cómo trabajamos**) | Es la definición completa del servicio (diseño + desarrollo), que solo la home cubre entera; las páginas de servicio cubren cada una una parte. Pedido explícito del encargo. Desde el 2026-11-30, Cómo trabajamos la refuerza: la lleva como título de sección (H2) con las tres fases del servicio y recibe enlaces de los posts con ese texto. No la lleva en su title ni en su H1, que siguen siendo de "estudio de producto digital". |
+| diseño y desarrollo de producto digital / digital product design and development | **Cómo trabajamos** (desde el 2026-12-11; antes, home con Cómo trabajamos de apoyo) | Cómo trabajamos ya la lleva como título de sección (H2) con las tres fases del servicio y recibe los enlaces de los posts con ese texto. Se resuelve así el riesgo de reparto con la home anotado el 2026-11-30. Su title y su H1 siguen siendo de "estudio de producto digital"; el title de la home todavía la menciona (ver 4.1, pendientes). |
 | estudio de producto digital Madrid / digital product studio | **Cómo trabajamos** | Intención de "quién es y cómo trabaja el estudio": equipo senior, método, fundador, Madrid. Es la página de identidad, y así la home no carga con una tercera búsqueda. En EN la búsqueda fija no lleva ciudad; el title y la description sí dicen Madrid. |
-| desarrollo de producto digital / digital product development | **Empezar de cero** | Es la única página cuyo contenido es el desarrollo de un producto de principio a fin ("de idea a producto digital en producción"). |
+| desarrollo de producto digital / digital product development | **Post "Fases del desarrollo de un producto digital"** (`/es/blog/fases-del-desarrollo-de-un-producto-digital` · `/en/blog/phases-of-digital-product-development`), desde el 2026-12-11; antes, Empezar de cero | Es el post principal de C3 y el contenido que responde de principio a fin a "cómo se desarrolla un producto digital". Empezar de cero sigue siendo la página del cluster 1 y conserva "de idea a producto digital". |
 | diseño de producto digital / digital product design | **Producto para tus clientes** | La página trata de diseñar (rediseñar) el producto que usa el cliente final, medido en conversión y abandono: es diseño de producto digital en su sentido más buscado. |
 | experiencia de cliente producto digital / customer experience digital product | **Producto para tus clientes** | La experiencia de cliente es literalmente el tema de la página, y es el foco del posicionamiento. Comparte página con "diseño de producto digital" porque ambas describen el mismo trabajo; no hay otra página que las pueda llevar sin canibalizar. |
 
@@ -101,6 +102,28 @@ Sin datos de volumen (no se inventan). Son candidatas razonables por intención 
 - Las páginas de caso no persiguen búsquedas fijas: viven de su long tail y enlazan a su página de servicio.
 - **Riesgo conocido de canibalización:** "diseño y desarrollo de producto digital" (home), "desarrollo de producto digital" (Empezar de cero) y "diseño de producto digital" (Producto para tus clientes) comparten palabras. Mientras no exista la página pilar (sección 6), Google puede preferir la home para las tres. Lo mitigan títulos que no se pisan (tabla de abajo) y enlaces internos coherentes: los posts enlazan a la página del cluster, no a la home. Hay que vigilarlo en Search Console (qué URL sale para cada búsqueda).
 - **Riesgo añadido el 2026-11-30:** con la sección de Cómo trabajamos y los enlaces de los posts, Google puede elegir Cómo trabajamos en lugar de la home para "diseño y desarrollo de producto digital". Es aceptable mientras alguna de las dos salga. Si se reparten las impresiones sin que ninguna suba, hay que decidir: o la búsqueda pasa a Cómo trabajamos (y entonces sale del title de la home), o se quita ese texto de los enlaces de los posts (`ABOUT_ANCHORS` en `app/lib/seo/clusters.js`).
+
+### 4.1 Términos principales y posts (desde el 2026-12-11)
+
+Tres búsquedas fijas son **términos principales**: tienen una página dueña y los posts nuevos no compiten con ella. En código: `HEAD_TERMS` en `app/lib/seo/headTerms.js`.
+
+| Término (ES / EN) | Página dueña |
+|---|---|
+| empresa de producto digital / digital product company | Home — `/es` · `/en` |
+| diseño y desarrollo de producto digital / digital product design and development | Cómo trabajamos — `/es/como-trabajamos` · `/en/how-we-work` |
+| desarrollo de producto digital / digital product development | Post de fases — `/es/blog/fases-del-desarrollo-de-un-producto-digital` · `/en/blog/phases-of-digital-product-development` |
+
+Reglas para los posts generados:
+- **Búsqueda objetivo y tema:** se rechaza cualquiera que sea un término principal o lo contenga, también con artículo o en plural ("desarrollo de un producto digital"). Se elige una variante long tail concreta ("handoff entre diseño y desarrollo"). Por eso salen de la cola tres de los temas aprobados el 2026-12-02: "Qué hace una empresa de producto digital…", "Diseño y desarrollo de producto digital: cómo es el proceso…" y "Desarrollo de producto digital: errores…".
+- **Slug, título (H1), meta title y búsqueda objetivo:** ningún término principal.
+- **Cuerpo:** cada término como mucho 2 veces por idioma (lo que pide el prompt), y la primera mención enlaza a su página dueña.
+- **Validación:** si slug, título o meta title llevan un término, o el cuerpo lo repite más de 3 veces, el generador lo regenera una vez con el aviso. Si sigue igual, el post se guarda como **borrador** (no sale a las 07:30), el correo lo avisa y el admin lo marca. La página dueña no se marca a sí misma.
+- **Casos de cliente:** solo los de la lista de casos aprobados (`CASES` en `app/lib/seo/clusters.js`). Nada de clientes, sectores o cifras de proyectos inventados.
+- Los posts ya publicados no se tocan.
+
+**Pendientes (páginas, no posts; no se han cambiado):**
+- El title de la home es "Empresa de producto digital: diseño y desarrollo". Si "diseño y desarrollo de producto digital" es de Cómo trabajamos, la home debería quedarse solo con "empresa de producto digital".
+- El meta title de Empezar de cero ("Desarrollo de producto digital desde la idea") compite ahora con el post de fases. Conviene orientarlo a "de idea a producto digital".
 
 ## 5. Metadatos propuestos
 
