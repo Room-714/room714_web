@@ -289,6 +289,12 @@
           "body": "A veces la herramienta es mala porque el proceso lo es. Lo decimos y lo trabajamos contigo."
         }
       ],
+      "verTambien": {
+        "antes": "¿Tu equipo se adapta al ERP o al CRM en lugar de al revés? Hacemos tu ",
+        "enlace": "ERP y CRM a medida, con agentes de IA",
+        "despues": ".",
+        "clave": "erpCrm"
+      },
       "hechoAntes": [
         {
           "clave": "saasAutogestion",
