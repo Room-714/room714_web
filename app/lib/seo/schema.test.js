@@ -186,6 +186,14 @@ describe("serviceSchema de la landing de IA en tu empresa", () => {
     expect(s.areaServed).toEqual({ "@type": "Country", name: "España" });
   });
 
+  it("la landing de ERP y CRM a medida, también con área España", async () => {
+    const { serviceSchema } = await import("./schema");
+    const s = serviceSchema({ clave: "erpCrm", lang: "es", url: "u", description: "d" });
+    expect(s.name).toBe("ERP y CRM a medida con agentes de IA");
+    expect(s.areaServed).toEqual({ "@type": "Country", name: "España" });
+    expect(serviceSchema({ clave: "erpCrm", lang: "en", url: "u", description: "d" })).toBeNull();
+  });
+
   it("las demás páginas de servicio no cambian: sin areaServed", async () => {
     const { serviceSchema } = await import("./schema");
     const s = serviceSchema({ clave: "iaProducto", lang: "es", url: "u", description: "d" });

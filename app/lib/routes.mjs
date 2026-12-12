@@ -67,6 +67,9 @@ export const TODAS = { ...ROUTES, ...CASOS };
  */
 export const SOLO_ES = {
   incorporarIa: "/incorporar-ia-empresa",
+  // Landing de Google Ads (diciembre de 2026), colgada de Producto para tu
+  // equipo, que la enlaza.
+  erpCrm: "/producto-para-tu-equipo/erp-crm-a-medida",
 };
 
 export const IDIOMAS = ["es", "en"];

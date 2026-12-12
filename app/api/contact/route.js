@@ -3,8 +3,40 @@ import { Resend } from "resend";
 import { guardarLead, normalizarCampana } from "@/app/lib/leads/guardar";
 import { BUZON_CONTACTO, REMITENTE, escaparHtml } from "@/app/lib/leads/email";
 import { ORIGENES } from "@/app/data/incorporarIa";
+import { ORIGEN_ERP_CRM } from "@/app/data/erpCrmAMedida";
+import {
+  CALCULADORA,
+  formatearEuros,
+  normalizarCalculadora,
+} from "@/app/lib/calculadoraErp";
 
-const ORIGENES_VALIDOS = new Set([ORIGENES.hablemos, ORIGENES.landing]);
+const ORIGENES_VALIDOS = new Set([ORIGENES.hablemos, ORIGENES.landing, ORIGEN_ERP_CRM]);
+
+const textoCorto = (v, max = 200) =>
+  typeof v === "string" && v.trim() ? v.trim().slice(0, max) : null;
+
+/** Filas del email para la landing de ERP y CRM a medida. */
+function filasErpCrm({ herramienta, calculadora }, e) {
+  const filas = [`<p><strong>Herramienta principal:</strong> ${e(herramienta || "—")}</p>`];
+  if (!calculadora) {
+    filas.push("<p><strong>Calculadora:</strong> no la ha usado</p>");
+    return filas.join("");
+  }
+  const { entrada, resultado, supuestos } = calculadora;
+  const ajustados = Object.entries(supuestos)
+    .filter(([k, v]) => CALCULADORA.supuestos[k].valor !== v)
+    .map(([k, v]) => `${CALCULADORA.supuestos[k].etiqueta}: ${v}`);
+  filas.push(
+    `<p><strong>Calculadora:</strong> ${e(
+      `${entrada.personas} personas · ${CALCULADORA.herramientas[entrada.herramientas].etiqueta} · trabajo manual ${CALCULADORA.manual[entrada.manual].etiqueta.toLowerCase()}`,
+    )}<br>` +
+      `Total ${resultado.anios} años: ${e(formatearEuros(resultado.total))} ` +
+      `(licencias ${e(formatearEuros(resultado.licencias))}, partner ${e(formatearEuros(resultado.personalizaciones))}, manual ${e(formatearEuros(resultado.manual))})<br>` +
+      `Ahorro mostrado (hasta 80 %): ${e(formatearEuros(resultado.ahorro))}<br>` +
+      `Supuestos ajustados: ${e(ajustados.length ? ajustados.join(" · ") : "ninguno")}</p>`,
+  );
+  return filas.join("");
+}
 
 // Logs: una línea al ir bien y otra al fallar, SIN datos personales (ni
 // nombre, ni email, ni mensaje): solo el origen y si viene de campaña.
@@ -28,6 +60,15 @@ export async function POST(req) {
     // el formulario de siempre.
     const origen = ORIGENES_VALIDOS.has(body.origen) ? body.origen : ORIGENES.hablemos;
     const c = normalizarCampana(campana);
+    // Landing de ERP y CRM: la herramienta y, si se usó, la calculadora, que
+    // el servidor recalcula en lugar de fiarse del navegador.
+    const esErpCrm = origen === ORIGEN_ERP_CRM;
+    const erpCrm = esErpCrm
+      ? {
+          herramienta: textoCorto(body.herramienta),
+          calculadora: normalizarCalculadora(body.calculadora),
+        }
+      : null;
 
     // Formateamos los intereses para evitar errores si el array está vacío
     const formattedInterests =
@@ -45,6 +86,7 @@ export async function POST(req) {
       mensaje: message,
       situacion: Array.isArray(interests) ? interests.join(", ") : null,
       empleados: employees,
+      respuestas: erpCrm ?? undefined,
       campana: c,
     });
 
@@ -62,7 +104,9 @@ export async function POST(req) {
       subject:
         origen === ORIGENES.landing
           ? `New Project Inquiry from ${name} · IA en tu empresa`
-          : `New Project Inquiry from ${name}`,
+          : esErpCrm
+            ? `New Project Inquiry from ${name} · ERP y CRM a medida`
+            : `New Project Inquiry from ${name}`,
       html: `
         <div style="font-family: sans-serif; color: #333; max-width: 600px;">
           <h2 style="border-bottom: 1px solid #eee; padding-bottom: 10px;">New Contact Form Submission</h2>
@@ -70,7 +114,8 @@ export async function POST(req) {
           <p><strong>Name:</strong> ${e(name)}</p>
           <p><strong>Email:</strong> ${e(email)}</p>
           <p><strong>Company:</strong> ${e(company || "—")}</p>
-          ${origen === ORIGENES.landing ? `<p><strong>Employees:</strong> ${e(employees || "—")}</p>` : `<p><strong>Situation:</strong> ${e(formattedInterests)}</p>`}
+          ${origen === ORIGENES.landing || esErpCrm ? `<p><strong>Employees:</strong> ${e(employees || "—")}</p>` : `<p><strong>Situation:</strong> ${e(formattedInterests)}</p>`}
+          ${esErpCrm ? filasErpCrm(erpCrm, e) : ""}
           ${filaCampana}
           <p style="margin-top: 20px;"><strong>Message:</strong></p>
           <!-- pre-wrap respeta los saltos de línea del mensaje: el texto va
