@@ -195,6 +195,15 @@ describe("SOLO_ES", () => {
     expect(() => path("incorporarIa", "en")).toThrow(/castellano/);
   });
 
+  it("la landing de ERP y CRM cuelga de Producto para tu equipo, solo en castellano", () => {
+    expect(path("erpCrm", "es")).toBe("/es/producto-para-tu-equipo/erp-crm-a-medida");
+    expect(() => path("erpCrm", "en")).toThrow(/castellano/);
+    expect(guardasSoloEs()).toContainEqual({
+      de: "/en/producto-para-tu-equipo/erp-crm-a-medida",
+      a: "/en",
+    });
+  });
+
   it("no choca con ninguna ruta bilingüe", () => {
     const rutasEs = new Set(Object.values(TODAS).map((r) => r.es));
     for (const ruta of Object.values(SOLO_ES)) expect(rutasEs.has(ruta)).toBe(false);

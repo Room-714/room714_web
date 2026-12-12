@@ -95,6 +95,11 @@ const SERVICES = {
     es: "Consultoría para incorporar la IA en la empresa",
     areaServed: { "@type": "Country", name: "España" },
   },
+  // Landing de campaña, también solo en castellano y para España.
+  erpCrm: {
+    es: "ERP y CRM a medida con agentes de IA",
+    areaServed: { "@type": "Country", name: "España" },
+  },
 };
 
 /**

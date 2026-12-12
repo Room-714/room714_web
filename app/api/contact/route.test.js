@@ -79,3 +79,56 @@ describe("POST /api/contact", () => {
     expect(todoLoRegistrado()).not.toContain(FORMULARIO.email);
   });
 });
+
+describe("POST /api/contact desde la landing de ERP y CRM a medida", () => {
+  const ERP = {
+    origen: "landing-erp-crm",
+    name: "Nombre Apellido",
+    email: "persona@empresa.test",
+    company: "Empresa",
+    employees: "De 51 a 250",
+    herramienta: "Excel y un ERP de mercado",
+    message: "",
+    interests: [],
+    campana: { gclid: "TEST123", utm_campaign: "erp-crm" },
+  };
+
+  it("guarda el origen, la herramienta y la calculadora recalculada en el servidor", async () => {
+    const res = await POST(
+      peticion({
+        ...ERP,
+        calculadora: {
+          entrada: { personas: 30, herramientas: "ambos", manual: "bastante" },
+          supuestos: { partner: 20 },
+          resultado: { total: 1 }, // lo que diga el navegador se ignora
+        },
+      }),
+    );
+    expect(res.status).toBe(200);
+    const lead = guardarLead.mock.calls[0][0];
+    expect(lead.origen).toBe("landing-erp-crm");
+    expect(lead.empleados).toBe("De 51 a 250");
+    expect(lead.campana).toEqual({ gclid: "TEST123", utm_campaign: "erp-crm" });
+    expect(lead.respuestas.herramienta).toBe("Excel y un ERP de mercado");
+    expect(lead.respuestas.calculadora.resultado.total).toBe(273167);
+    expect(lead.respuestas.calculadora.resultado.ahorro).toBe(218533);
+
+    const correo = enviar.mock.calls[0][0];
+    expect(correo.subject).toContain("ERP y CRM a medida");
+    expect(correo.html).toContain("Excel y un ERP de mercado");
+    expect(correo.html).toContain("273.167");
+    expect(correo.html).toContain("Supuestos ajustados: ninguno");
+  });
+
+  it("sin calculadora también se envía, y lo dice el correo", async () => {
+    const res = await POST(peticion(ERP));
+    expect(res.status).toBe(200);
+    expect(guardarLead.mock.calls[0][0].respuestas.calculadora).toBeNull();
+    expect(enviar.mock.calls[0][0].html).toContain("no la ha usado");
+  });
+
+  it("los demás orígenes no guardan respuestas", async () => {
+    await POST(peticion(FORMULARIO));
+    expect(guardarLead.mock.calls[0][0].respuestas).toBeUndefined();
+  });
+});
