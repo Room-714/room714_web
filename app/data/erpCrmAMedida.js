@@ -37,7 +37,7 @@ export const ERP_CRM = {
   },
 
   porQueAhora: {
-    titulo: "Por qué ahora",
+    titulo: "¿Por qué ahora?",
     parrafos: [
       "La IA agéntica ha abaratado el desarrollo de software. Tener herramientas propias, hechas para tus procesos, ha dejado de ser cosa de grandes empresas.",
       "Y no se queda en pantallas: los agentes de IA ejecutan procesos. Pasan datos de una herramienta a otra, preparan documentos o avisan cuando algo se sale de lo normal, mientras tu equipo decide lo que importa.",

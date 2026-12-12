@@ -5,6 +5,7 @@ import Navbar from "@/app/components/Navbar";
 import PrimaryButton from "@/app/components/PrimaryButton";
 import CalculadoraErp from "@/app/components/erpCrm/CalculadoraErp";
 import FormularioErp from "@/app/components/erpCrm/FormularioErp";
+import { CafeHumeante, RelojArena, RobotAgentico } from "@/app/components/erpCrm/Dibujos";
 import { getDictionary } from "@/app/dictionaries";
 import { SITE_URL } from "@/app/lib/seo/urls";
 import { socialMeta } from "@/app/lib/seo/social";
@@ -113,29 +114,40 @@ export default async function ErpCrmAMedidaPage({ params }) {
           </div>
         </header>
 
-        {/* b) El problema, en la caja roja de la landing de IA */}
+        {/* b) El problema, en la caja roja de la landing de IA: el café
+            humeante a la izquierda y el texto a la derecha. */}
         <section className="rounded-[50px] bg-red-700 text-white px-6 py-12 md:px-12 md:py-16 lg:px-16 mb-16 lg:mb-24">
-          <h2 className={`${H2} mb-8 max-w-4xl text-balance`}>{T.problema.titulo}</h2>
-          <ul className="grid md:grid-cols-2 gap-x-12 gap-y-6">
-            {T.problema.puntos.map((punto) => (
-              <li key={punto} className="flex gap-4">
-                <span className="font-hand text-white text-2xl shrink-0 leading-tight" aria-hidden="true">
-                  ·
-                </span>
-                <p className={`${TEXTO} text-white/90`}>{punto}</p>
-              </li>
-            ))}
-          </ul>
+          <div className="grid md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] gap-10 lg:gap-16 items-center">
+            <CafeHumeante className="w-44 md:w-full max-w-xs mx-auto" />
+            <div>
+              <h2 className={`${H2} mb-8 text-balance`}>{T.problema.titulo}</h2>
+              <ul className="flex flex-col gap-5">
+                {T.problema.puntos.map((punto) => (
+                  <li key={punto} className="flex gap-4">
+                    <span className="font-hand text-white text-2xl shrink-0 leading-tight" aria-hidden="true">
+                      ·
+                    </span>
+                    <p className={`${TEXTO} text-white/90`}>{punto}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </section>
 
-        {/* c) Por qué ahora */}
-        <Seccion titulo={T.porQueAhora.titulo}>
-          <div className="max-w-4xl flex flex-col gap-6">
-            {T.porQueAhora.parrafos.map((p) => (
-              <p key={p} className={`${TEXTO} text-gray-300`}>{p}</p>
-            ))}
+        {/* c) ¿Por qué ahora? El texto a la izquierda y el reloj de arena a
+            la derecha, en el lado opuesto al café. */}
+        <section className="mb-16 lg:mb-24 grid md:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] gap-10 lg:gap-16 items-center">
+          <div>
+            <h2 className={`${H2} text-white mb-8 text-balance`}>{T.porQueAhora.titulo}</h2>
+            <div className="flex flex-col gap-6">
+              {T.porQueAhora.parrafos.map((p) => (
+                <p key={p} className={`${TEXTO} text-gray-300`}>{p}</p>
+              ))}
+            </div>
           </div>
-        </Seccion>
+          <RelojArena className="w-36 md:w-full max-w-60 mx-auto" />
+        </section>
 
         {/* d) Calculadora */}
         <Seccion id={ANCLAS.calculadora} titulo={T.calculadora.titulo}>
@@ -172,13 +184,18 @@ export default async function ErpCrmAMedidaPage({ params }) {
           </p>
         </Seccion>
 
-        {/* f) Honestidad */}
-        <Seccion titulo={T.honestidad.titulo}>
-          <p className={`${TEXTO} text-gray-300 max-w-4xl mb-8`}>{T.honestidad.texto}</p>
-          <p className="font-hand text-red-500 text-2xl md:text-3xl lg:text-4xl leading-[1.45] text-balance max-w-4xl">
-            {T.honestidad.remate}
-          </p>
-        </Seccion>
+        {/* f) Honestidad: el robot agéntico a la izquierda, en el mismo lado
+            que el café, y el texto a la derecha. */}
+        <section className="mb-16 lg:mb-24 grid md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] gap-10 lg:gap-16 items-center">
+          <RobotAgentico className="w-52 md:w-full max-w-xs mx-auto" />
+          <div>
+            <h2 className={`${H2} text-white mb-8 text-balance`}>{T.honestidad.titulo}</h2>
+            <p className={`${TEXTO} text-gray-300 mb-8`}>{T.honestidad.texto}</p>
+            <p className="font-hand text-red-500 text-2xl md:text-3xl lg:text-4xl leading-[1.45] text-balance">
+              {T.honestidad.remate}
+            </p>
+          </div>
+        </section>
 
         {/* g) Preguntas frecuentes, desplegables */}
         <Seccion titulo={T.faq.titulo}>
