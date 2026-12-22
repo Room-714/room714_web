@@ -23,6 +23,7 @@ import { normalizarEnlaces } from "../enlacesContenido";
 import {
   HEAD_TERMS,
   MAX_MENCIONES_PROMPT,
+  headTermsDe,
   contarMenciones,
   describirProblemas,
   problemasHeadTerms,
@@ -222,8 +223,10 @@ ${
  * Exportada solo para poder probarla.
  */
 export function buildHeadTermsBlock() {
-  const lista = HEAD_TERMS.map(
-    (t) => `- ES "${t.es}" → \`${t.owner.es}\` · EN "${t.en}" → \`${t.owner.en}\``,
+  const lista = HEAD_TERMS.map((t) =>
+    t.en
+      ? `- ES "${t.es}" → \`${t.owner.es}\` · EN "${t.en}" → \`${t.owner.en}\``
+      : `- ES "${t.es}" → \`${t.owner.es}\` (solo en castellano)`,
   ).join("\n");
   return `### TÉRMINOS PRINCIPALES (cada uno tiene su página dueña; el post no compite con ella)
 ${lista}
@@ -661,7 +664,7 @@ function applySeoRules(data, category, { cluster: clusterDelDia, targetQuery, pi
     // Términos principales mencionados sin enlace a su página dueña. Solo
     // avisa: lo que bloquea (slug, título, metaTitle, repeticiones) lo mira
     // problemasHeadTerms después.
-    for (const term of HEAD_TERMS) {
+    for (const term of headTermsDe(lang)) {
       if (contarMenciones(data[key], lang).has(term.es) && !data[key].includes(`href="${term.owner[lang]}"`)) {
         warnings.push(`${lang}: el cuerpo menciona "${term[lang]}" sin enlazar a ${term.owner[lang]}`);
       }
@@ -767,7 +770,7 @@ export function validateGenerated(
   // primera mención. Si la dueña es un post (el de fases), solo si se puede
   // enlazar, como los principales.
   const duenas = (lang) =>
-    HEAD_TERMS.map((t) => t.owner[lang]).filter((href) => {
+    headTermsDe(lang).map((t) => t.owner[lang]).filter((href) => {
       if (!href.startsWith(`/${lang}/blog/`)) return true;
       const c = CLUSTERS_POSICIONAMIENTO.find((k) => pillarHref(k, lang) === href);
       return c ? pilarEnlazable(c, lang, { corpus, slugPropio: slugsPropios[lang] ?? data[`slug_${lang}`] }) : false;

@@ -5,6 +5,7 @@ Fuente de verdad para todo lo que Google lee de room714.com y para todo lo que s
 *Versión 1 · aprobada el 2026-09-25.*
 *Versión 1.1 · 2026-11-30: post principal de cada cluster, Cómo trabajamos como página de apoyo de "diseño y desarrollo de producto digital" y enlaces de los posts a Cómo trabajamos (PR #111).*
 *Versión 1.2 · 2026-12-11: términos principales con página dueña (sección 4.1). "Diseño y desarrollo de producto digital" pasa a Cómo trabajamos y "desarrollo de producto digital" al post de fases. Ningún post nuevo los persigue.*
+*Versión 1.3 · 2026-12-22: términos principales solo en castellano (sección 4.2) para las páginas de servicio Software a medida y Automatización de procesos con IA, y para la landing de ERP y CRM a medida. Se retira la landing «IA en tu empresa» (`/es/incorporar-ia-empresa`, 301 a Automatización de procesos con IA), que hereda sus términos.*
 
 ## 1. Posicionamiento
 
@@ -124,6 +125,20 @@ Reglas para los posts generados:
 **Páginas ajustadas al nuevo reparto (2026-12-11, sección 5):**
 - Home: el title se queda solo con "empresa de producto digital" ("Empresa de producto digital en Madrid"; en EN, "Digital product company in Madrid"). Ya no lleva "diseño y desarrollo".
 - Empezar de cero: title, meta description y nombre del servicio en el JSON-LD pasan a "de idea a producto digital en producción". Ya no llevan "desarrollo de producto digital".
+
+### 4.2 Términos principales solo en castellano (desde el 2026-12-22)
+
+Páginas que solo existen en castellano (`SOLO_ES` en `app/lib/routes.mjs`), destino de campañas de Google Ads en España. Sus términos no tienen equivalente inglés: en `HEAD_TERMS` llevan `en: null` y solo cuentan en los textos en castellano. Las mismas reglas de la sección 4.1 para los posts.
+
+| Término (solo ES) | Página dueña |
+|---|---|
+| software a medida · desarrollo de software a medida · software a medida para empresas · empresa de desarrollo de software | Software a medida — `/es/software-a-medida` |
+| automatización de procesos con IA · agentes de IA para empresas · inteligencia artificial para empresas · digitalización de procesos · IA para empresas · implementar IA en la empresa | Automatización de procesos con IA — `/es/automatizacion-de-procesos-con-ia` |
+| ERP a medida · CRM a medida | ERP y CRM a medida — `/es/producto-para-tu-equipo/erp-crm-a-medida` |
+
+- "IA para empresas" e "implementar IA en la empresa" eran el objetivo de la landing «IA en tu empresa» (`/es/incorporar-ia-empresa`), retirada el 2026-12-22. Nunca estuvieron en esta tabla; pasan a Automatización de procesos con IA, que recibe también la 301 de la landing.
+- Sale de la cola del generador la búsqueda "software a medida o estándar: cómo decidir" (C3): contiene un término principal y la página dueña la responde en su FAQ.
+- **Riesgo de canibalización:** "software a medida" (Software a medida) y "ERP a medida" / "CRM a medida" (landing de ERP y CRM) comparten intención. Las dos páginas se enlazan entre sí; vigilar en Search Console qué URL sale para cada búsqueda.
 
 ## 5. Metadatos propuestos
 

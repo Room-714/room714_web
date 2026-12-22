@@ -76,7 +76,9 @@ export const BUSQUEDAS_OBJETIVO = {
     // 2026-12-11: es el post principal de C3 y la página dueña de "desarrollo
     // de producto digital" (headTerms.js). Ya estaba cubierta.
     "cuánto cuesta desarrollar un producto digital",
-    "software a medida o estándar: cómo decidir",
+    // "software a medida o estándar: cómo decidir" salió de aquí el
+    // 2026-12-22: "software a medida" es un término principal de la página
+    // /es/software-a-medida (headTerms.js), que responde a esa duda en su FAQ.
     "cómo modernizar software interno heredado",
     "cómo integrar IA en un producto digital existente",
     "cómo elegir el stack tecnológico de un producto digital",

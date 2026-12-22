@@ -1,6 +1,8 @@
 import { getDictionary } from "@/app/dictionaries";
 import Image from "next/image";
 import Link from "next/link";
+import { FraseConEnlaces } from "@/app/components/servicio/Bloques";
+import { ENLACES_SERVICIOS } from "@/app/data/enlacesServicios";
 import { ArrowRight, Phone } from "lucide-react";
 import Navbar from "@/app/components/Navbar";
 import PrimaryButton from "@/app/components/PrimaryButton";
@@ -189,6 +191,17 @@ export default async function ComoTrabajamosPage({ params }) {
                 </article>
               ))}
             </div>
+            {/* Enlaces de texto a las páginas de servicio, solo en castellano */}
+            {lang === "es" && (
+              <div className="mt-10">
+                <FraseConEnlaces
+                  partes={ENLACES_SERVICIOS.comoTrabajamos}
+                  placement="como_trabajamos_servicios"
+                  className="text-gray-700"
+                  enlace="text-black"
+                />
+              </div>
+            )}
           </div>
         </section>
 

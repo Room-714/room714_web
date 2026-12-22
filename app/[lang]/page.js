@@ -2,6 +2,8 @@
 import { getDictionary } from "@/app/dictionaries";
 import Image from "next/image";
 import Link from "next/link";
+import { FraseConEnlaces } from "@/app/components/servicio/Bloques";
+import { ENLACES_SERVICIOS } from "@/app/data/enlacesServicios";
 import { Phone } from "lucide-react";
 import ServiceCard from "@/app/components/ServiceCard";
 import PrimaryButton from "@/app/components/PrimaryButton";
@@ -211,6 +213,19 @@ export default async function Home({ params }) {
               </div>
             ))}
           </div>
+
+          {/* Enlaces de texto a las páginas de servicio, que solo existen
+              en castellano. */}
+          {lang === "es" && (
+            <div className="-mt-12 mb-20">
+              <FraseConEnlaces
+                partes={ENLACES_SERVICIOS.home}
+                placement="home_servicios"
+                className="text-gray-700"
+                enlace="text-black"
+              />
+            </div>
+          )}
 
           {/* Rótulo a mano que separa la lista numerada de las tarjetas */}
           <p className={`font-hand text-red-500 ${TITULAR} leading-[1.45] mb-8`}>
