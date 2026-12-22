@@ -82,7 +82,7 @@ export default async function PrivacyPage({ params }) {
             <p>{dict.privacy.cv_text}</p>
           </section>
 
-          {/* Formularios de contacto y cuestionario de IA */}
+          {/* Formularios de contacto (y respuestas antiguas del cuestionario de IA) */}
           <section>
             <h2 className="font-title text-xl font-bold mb-4 uppercase tracking-wider text-red-600">
               5. {dict.privacy.forms_title}
