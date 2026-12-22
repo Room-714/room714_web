@@ -34,8 +34,7 @@ export default function ContactClient({ dict }) {
   const [status, setStatus] = useState("idle");
   // El valor inicial se deriva de la URL en lugar de fijarse en un efecto:
   // así la pastilla ya viene marcada en el HTML del servidor y no parpadea.
-  // El envío y los campos viven en ContactForm, que se reutiliza en la
-  // landing de IA en tu empresa.
+  // El envío y los campos viven en ContactForm.
   const [producto, setProducto] = useState(elegidaEnLaUrl);
 
   // El efecto es para cuando se llega por navegación de cliente, donde el

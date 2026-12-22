@@ -6,7 +6,10 @@
 // mencionar poco, y la primera mención enlaza a su dueña. Así el post apoya a
 // la página en vez de quitarle el puesto en Google.
 //
-// Asignación aprobada el 2026-12-11 (seo/posicionamiento.md v1.2).
+// Asignación aprobada el 2026-12-11 (seo/posicionamiento.md v1.2). Desde el
+// 2026-12-22 (v1.3) hay también términos solo en castellano, cuya dueña es
+// una página de SOLO_ES: llevan `en: null` y `owner.en: null`, y en inglés
+// no cuentan.
 
 import { aboutHref, pillarHref } from "./clusters";
 import { path } from "../routes.mjs";
@@ -28,7 +31,33 @@ export const HEAD_TERMS = [
     // El post de fases (post principal de C3).
     owner: { es: pillarHref("C3", "es"), en: pillarHref("C3", "en") },
   },
+
+  // Solo en castellano (v1.3, 2026-12-22).
+  ...soloEs("softwareAMedida", [
+    "software a medida",
+    "desarrollo de software a medida",
+    "software a medida para empresas",
+    "empresa de desarrollo de software",
+  ]),
+  // Incluye los dos de la landing «IA en tu empresa», retirada el 2026-12-22.
+  ...soloEs("automatizacionIa", [
+    "automatización de procesos con IA",
+    "agentes de IA para empresas",
+    "inteligencia artificial para empresas",
+    "digitalización de procesos",
+    "IA para empresas",
+    "implementar IA en la empresa",
+  ]),
+  ...soloEs("erpCrm", ["ERP a medida", "CRM a medida"]),
 ];
+
+/** Términos sin versión inglesa, con su dueña en SOLO_ES (routes.mjs). */
+function soloEs(clave, terminos) {
+  return terminos.map((es) => ({ es, en: null, owner: { es: path(clave, "es"), en: null } }));
+}
+
+/** Los términos que existen en un idioma (los de solo castellano no cuentan en inglés). */
+export const headTermsDe = (lang) => HEAD_TERMS.filter((t) => t[lang] && t.owner[lang]);
 
 /** Menciones de cada término que el prompt permite en el cuerpo, por idioma. */
 export const MAX_MENCIONES_PROMPT = 2;
@@ -70,7 +99,7 @@ export function normalizarParaTerminos(texto) {
 // desarrollo de producto digital" se consume antes que "desarrollo de
 // producto digital", que va dentro.
 const terminosDe = (lang) =>
-  HEAD_TERMS.map((t) => ({ term: t, frase: normalizarParaTerminos(t[lang]) })).sort((a, b) => b.frase.length - a.frase.length);
+  headTermsDe(lang).map((t) => ({ term: t, frase: normalizarParaTerminos(t[lang]) })).sort((a, b) => b.frase.length - a.frase.length);
 
 /**
  * Cuántas veces aparece cada término en un texto, en un idioma. Una mención
@@ -109,7 +138,7 @@ export function headTermsIn(texto) {
 function propios(lang, slugsPropios = {}) {
   const slug = slugsPropios[lang];
   if (!slug) return new Set();
-  return new Set(HEAD_TERMS.filter((t) => t.owner[lang] === `/${lang}/blog/${slug}`).map((t) => t.es));
+  return new Set(headTermsDe(lang).filter((t) => t.owner[lang] === `/${lang}/blog/${slug}`).map((t) => t.es));
 }
 
 /**

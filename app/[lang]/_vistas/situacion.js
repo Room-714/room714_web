@@ -126,22 +126,26 @@ export function situacion(clave) {
                   </div>
                 ))}
               </div>
-              {/* Enlace a una página hermana (hoy solo IA en el producto, en
-                  castellano, hacia «Incorporar la IA en tu empresa») */}
-              {t.verTambien && (
-                <p className="font-body text-base md:text-lg text-gray-400 leading-normal mt-8">
-                  {t.verTambien.antes}
+              {/* Enlaces a páginas hermanas, solo en castellano: las
+                  landings y páginas de servicio de SOLO_ES. Uno o varios,
+                  cada uno en su párrafo. */}
+              {[t.verTambien ?? []].flat().map((v) => (
+                <p
+                  key={v.clave}
+                  className="font-body text-base md:text-lg text-gray-400 leading-normal mt-8"
+                >
+                  {v.antes}
                   <Link
-                    href={path(t.verTambien.clave, lang)}
+                    href={path(v.clave, lang)}
                     data-track="cta_click"
-                    data-track-placement={`situacion_${clave}_ver_tambien`}
+                    data-track-placement={`situacion_${clave}_ver_tambien_${v.clave}`}
                     className="text-white underline hover:text-red-500"
                   >
-                    {t.verTambien.enlace}
+                    {v.enlace}
                   </Link>
-                  {t.verTambien.despues}
+                  {v.despues}
                 </p>
-              )}
+              ))}
             </Seccion>
 
             {/* Lo hemos hecho antes */}

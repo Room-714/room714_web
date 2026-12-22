@@ -173,3 +173,46 @@ describe("metadatos de las páginas y términos principales", () => {
     }
   });
 });
+
+describe("HEAD_TERMS solo en castellano (v1.3)", () => {
+  const dueña = (es) => HEAD_TERMS.find((t) => t.es === es);
+
+  it("las páginas nuevas y la landing de ERP y CRM son dueñas de sus términos", () => {
+    for (const t of ["software a medida", "desarrollo de software a medida", "software a medida para empresas", "empresa de desarrollo de software"]) {
+      expect(dueña(t), t).toMatchObject({ en: null, owner: { es: "/es/software-a-medida", en: null } });
+    }
+    for (const t of [
+      "automatización de procesos con IA",
+      "agentes de IA para empresas",
+      "inteligencia artificial para empresas",
+      "digitalización de procesos",
+      "IA para empresas",
+      "implementar IA en la empresa",
+    ]) {
+      expect(dueña(t), t).toMatchObject({ en: null, owner: { es: "/es/automatizacion-de-procesos-con-ia", en: null } });
+    }
+    for (const t of ["ERP a medida", "CRM a medida"]) {
+      expect(dueña(t).owner.es).toBe("/es/producto-para-tu-equipo/erp-crm-a-medida");
+    }
+  });
+
+  it("ningún término apunta a la landing retirada", () => {
+    expect(HEAD_TERMS.every((t) => !t.owner.es.includes("incorporar-ia-empresa"))).toBe(true);
+  });
+
+  it("se detectan en castellano, con plural y artículo", () => {
+    expect(headTermsIn("Cómo implementar la IA en las empresas").map((t) => t.es)).toContain("implementar IA en la empresa");
+    expect(headTermsIn("Software a medida para empresas: guía").map((t) => t.es)).toEqual(["software a medida para empresas"]);
+    expect(contarMenciones("<p>Un ERP a medida y un CRM a medida.</p>", "es").get("ERP a medida")).toBe(1);
+  });
+
+  it("en inglés no cuentan, y no rompen la búsqueda de los demás", () => {
+    expect(contarMenciones("custom software for companies, software a medida", "en").size).toBe(0);
+    expect(contarMenciones("A digital product company.", "en").get("empresa de producto digital")).toBe(1);
+  });
+
+  it("un título en castellano con uno de ellos es un problema; el cuerpo en inglés, no", () => {
+    const data = { ...limpio(), title_es: "Software a medida: cuándo compensa", content_en: "<p>software a medida software a medida software a medida software a medida</p>" };
+    expect(campos(problemasHeadTerms(data))).toEqual(["es:title_es:software a medida"]);
+  });
+});

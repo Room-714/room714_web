@@ -228,6 +228,12 @@
           "body": "Definimos la métrica objetivo al principio y la seguimos después del lanzamiento."
         }
       ],
+      "verTambien": {
+        "antes": "¿Tus clientes trabajan contigo por correo, teléfono o Excel? Hacemos su portal, sus pedidos y su autoservicio con ",
+        "enlace": "software a medida",
+        "despues": ".",
+        "clave": "softwareAMedida"
+      },
       "hechoAntes": [
         {
           "clave": "activacionCanonico",
@@ -289,12 +295,20 @@
           "body": "A veces la herramienta es mala porque el proceso lo es. Lo decimos y lo trabajamos contigo."
         }
       ],
-      "verTambien": {
-        "antes": "¿Tu equipo se adapta al ERP o al CRM en lugar de al revés? Hacemos tu ",
-        "enlace": "ERP y CRM a medida, con agentes de IA",
-        "despues": ".",
-        "clave": "erpCrm"
-      },
+      "verTambien": [
+        {
+          "antes": "¿Tu equipo se adapta al ERP o al CRM en lugar de al revés? Hacemos tu ",
+          "enlace": "ERP y CRM a medida, con agentes de IA",
+          "despues": ".",
+          "clave": "erpCrm"
+        },
+        {
+          "antes": "¿Necesitas herramientas internas, un backoffice o flujos de aprobación hechos para tu equipo? Mira cómo hacemos ",
+          "enlace": "software a medida para empresas",
+          "despues": ".",
+          "clave": "softwareAMedida"
+        }
+      ],
       "hechoAntes": [
         {
           "clave": "saasAutogestion",
@@ -374,7 +388,7 @@
         "antes": "¿Lo que buscas es que tu plantilla use bien la IA y decidir en qué procesos aplicarla? Te ayudamos a ",
         "enlace": "incorporar la IA en tu empresa",
         "despues": ".",
-        "clave": "incorporarIa"
+        "clave": "automatizacionIa"
       },
       "cierre": {
         "title": "Empieza por 30 minutos",

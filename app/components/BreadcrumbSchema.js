@@ -32,8 +32,9 @@ const PAGE_NAMES = {
     privacy: "Política de Privacidad",
     terms: "Términos",
     cookies: "Política de Cookies",
-    "incorporar-ia-empresa": "Incorporar la IA en tu empresa",
     "erp-crm-a-medida": "ERP y CRM a medida",
+    "software-a-medida": "Software a medida",
+    "automatizacion-de-procesos-con-ia": "Automatización de procesos con IA",
   },
 };
 

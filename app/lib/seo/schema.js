@@ -90,14 +90,18 @@ const SERVICES = {
     es: "Diseño y desarrollo de producto digital",
     en: "Digital product design and development",
   },
-  // Landing de campaña, solo en castellano y solo para España.
-  incorporarIa: {
-    es: "Consultoría para incorporar la IA en la empresa",
-    areaServed: { "@type": "Country", name: "España" },
-  },
-  // Landing de campaña, también solo en castellano y para España.
+  // Landing de campaña, solo en castellano y para España.
   erpCrm: {
     es: "ERP y CRM a medida con agentes de IA",
+    areaServed: { "@type": "Country", name: "España" },
+  },
+  // Páginas de servicio solo en castellano (campañas de enero de 2027).
+  softwareAMedida: {
+    es: "Desarrollo de software a medida para empresas",
+    areaServed: { "@type": "Country", name: "España" },
+  },
+  automatizacionIa: {
+    es: "Automatización de procesos con agentes de IA",
     areaServed: { "@type": "Country", name: "España" },
   },
 };

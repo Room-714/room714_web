@@ -66,10 +66,14 @@ export const TODAS = { ...ROUTES, ...CASOS };
  * hreflang, guardas) da por hecho que hay versión inglesa.
  */
 export const SOLO_ES = {
-  incorporarIa: "/incorporar-ia-empresa",
   // Landing de Google Ads (diciembre de 2026), colgada de Producto para tu
   // equipo, que la enlaza.
   erpCrm: "/producto-para-tu-equipo/erp-crm-a-medida",
+  // Páginas de servicio para las campañas de Google Ads de enero de 2027 y
+  // dueñas de sus términos (app/lib/seo/headTerms.js). Los anuncios apuntan
+  // a estas URL exactas: no cambiar el slug sin avisar.
+  softwareAMedida: "/software-a-medida",
+  automatizacionIa: "/automatizacion-de-procesos-con-ia",
 };
 
 export const IDIOMAS = ["es", "en"];
@@ -139,6 +143,12 @@ export const RENOMBRADAS = [
   { de: "/en/what-we-do", a: path("home", "en") },
   { de: "/en/que-hacemos", a: path("home", "en") },
   { de: "/es/what-we-do", a: path("home", "es") },
+  // La campaña «IA en tu empresa» se cerró en diciembre de 2026. Su landing
+  // tenía tráfico orgánico: va a la página que hereda sus términos. No había
+  // versión inglesa (era solo en castellano y /en/… iba a la portada
+  // inglesa), así que la inglesa sigue yendo a la portada, sin cadena.
+  { de: "/es/incorporar-ia-empresa", a: path("automatizacionIa", "es") },
+  { de: "/en/incorporar-ia-empresa", a: path("home", "en") },
 ];
 
 /**
