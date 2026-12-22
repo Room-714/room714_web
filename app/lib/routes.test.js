@@ -77,8 +77,8 @@ describe("pathsOf", () => {
 });
 
 describe("RENOMBRADAS", () => {
-  it("cubre las URLs antiguas: las seis del menú viejo, el diagnóstico, la oferta y Qué hacemos", () => {
-    expect(RENOMBRADAS).toHaveLength(16);
+  it("cubre las URLs antiguas: las seis del menú viejo, el diagnóstico, la oferta, Qué hacemos e IA en tu empresa", () => {
+    expect(RENOMBRADAS).toHaveLength(18);
     const origenes = RENOMBRADAS.map((r) => r.de);
     // El diagnóstico automático se eliminó, pero su URL está indexada.
     expect(origenes).toContain("/es/diagnostic");
@@ -190,9 +190,32 @@ describe("EN_SITEMAP", () => {
 });
 
 describe("SOLO_ES", () => {
-  it("la landing de IA en tu empresa solo existe en castellano", () => {
-    expect(path("incorporarIa", "es")).toBe("/es/incorporar-ia-empresa");
-    expect(() => path("incorporarIa", "en")).toThrow(/castellano/);
+  it("la landing retirada de IA en tu empresa ya no es una ruta", () => {
+    expect(SOLO_ES).not.toHaveProperty("incorporarIa");
+    expect(() => path("incorporarIa", "es")).toThrow(/desconocida/);
+  });
+
+  it("las páginas de Software a medida y Automatización con IA, con sus URL exactas, solo en castellano", () => {
+    // Las campañas de Google Ads apuntan a estas URL: no cambiarlas sin avisar.
+    expect(path("softwareAMedida", "es")).toBe("/es/software-a-medida");
+    expect(path("automatizacionIa", "es")).toBe("/es/automatizacion-de-procesos-con-ia");
+    for (const clave of ["softwareAMedida", "automatizacionIa"]) {
+      expect(() => path(clave, "en")).toThrow(/castellano/);
+    }
+    expect(guardasSoloEs()).toContainEqual({ de: "/en/software-a-medida", a: "/en" });
+    expect(guardasSoloEs()).toContainEqual({ de: "/en/automatizacion-de-procesos-con-ia", a: "/en" });
+  });
+
+  it("la landing retirada redirige con 301 a Automatización con IA (y la inglesa a la portada), sin cadenas", () => {
+    expect(RENOMBRADAS).toContainEqual({
+      de: "/es/incorporar-ia-empresa",
+      a: "/es/automatizacion-de-procesos-con-ia",
+    });
+    expect(RENOMBRADAS).toContainEqual({ de: "/en/incorporar-ia-empresa", a: "/en" });
+    const origenes = new Set([...RENOMBRADAS, ...guardasDeIdioma(), ...guardasSoloEs()].map((r) => r.de));
+    expect(origenes.has("/es/automatizacion-de-procesos-con-ia")).toBe(false);
+    // Ya no la genera guardasSoloEs: una sola regla por origen.
+    expect(guardasSoloEs().map((g) => g.de)).not.toContain("/en/incorporar-ia-empresa");
   });
 
   it("la landing de ERP y CRM cuelga de Producto para tu equipo, solo en castellano", () => {
@@ -211,7 +234,7 @@ describe("SOLO_ES", () => {
 
   it("su versión bajo /en va a la portada inglesa, sin cadenas", () => {
     expect(guardasSoloEs()).toContainEqual({
-      de: "/en/incorporar-ia-empresa",
+      de: "/en/producto-para-tu-equipo/erp-crm-a-medida",
       a: "/en",
     });
     const origenes = new Set([

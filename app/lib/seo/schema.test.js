@@ -171,19 +171,28 @@ describe("jobPostingSchema", () => {
   });
 });
 
-describe("serviceSchema de la landing de IA en tu empresa", () => {
-  it("lleva nombre, descripción, proveedor y área España", async () => {
+describe("serviceSchema de las páginas solo en castellano", () => {
+  it("Software a medida y Automatización con IA: nombre, descripción, proveedor Room 714 y área España", async () => {
     const { serviceSchema, ORGANIZATION_ID } = await import("./schema");
-    const s = serviceSchema({
-      clave: "incorporarIa",
-      lang: "es",
-      url: "https://www.room714.com/es/incorporar-ia-empresa",
-      description: "desc",
-    });
-    expect(s.name).toBe("Consultoría para incorporar la IA en la empresa");
-    expect(s.description).toBe("desc");
-    expect(s.provider).toEqual({ "@id": ORGANIZATION_ID });
-    expect(s.areaServed).toEqual({ "@type": "Country", name: "España" });
+    const casos = [
+      ["softwareAMedida", "https://www.room714.com/es/software-a-medida", "Desarrollo de software a medida para empresas"],
+      ["automatizacionIa", "https://www.room714.com/es/automatizacion-de-procesos-con-ia", "Automatización de procesos con agentes de IA"],
+    ];
+    for (const [clave, url, nombre] of casos) {
+      const s = serviceSchema({ clave, lang: "es", url, description: "desc" });
+      expect(s["@type"]).toBe("Service");
+      expect(s["@id"]).toBe(`${url}#service`);
+      expect(s.name).toBe(nombre);
+      expect(s.description).toBe("desc");
+      expect(s.provider).toEqual({ "@id": ORGANIZATION_ID });
+      expect(s.areaServed).toEqual({ "@type": "Country", name: "España" });
+      expect(serviceSchema({ clave, lang: "en", url, description: "d" })).toBeNull();
+    }
+  });
+
+  it("la landing retirada de IA en tu empresa ya no tiene servicio", async () => {
+    const { serviceSchema } = await import("./schema");
+    expect(serviceSchema({ clave: "incorporarIa", lang: "es", url: "u", description: "d" })).toBeNull();
   });
 
   it("la landing de ERP y CRM a medida, también con área España", async () => {

@@ -132,3 +132,86 @@ describe("POST /api/contact desde la landing de ERP y CRM a medida", () => {
     expect(guardarLead.mock.calls[0][0].respuestas).toBeUndefined();
   });
 });
+
+describe("POST /api/contact desde las páginas de Software a medida y Automatización con IA", () => {
+  const BASE = {
+    name: "Nombre Apellido",
+    email: "persona@empresa.test",
+    company: "Empresa",
+    employees: "De 20 a 50",
+    message: "",
+    interests: [],
+    campana: { gclid: "TEST456" },
+  };
+
+  it("Software a medida: guarda su origen, la herramienta y la calculadora recalculada; asunto «· Software a medida»", async () => {
+    const res = await POST(
+      peticion({
+        ...BASE,
+        origen: "software-a-medida",
+        herramienta: "Un CRM de mercado",
+        calculadora: {
+          entrada: { personas: 30, herramientas: "ambos", manual: "bastante" },
+          supuestos: { partner: 20 },
+          resultado: { total: 1 },
+        },
+      }),
+    );
+    expect(res.status).toBe(200);
+    const lead = guardarLead.mock.calls[0][0];
+    expect(lead.origen).toBe("software-a-medida");
+    expect(lead.empleados).toBe("De 20 a 50");
+    expect(lead.respuestas.herramienta).toBe("Un CRM de mercado");
+    expect(lead.respuestas.calculadora.resultado.total).toBe(273167);
+    const correo = enviar.mock.calls[0][0];
+    expect(correo.subject).toBe("New Project Inquiry from Nombre Apellido · Software a medida");
+    expect(correo.html).toContain("Herramienta principal:</strong> Un CRM de mercado");
+    expect(correo.html).toContain("273.167");
+  });
+
+  it("Automatización con IA: guarda su origen y el proceso, sin calculadora; asunto «· Automatización con IA»", async () => {
+    const res = await POST(
+      peticion({
+        ...BASE,
+        origen: "automatizacion-procesos-ia",
+        proceso: "Facturas de proveedores",
+        // Aunque llegara un cálculo, esta página no tiene calculadora.
+        calculadora: { entrada: { personas: 30, herramientas: "ambos", manual: "bastante" }, supuestos: {} },
+      }),
+    );
+    expect(res.status).toBe(200);
+    const lead = guardarLead.mock.calls[0][0];
+    expect(lead.origen).toBe("automatizacion-procesos-ia");
+    expect(lead.respuestas).toEqual({ proceso: "Facturas de proveedores" });
+    const correo = enviar.mock.calls[0][0];
+    expect(correo.subject).toBe("New Project Inquiry from Nombre Apellido · Automatización con IA");
+    expect(correo.html).toContain("Proceso a automatizar:</strong> Facturas de proveedores");
+    expect(correo.html).not.toContain("Calculadora");
+  });
+
+  it("la landing de ERP y CRM mantiene su asunto", async () => {
+    await POST(peticion({ ...BASE, origen: "landing-erp-crm", herramienta: "x" }));
+    expect(enviar.mock.calls[0][0].subject).toBe("New Project Inquiry from Nombre Apellido · ERP y CRM a medida");
+  });
+});
+
+describe("POST /api/contact con los orígenes de la campaña retirada «IA en tu empresa»", () => {
+  it.each(["landing-ia-empresas", "inventario-ia"])(
+    "%s ya no se acepta en altas nuevas: se guarda como Hablemos",
+    async (origen) => {
+      const res = await POST(peticion({ ...FORMULARIO, origen, employees: "Más de 250" }));
+      expect(res.status).toBe(200);
+      const lead = guardarLead.mock.calls[0][0];
+      expect(lead.origen).toBe("hablemos");
+      expect(lead.respuestas).toBeUndefined();
+      expect(enviar.mock.calls[0][0].subject).toBe(`New Project Inquiry from ${FORMULARIO.name}`);
+    },
+  );
+
+  it("siguen registrados como históricos, fuera de los orígenes de hoy", async () => {
+    const { ORIGENES, ORIGENES_HISTORICOS } = await import("@/app/lib/leads/origenes");
+    const hoy = new Set(Object.values(ORIGENES));
+    expect(Object.values(ORIGENES_HISTORICOS)).toEqual(["landing-ia-empresas", "inventario-ia"]);
+    for (const o of Object.values(ORIGENES_HISTORICOS)) expect(hoy.has(o)).toBe(false);
+  });
+});

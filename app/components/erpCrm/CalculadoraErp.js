@@ -82,7 +82,10 @@ function Pastillas({ nombre, opciones, valor, onChange }) {
   );
 }
 
-export default function CalculadoraErp() {
+// `placement`: de dónde viene el clic del botón del resultado. La usan la
+// landing de ERP y CRM y Software a medida, con el mismo texto y el mismo
+// evento `calculadora_completada`.
+export default function CalculadoraErp({ placement = "erp_crm_calculadora" }) {
   const [personas, setPersonas] = useState(String(CALCULADORA.porDefecto.personas));
   const [herramientas, setHerramientas] = useState(CALCULADORA.porDefecto.herramientas);
   const [manual, setManual] = useState(CALCULADORA.porDefecto.manual);
@@ -238,7 +241,7 @@ export default function CalculadoraErp() {
                 isRed={true}
                 href={`#${ANCLAS.revision}`}
                 track="cta_click"
-                trackPlacement="erp_crm_calculadora"
+                trackPlacement={placement}
               />
             </>
           ) : (

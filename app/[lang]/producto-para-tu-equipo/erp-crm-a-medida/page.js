@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import Navbar from "@/app/components/Navbar";
 import PrimaryButton from "@/app/components/PrimaryButton";
 import CalculadoraErp from "@/app/components/erpCrm/CalculadoraErp";
-import FormularioErp from "@/app/components/erpCrm/FormularioErp";
+import FormularioRevision from "@/app/components/erpCrm/FormularioRevision";
 import { CafeHumeante, RelojArena, RobotAgentico } from "@/app/components/erpCrm/Dibujos";
 import { getDictionary } from "@/app/dictionaries";
 import { SITE_URL } from "@/app/lib/seo/urls";
@@ -12,7 +12,7 @@ import { socialMeta } from "@/app/lib/seo/social";
 import { jsonLdGraph, serviceSchema } from "@/app/lib/seo/schema";
 import { path } from "@/app/lib/routes.mjs";
 import { CANAL } from "@/app/lib/layout";
-import { ANCLAS, ERP_CRM as T } from "@/app/data/erpCrmAMedida";
+import { ANCLAS, ERP_CRM as T, ORIGEN_ERP_CRM } from "@/app/data/erpCrmAMedida";
 
 // Landing de campaña «ERP y CRM a medida» (Google Ads, diciembre de 2026).
 //
@@ -228,7 +228,11 @@ export default async function ErpCrmAMedidaPage({ params }) {
             <h2 className={`${H2} mb-6 text-balance`}>{T.formulario.titulo}</h2>
             <p className={`${TEXTO} text-gray-700`}>{T.formulario.texto}</p>
           </div>
-          <FormularioErp confirmacion={dict.contact.success} />
+          <FormularioRevision
+            confirmacion={dict.contact.success}
+            origen={ORIGEN_ERP_CRM}
+            textos={T.formulario}
+          />
         </div>
       </section>
 

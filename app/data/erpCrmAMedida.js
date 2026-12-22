@@ -11,6 +11,8 @@
 //     app/lib/calculadoraErp.test.js.
 //   - Sin plazos inventados en «Cómo trabajamos».
 
+import { ORIGENES } from "@/app/lib/leads/origenes";
+
 export const ERP_CRM = {
   seo: {
     title: "ERP y CRM a medida con agentes de IA | Room 714",
@@ -162,7 +164,9 @@ export const ERP_CRM = {
       pregunta: "Número de empleados",
       opciones: ["Menos de 20", "De 20 a 50", "De 51 a 250", "De 251 a 500", "Más de 500"],
     },
-    herramienta: {
+    // El campo libre: se envía como `herramienta`.
+    campoLibre: {
+      nombre: "herramienta",
       etiqueta: "Herramienta principal",
       ayuda: "La que más usáis",
     },
@@ -182,7 +186,7 @@ export const ERP_CRM = {
 };
 
 /** Origen con el que se guarda el contacto, en `Lead.origen`. */
-export const ORIGEN_ERP_CRM = "landing-erp-crm";
+export const ORIGEN_ERP_CRM = ORIGENES.erpCrm;
 
 /** Anclas de la página, para los botones. */
 export const ANCLAS = { calculadora: "calculadora", revision: "revision" };

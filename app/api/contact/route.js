@@ -2,22 +2,33 @@ import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { guardarLead, normalizarCampana } from "@/app/lib/leads/guardar";
 import { BUZON_CONTACTO, REMITENTE, escaparHtml } from "@/app/lib/leads/email";
-import { ORIGENES } from "@/app/data/incorporarIa";
-import { ORIGEN_ERP_CRM } from "@/app/data/erpCrmAMedida";
+import { ORIGENES } from "@/app/lib/leads/origenes";
 import {
   CALCULADORA,
   formatearEuros,
   normalizarCalculadora,
 } from "@/app/lib/calculadoraErp";
 
-const ORIGENES_VALIDOS = new Set([ORIGENES.hablemos, ORIGENES.landing, ORIGEN_ERP_CRM]);
+// Solo los orígenes de hoy: los de la campaña «IA en tu empresa»
+// (ORIGENES_HISTORICOS) ya no se aceptan en altas nuevas.
+const ORIGENES_VALIDOS = new Set(Object.values(ORIGENES));
+
+// Las páginas con formulario de revisión: lo que añaden al asunto del email
+// interno y cómo se llama su campo libre.
+const PAGINAS_REVISION = {
+  [ORIGENES.erpCrm]: { asunto: "ERP y CRM a medida", campo: "herramienta", etiqueta: "Herramienta principal", calculadora: true },
+  [ORIGENES.software]: { asunto: "Software a medida", campo: "herramienta", etiqueta: "Herramienta principal", calculadora: true },
+  [ORIGENES.automatizacion]: { asunto: "Automatización con IA", campo: "proceso", etiqueta: "Proceso a automatizar", calculadora: false },
+};
 
 const textoCorto = (v, max = 200) =>
   typeof v === "string" && v.trim() ? v.trim().slice(0, max) : null;
 
-/** Filas del email para la landing de ERP y CRM a medida. */
-function filasErpCrm({ herramienta, calculadora }, e) {
-  const filas = [`<p><strong>Herramienta principal:</strong> ${e(herramienta || "—")}</p>`];
+/** Filas del email para las páginas con formulario de revisión. */
+function filasRevision(pagina, respuestas, e) {
+  const filas = [`<p><strong>${pagina.etiqueta}:</strong> ${e(respuestas[pagina.campo] || "—")}</p>`];
+  if (!pagina.calculadora) return filas.join("");
+  const { calculadora } = respuestas;
   if (!calculadora) {
     filas.push("<p><strong>Calculadora:</strong> no la ha usado</p>");
     return filas.join("");
@@ -60,13 +71,16 @@ export async function POST(req) {
     // el formulario de siempre.
     const origen = ORIGENES_VALIDOS.has(body.origen) ? body.origen : ORIGENES.hablemos;
     const c = normalizarCampana(campana);
-    // Landing de ERP y CRM: la herramienta y, si se usó, la calculadora, que
-    // el servidor recalcula en lugar de fiarse del navegador.
-    const esErpCrm = origen === ORIGEN_ERP_CRM;
-    const erpCrm = esErpCrm
+    // Páginas de revisión: el campo libre y, si la página tiene calculadora
+    // y se usó, el cálculo, que el servidor recalcula en lugar de fiarse del
+    // navegador.
+    const pagina = PAGINAS_REVISION[origen] ?? null;
+    const respuestas = pagina
       ? {
-          herramienta: textoCorto(body.herramienta),
-          calculadora: normalizarCalculadora(body.calculadora),
+          [pagina.campo]: textoCorto(body[pagina.campo]),
+          ...(pagina.calculadora
+            ? { calculadora: normalizarCalculadora(body.calculadora) }
+            : {}),
         }
       : null;
 
@@ -86,7 +100,7 @@ export async function POST(req) {
       mensaje: message,
       situacion: Array.isArray(interests) ? interests.join(", ") : null,
       empleados: employees,
-      respuestas: erpCrm ?? undefined,
+      respuestas: respuestas ?? undefined,
       campana: c,
     });
 
@@ -101,12 +115,9 @@ export async function POST(req) {
       // replyTo (no reply_to: el SDK de Resend descarta la forma con guion
       // bajo) permite que al darle a "Responder" le escribas al cliente.
       replyTo: email,
-      subject:
-        origen === ORIGENES.landing
-          ? `New Project Inquiry from ${name} · IA en tu empresa`
-          : esErpCrm
-            ? `New Project Inquiry from ${name} · ERP y CRM a medida`
-            : `New Project Inquiry from ${name}`,
+      subject: pagina
+        ? `New Project Inquiry from ${name} · ${pagina.asunto}`
+        : `New Project Inquiry from ${name}`,
       html: `
         <div style="font-family: sans-serif; color: #333; max-width: 600px;">
           <h2 style="border-bottom: 1px solid #eee; padding-bottom: 10px;">New Contact Form Submission</h2>
@@ -114,8 +125,8 @@ export async function POST(req) {
           <p><strong>Name:</strong> ${e(name)}</p>
           <p><strong>Email:</strong> ${e(email)}</p>
           <p><strong>Company:</strong> ${e(company || "—")}</p>
-          ${origen === ORIGENES.landing || esErpCrm ? `<p><strong>Employees:</strong> ${e(employees || "—")}</p>` : `<p><strong>Situation:</strong> ${e(formattedInterests)}</p>`}
-          ${esErpCrm ? filasErpCrm(erpCrm, e) : ""}
+          ${pagina ? `<p><strong>Employees:</strong> ${e(employees || "—")}</p>` : `<p><strong>Situation:</strong> ${e(formattedInterests)}</p>`}
+          ${pagina ? filasRevision(pagina, respuestas, e) : ""}
           ${filaCampana}
           <p style="margin-top: 20px;"><strong>Message:</strong></p>
           <!-- pre-wrap respeta los saltos de línea del mensaje: el texto va
