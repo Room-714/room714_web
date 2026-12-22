@@ -9,8 +9,7 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
-    "test:watch": "vitest",
-    "descargas": "node scripts/generar-descargas.mjs"
+    "test:watch": "vitest"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.95.2",
@@ -33,7 +32,6 @@
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
     "@tailwindcss/typography": "^0.5.19",
-    "docx": "^9.15.4",
     "eslint": "^9",
     "eslint-config-next": "16.1.1",
     "prisma": "^6.2.1",

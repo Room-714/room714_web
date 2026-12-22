@@ -4,42 +4,25 @@ import { useParams } from "next/navigation";
 import { Send, Loader2 } from "lucide-react";
 import PrimaryButton from "@/app/components/PrimaryButton";
 import { trackEvent } from "@/app/lib/analytics";
-import { registrarConversion } from "@/app/lib/conversiones";
 import { leerCampana } from "@/app/lib/campana";
-import { INCORPORAR_IA, ORIGENES } from "@/app/data/incorporarIa";
 
-// El formulario de "Hablemos", sacado de ContactClient para poder usarlo
-// también en la landing de IA en tu empresa. Las dos variantes mandan los
-// parámetros de campaña (utm_*, gclid): quien llega por un anuncio a la
-// landing y escribe desde Hablemos tiene que constar como lead de Google Ads. El marcado y los estilos son los
-// de siempre; lo único que cambia con `variante="incorporarIa"`:
-//
-//   - La primera pregunta ("¿Qué producto es?") no aplica a esta landing y
-//     se sustituye por "Número de empleados", con las mismas pastillas.
-//   - La pregunta de texto libre es "¿Qué te preocupa?".
-//   - Se manda el origen de la landing.
-//   - Al enviarse registra la conversión `diagnostico_solicitado`.
+// El formulario de "Hablemos", sacado de ContactClient. Manda los parámetros
+// de campaña (utm_*, gclid): quien llega por un anuncio y escribe desde
+// Hablemos tiene que constar como lead de Google Ads.
 export default function ContactForm({
   dict,
-  variante = "hablemos",
-  // En Hablemos la situación la controla ContactClient, que la puede traer
-  // ya marcada desde la URL (?situacion=).
+  // La situación la controla ContactClient, que la puede traer ya marcada
+  // desde la URL (?situacion=).
   producto = null,
   onProducto,
   onEnviado,
-  // Sobre fondo blanco (landing de IA en tu empresa). Las etiquetas heredan
-  // el color del contenedor; aquí solo cambian las pastillas.
-  claro = false,
 }) {
   const params = useParams();
   const lang = params?.lang || "en";
   const t = dict.contact;
   const f = t.formulario;
-  const esLanding = variante === "incorporarIa";
-  const empleados = INCORPORAR_IA.cierre.empleados;
 
   const [status, setStatus] = useState("idle");
-  const [numEmpleados, setNumEmpleados] = useState(null);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -51,14 +34,8 @@ export default function ContactForm({
       company: formData.get("company"),
       message: formData.get("message"),
       // El API espera un array; aquí solo puede haber una situación.
-      interests: !esLanding && producto ? [producto] : [],
+      interests: producto ? [producto] : [],
       campana: leerCampana(),
-      ...(esLanding
-        ? {
-            origen: formData.get("origen"),
-            employees: numEmpleados,
-          }
-        : {}),
     };
 
     try {
@@ -72,13 +49,8 @@ export default function ContactForm({
         setStatus("success");
         trackEvent("contact_form_submit", {
           lang,
-          producto: esLanding ? "incorporar_ia" : (producto ?? "sin indicar"),
+          producto: producto ?? "sin indicar",
         });
-        if (esLanding) {
-          registrarConversion("diagnostico_solicitado", {
-            empleados: numEmpleados ?? "sin indicar",
-          });
-        }
         onEnviado?.();
       } else setStatus("error");
     } catch (error) {
@@ -86,54 +58,31 @@ export default function ContactForm({
     }
   };
 
-  // La pregunta de pastillas: producto en Hablemos, empleados en la landing.
-  const pastillas = esLanding
-    ? {
-        pregunta: empleados.pregunta,
-        opciones: empleados.opciones,
-        valor: numEmpleados,
-        elegir: setNumEmpleados,
-      }
-    : {
-        pregunta: f.q1,
-        opciones: f.q1_opciones,
-        valor: producto,
-        elegir: (item) => onProducto?.(item),
-      };
-
   return (
     <form onSubmit={handleSubmit} className="w-full flex flex-col gap-6">
-      {esLanding && (
-        <input type="hidden" name="origen" value={ORIGENES.landing} />
-      )}
-
-      {/* 1. Qué producto es (o, en la landing, cuántos empleados) */}
+      {/* 1. Qué producto es */}
       <div className="flex flex-col gap-4">
         <p
-          id={`${variante}-pastillas`}
+          id="hablemos-pastillas"
           className="font-body font-bold text-sm sm:text-base md:text-lg lg:text-xl uppercase"
         >
-          {pastillas.pregunta}
+          {f.q1}
         </p>
         <div
           role="group"
-          aria-labelledby={`${variante}-pastillas`}
+          aria-labelledby="hablemos-pastillas"
           className="flex flex-wrap gap-3"
         >
-          {pastillas.opciones.map((item) => (
+          {f.q1_opciones.map((item) => (
             <button
               key={item}
               type="button"
-              aria-pressed={pastillas.valor === item}
-              onClick={() => pastillas.elegir(item)}
+              aria-pressed={producto === item}
+              onClick={() => onProducto?.(item)}
               className={`px-6 py-1 border rounded-full text-xs sm:text-sm md:text-base lg:text-lg font-bold transition-all ${
-                pastillas.valor === item
-                  ? claro
-                    ? "bg-black text-white border-black"
-                    : "bg-white text-black border-white"
-                  : claro
-                    ? "border-black hover:bg-black/5"
-                    : "border-white hover:bg-white/10"
+                producto === item
+                  ? "bg-white text-black border-white"
+                  : "border-white hover:bg-white/10"
               }`}
             >
               {item}
@@ -145,13 +94,13 @@ export default function ContactForm({
       {/* 2. Qué no está funcionando */}
       <div className="flex flex-col gap-3">
         <label
-          htmlFor={`${variante}-message`}
+          htmlFor="hablemos-message"
           className="font-body font-bold text-sm sm:text-base md:text-lg lg:text-xl uppercase"
         >
-          {esLanding ? INCORPORAR_IA.cierre.pregunta : f.q2}
+          {f.q2}
         </label>
         <textarea
-          id={`${variante}-message`}
+          id="hablemos-message"
           name="message"
           required
           rows={4}
@@ -163,13 +112,13 @@ export default function ContactForm({
       {/* 3. Quién eres y cómo te contactamos */}
       <div className="flex flex-col gap-3">
         <label
-          htmlFor={`${variante}-name`}
+          htmlFor="hablemos-name"
           className="font-body font-bold text-sm sm:text-base md:text-lg lg:text-xl uppercase"
         >
           {f.q3_nombre}
         </label>
         <input
-          id={`${variante}-name`}
+          id="hablemos-name"
           name="name"
           required
           type="text"
@@ -179,13 +128,13 @@ export default function ContactForm({
       </div>
       <div className="flex flex-col gap-3">
         <label
-          htmlFor={`${variante}-company`}
+          htmlFor="hablemos-company"
           className="font-body font-bold text-sm sm:text-base md:text-lg lg:text-xl uppercase"
         >
           {f.q3_empresa}
         </label>
         <input
-          id={`${variante}-company`}
+          id="hablemos-company"
           name="company"
           type="text"
           autoComplete="organization"
@@ -194,13 +143,13 @@ export default function ContactForm({
       </div>
       <div className="flex flex-col gap-3">
         <label
-          htmlFor={`${variante}-email`}
+          htmlFor="hablemos-email"
           className="font-body font-bold text-sm sm:text-base md:text-lg lg:text-xl uppercase"
         >
           {f.q3_email}
         </label>
         <input
-          id={`${variante}-email`}
+          id="hablemos-email"
           name="email"
           required
           type="email"
