@@ -17,7 +17,7 @@ export default function BloqueVideo({ claro = false, anclaRevision = null, place
   return (
     <div className="ml-auto max-w-4xl text-right">
       <h2 className={`t-h2 ${color.titulo} mb-6 text-balance`}>{V.titulo}</h2>
-      <p className={`t-texto ${color.cuerpo} ml-auto max-w-lectura mb-8`}>{V.texto}</p>
+      <p className={`t-texto ${color.cuerpo} ml-auto max-w-lectura text-balance mb-8`}>{V.texto}</p>
       <VideoRoom714 />
       {anclaRevision && (
         <div className="mt-8 flex justify-end">

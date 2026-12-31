@@ -133,7 +133,7 @@ export default async function ComoTrabajamosPage({ params }) {
             <h2 className="t-h2 text-black text-right mb-6">
               {t.fases.title}
             </h2>
-            <p className="t-entradilla text-gray-700 text-right ml-auto max-w-lectura mb-10">
+            <p className="t-entradilla text-gray-700 text-right ml-auto max-w-lectura text-pretty mb-10">
               {t.fases.lead}
             </p>
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
