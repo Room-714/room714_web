@@ -4,11 +4,12 @@ vi.mock("./anthropic", () => ({ getAnthropicClient: vi.fn(), MODEL: "claude-test
 vi.mock("@/app/lib/prisma", () => ({ prisma: {} }));
 
 import { buildSeoBlock, validateGenerated } from "./generator";
-import { diaQueToca, objetivoDelDia } from "./orchestrator";
+import { corpusParaTema, decidirDuplicado, diaQueToca, objetivoDelDia } from "./orchestrator";
 import { buildPlanPrompt } from "./planificador";
 import { BUSQUEDAS_DE_COMPRA } from "../seo/compra";
 
 const ERP = "/es/producto-para-tu-equipo/erp-crm-a-medida";
+const TEMA_ERP = "ERP a medida: cuándo dejar el ERP estándar";
 const enlacesA = (html, href) => html.split(`href="${href}"`).length - 1;
 
 const post = (cambios = {}) => ({
@@ -30,7 +31,7 @@ const post = (cambios = {}) => ({
   meta_title_en: "When to change ERP",
   ...cambios,
 });
-const validar = (cambios, targetQuery = "cuándo cambiar de ERP") =>
+const validar = (cambios, targetQuery = TEMA_ERP) =>
   validateGenerated(post(cambios), { category: "TECH", cluster: "C3", targetQuery });
 
 beforeEach(() => {
@@ -56,7 +57,7 @@ describe("enlace a la página de venta en los posts de compra", () => {
   });
 
   it("el prompt lo pide solo en los posts de compra", () => {
-    const con = buildSeoBlock("TECH", { cluster: "C3", targetQuery: "cuándo cambiar de ERP" });
+    const con = buildSeoBlock("TECH", { cluster: "C3", targetQuery: TEMA_ERP });
     expect(con).toContain("página de venta");
     expect(con).toContain(`\`${ERP}\``);
     const sin = buildSeoBlock("TECH", { cluster: "C3", targetQuery: "deuda técnica en productos digitales" });
@@ -92,7 +93,37 @@ describe("la cola de compra va antes que la rotación de clusters", () => {
   });
 });
 
+describe("temas aprobados de la cola", () => {
+  const post = (id, slug, title) => ({ id, published: true, date: new Date("2026-10-01"), category: "TECH", es: { slug, title, metaTitle: title, tags: [] }, en: null });
+  const TEMA = "Software a medida o SaaS: cómo decidir";
+  const cercano = post(1, "software-a-medida-o-estandar-como-decidir", "Software a medida o estándar: cómo decidir");
+  const plan = { tema_es: TEMA, tema_en: "", duplicadoDe: { id: 1 } };
+
+  it("el artículo con el que convive no lo descarta, ni por parecido ni según el modelo", () => {
+    expect(decidirDuplicado(plan, [cercano])).not.toBeNull();
+    expect(decidirDuplicado(plan, corpusParaTema(TEMA, [cercano]))).toBeNull();
+    expect(objetivoDelDia({ cluster: "C3", compra: true }, [{ title_es: "Cuánto cuesta un software a medida" }], [cercano], []).busqueda).toBe(TEMA);
+  });
+
+  it("una vez publicado, no se repite", () => {
+    const publicado = post(2, "software-a-medida-o-saas-como-decidir", "Software a medida o SaaS: cómo decidir");
+    expect(decidirDuplicado({ ...plan, duplicadoDe: null }, corpusParaTema(TEMA, [cercano, publicado])).existente.id).toBe(2);
+  });
+
+  it("el planificador recibe la excepción y el generador, los términos permitidos", () => {
+    const existentes = [{ title_es: "Software a medida o estándar", slug_es: "software-a-medida-o-estandar-como-decidir", estado: "publicado", date: "2026-10-01" }];
+    const prompt = buildPlanPrompt({ category: "TECH", temaFijo: TEMA, existentes, convive: ["software-a-medida-o-estandar-como-decidir"] });
+    expect(prompt).toContain('Excepción aprobada: "Software a medida o estándar" no cuenta como duplicado');
+    expect(buildSeoBlock("TECH", { cluster: "C3", targetQuery: TEMA })).toContain('SÍ puedes usar "software a medida"');
+    expect(buildSeoBlock("TECH", { cluster: "C3", targetQuery: "deuda técnica en productos digitales" })).not.toContain("SÍ puedes usar");
+  });
+});
+
 describe("planificador", () => {
+  it("el tema se decide en español cuando lo propone el modelo", () => {
+    expect(buildPlanPrompt({ category: "TECH" })).toContain("El tema se decide en español");
+  });
+
   it("prioriza al comprador y deja la observabilidad de agentes como prioridad baja cuando propone tema", () => {
     const prompt = buildPlanPrompt({ category: "TECH" });
     expect(prompt).toContain("Prioridad baja: observabilidad de agentes de IA");

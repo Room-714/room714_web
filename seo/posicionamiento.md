@@ -7,6 +7,7 @@ Fuente de verdad para todo lo que Google lee de room714.com y para todo lo que s
 *Versión 1.2 · 2026-12-11: términos principales con página dueña (sección 4.1). "Diseño y desarrollo de producto digital" pasa a Cómo trabajamos y "desarrollo de producto digital" al post de fases. Ningún post nuevo los persigue.*
 *Versión 1.3 · 2026-12-22: términos principales solo en castellano (sección 4.2) para las páginas de servicio Software a medida y Automatización de procesos con IA, y para la landing de ERP y CRM a medida. Se retira la landing «IA en tu empresa» (`/es/incorporar-ia-empresa`, 301 a Automatización de procesos con IA), que hereda sus términos.*
 *Versión 1.4 · 2026-12-31: los temas del blog los marca quien va a contratar en España (sección 4.3): cola de compra, enlaces a las páginas de venta, paso mensual con Google Ads y seguimiento de 15 búsquedas.*
+*Versión 1.5 · 2026-12-31: las páginas de venta se enlazan desde el menú, el pie, la portada y todos los artículos en castellano, y la cola de temas pasa a los ocho aprobados por José, que pueden llevar los términos de su página de venta (sección 4.3).*
 
 ## 1. Posicionamiento
 
@@ -156,11 +157,14 @@ Páginas que solo existen en castellano (`SOLO_ES` en `app/lib/routes.mjs`), des
 
 **Reglas**
 - **Cola de compra** (`BUSQUEDAS_DE_COMPRA` en `app/lib/seo/compra.js`): va por delante de la rotación de clusters. Mientras tenga búsquedas sin cubrir, los posts del lunes y del jueves salen de ella, en el cluster 3. Al agotarse vuelve la rotación C1/C2/C3.
-- **Las reglas de las secciones 4.1 y 4.2 siguen igual:** ninguna búsqueda de la cola contiene un término principal ni una reservada.
+- **Los ocho temas de enero de 2027** los aprobó José uno a uno. Contienen términos principales de su página de venta y son la única excepción a las secciones 4.1 y 4.2: el generador los admite en slug, título, metaTitle y cuerpo de ese post (`terminosPermitidos`). El título plantea la pregunta de quien va a contratar; el servicio sigue siendo de la página de venta, a la que el post enlaza.
+- **`convive`**: artículos ya publicados sobre algo cercano que no impiden escribir un tema de la cola. El post nuevo tiene que buscar otro ángulo.
 - **Enlace a la página de venta:** además de los tres de la sección 2.1, el post en castellano lleva exactamente uno a la suya. Lo pide el prompt y lo garantiza la validación.
-- **Inglés:** los posts se siguen publicando en los dos idiomas, pero el inglés ya no decide los temas.
+- **Enlaces automáticos en los artículos en castellano** (`app/lib/enlacesDeVenta.js`): al pintar el artículo, uno por página de venta en la primera aparición de sus expresiones, si no la enlaza ya. Además, un bloque de cierre lleva a la más afín. No se toca la base de datos.
+- **Inglés:** los posts se siguen publicando en los dos idiomas, pero el inglés no decide los temas ni descarta uno de la cola por parecerse a otro post en inglés.
 - **Cifras:** en los posts de coste, rangos orientativos de mercado en euros. Nunca tarifas ni resultados de Room 714.
 - **Revisión mensual:** reponer la cola con los términos reales de Google Ads y medir las 15 búsquedas de `app/lib/seo/seguimiento.js`. Los pasos están en `seo/revision-mensual.md`.
+- **Pendiente de orden:** la versión reforzada de «cómo medir la experiencia de cliente» está en `seo/experiencia-cliente-2027.data.json` y se aplica con `scripts/seo-aplicar-compra-2027.mjs --datos=…`.
 - **Posts ya publicados:** los cambios preparados están en `seo/compra-2027.data.json`. No se aplican sin una orden expresa de José.
 
 ## 5. Metadatos propuestos

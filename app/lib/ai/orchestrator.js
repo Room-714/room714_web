@@ -31,10 +31,10 @@ import {
   clusterQueToca,
   elegirBusqueda,
 } from "@/app/lib/seo/busquedasObjetivo";
-import { BUSQUEDAS_DE_COMPRA, CLUSTER_DE_COMPRA } from "@/app/lib/seo/compra";
+import { BUSQUEDAS_DE_COMPRA, CLUSTER_DE_COMPRA, temaDeCompra } from "@/app/lib/seo/compra";
 import { flujoAprobacionActivo } from "@/app/lib/linkedin/config";
 import { CATEGORY_CLUSTER, CLUSTERS, clusterForCategory, clusterHref } from "@/app/lib/seo/clusters";
-import { describirProblemas, headTermsIn } from "@/app/lib/seo/headTerms";
+import { describirProblemas, headTermsIn, terminosPermitidos } from "@/app/lib/seo/headTerms";
 import {
   getMadridWeekday,
   madridDayRange,
@@ -84,6 +84,15 @@ export function decidirDuplicado(plan, corpus, ahora = new Date()) {
 }
 
 /**
+ * El corpus con el que se compara un tema: sin los artículos con los que un
+ * tema de la cola de compra puede convivir (compra.js).
+ */
+export function corpusParaTema(busqueda, corpus) {
+  const convive = temaDeCompra(busqueda)?.convive ?? [];
+  return convive.length ? corpus.filter((p) => !convive.includes(p.es?.slug)) : corpus;
+}
+
+/**
  * La primera búsqueda objetivo del cluster que no esté descartada ni la tumbe
  * ya la comprobación léxica, o null si no queda ninguna. elegirBusqueda solo
  * da una búsqueda por cubierta si algún título contiene TODAS sus palabras;
@@ -96,7 +105,7 @@ export function elegirBusquedaLibre(cluster, existentes, corpus, rechazados, lis
   for (;;) {
     const objetivo = elegirBusqueda(cluster, existentes, lista, rechazados);
     if (!objetivo) return null;
-    const parecido = buscarParecidos({ es: objetivo.busqueda }, corpus)[0];
+    const parecido = buscarParecidos({ es: objetivo.busqueda }, corpusParaTema(objetivo.busqueda, corpus))[0];
     if (!parecido) return objetivo;
     console.warn(
       `generateDraftForToday: la búsqueda "${objetivo.busqueda}" ya la cubre el post ${parecido.post.id}; se salta`,
@@ -236,6 +245,7 @@ export async function generateDraftForToday({
     // queda ninguna, el planificador propone tema y el correo lo avisa.
     objetivo = dia ? objetivoDelDia(dia, existentes, corpus, rechazados) : null;
     const temaFijo = temaManual ?? objetivo?.busqueda ?? null;
+    const deCompra = temaManual ? null : temaDeCompra(temaFijo);
 
     plan = await planificarTema({
       category,
@@ -245,17 +255,25 @@ export async function generateDraftForToday({
       trending,
       existentes,
       evitar: rechazados,
+      convive: deCompra?.convive,
       // Lo que no se lleve el planificador tiene que bastar para generar.
       timeoutMs: reloj.tope(MAX_PLANIFICADOR_MS, RESERVA_TRAS_GENERAR_MS + 60_000),
     });
 
-    const duplicado = decidirDuplicado(plan, corpus);
+    // Los temas de la cola los decide el español: su equivalente en inglés no
+    // los descarta.
+    const duplicado = decidirDuplicado(deCompra ? { ...plan, tema_en: "" } : plan, corpusParaTema(temaFijo, corpus));
     // Con cluster de rotación, un tema de otro cluster tampoco vale: en el
     // cron se descarta y se prueba otro, como con un duplicado.
     const fueraDeCluster =
       !duplicado && dia && !objetivo && plan.cluster && plan.cluster !== dia.cluster;
     // Un tema propuesto que persigue un término principal, igual.
-    const termino = !duplicado && !fueraDeCluster ? headTermsIn(`${plan.tema_es} ${plan.tema_en}`)[0] : null;
+    // Los de la cola de compra pueden usar los de su página de venta.
+    const permitidos = terminosPermitidos(temaFijo);
+    const termino =
+      !duplicado && !fueraDeCluster
+        ? headTermsIn(`${plan.tema_es} ${plan.tema_en}`).find((t) => !permitidos.has(t.es))
+        : null;
     if (!duplicado && !fueraDeCluster && !termino) break;
 
     // Otro intento solo si queda tiempo para planificar y, después, generar.

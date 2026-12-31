@@ -6,13 +6,16 @@ import CalculadoraErp from "@/app/components/erpCrm/CalculadoraErp";
 import FormularioRevision from "@/app/components/erpCrm/FormularioRevision";
 import { CafeHumeante } from "@/app/components/erpCrm/Dibujos";
 import {
+  Apartado,
   CasosAnonimos,
   CierreConFormulario,
   Faq,
   FraseConEnlaces,
+  Parrafos,
   Pasos,
   Puntos,
   Seccion,
+  SupuestosCalculadora,
   Tarjetas,
 } from "@/app/components/servicio/Bloques";
 import { getDictionary } from "@/app/dictionaries";
@@ -31,8 +34,9 @@ import { ORIGEN_SOFTWARE, SOFTWARE_A_MEDIDA as T } from "@/app/data/softwareAMed
 // en routes.mjs) y aquí cualquier otro idioma es un 404. El BreadcrumbList
 // (Inicio › Software a medida) lo emite el layout.
 //
-// Hero → problema → qué hacemos → vídeo → cómo trabajamos → por qué Room 714 →
-// calculadora → casos → FAQ → formulario. Mismas clases, tarjetas y botones
+// Hero → problema → qué hacemos → qué desarrollamos → vídeo → paso a paso → a
+// medida o SaaS → por qué Room 714 → cuánto cuesta → calculadora → casos → FAQ →
+// formulario. Mismas clases, tarjetas y botones
 // que la landing de ERP y CRM a medida; la calculadora es la suya.
 
 const CLAVE = "softwareAMedida";
@@ -137,6 +141,13 @@ export default async function SoftwareAMedidaPage({ params }) {
           <FraseConEnlaces partes={T.queHacemos.verTambien} placement={`${PLACEMENT}_ver_tambien`} />
         </Seccion>
 
+        {/* Qué desarrollamos, con enlaces a las otras dos páginas de venta */}
+        <Seccion titulo={T.tipos.titulo}>
+          <Parrafos parrafos={T.tipos.parrafos} className="mb-10" />
+          <Tarjetas bloques={T.tipos.bloques} />
+          <Parrafos parrafos={T.tipos.enlaces} placement={`${PLACEMENT}_tipos`} className="mt-10" />
+        </Seccion>
+
         {/* El vídeo de presentación, con el botón al formulario debajo */}
         <section className="mb-16 lg:mb-24">
           <BloqueVideo anclaRevision={ANCLAS.revision} placement={`${PLACEMENT}_video_revision`} />
@@ -150,9 +161,29 @@ export default async function SoftwareAMedidaPage({ params }) {
           </div>
         </Seccion>
 
+        {/* A medida o SaaS */}
+        <Seccion titulo={T.saas.titulo}>
+          <Parrafos parrafos={T.saas.parrafos} className="mb-10" />
+          <Tarjetas bloques={T.saas.conviene} />
+          <Parrafos parrafos={T.saas.cierre} placement={`${PLACEMENT}_saas`} className="mt-10" />
+        </Seccion>
+
         {/* 4. Por qué Room 714 */}
         <Seccion titulo={T.porQue.titulo}>
           <Tarjetas bloques={T.porQue.bloques} />
+        </Seccion>
+
+        {/* Cuánto cuesta: de qué depende y los supuestos de la calculadora */}
+        <Seccion titulo={T.coste.titulo}>
+          <Parrafos parrafos={T.coste.parrafos} />
+          <Apartado titulo={T.coste.factoresTitulo}>
+            <Puntos puntos={T.coste.factores} />
+          </Apartado>
+          <Apartado titulo={T.coste.comparacionTitulo}>
+            <Parrafos parrafos={T.coste.comparacion} className="mb-8" />
+            <SupuestosCalculadora claves={T.coste.supuestos} />
+            <Parrafos parrafos={T.coste.cierre} placement={`${PLACEMENT}_coste`} className="mt-8" />
+          </Apartado>
         </Seccion>
 
         {/* 5. La calculadora de la landing de ERP y CRM, tal cual */}
