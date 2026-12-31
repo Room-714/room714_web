@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import Navbar from "@/app/components/Navbar";
+import BloqueVideo from "@/app/components/BloqueVideo";
 import PrimaryButton from "@/app/components/PrimaryButton";
 import FormularioRevision from "@/app/components/erpCrm/FormularioRevision";
 import { RelojArena, RobotAgentico } from "@/app/components/erpCrm/Dibujos";
@@ -32,7 +33,7 @@ import { AUTOMATIZACION_IA as T, ORIGEN_AUTOMATIZACION } from "@/app/data/automa
 // en routes.mjs) y aquí cualquier otro idioma es un 404. El BreadcrumbList
 // lo emite el layout.
 //
-// Hero → problema → qué hacemos → ejemplos → cómo trabajamos → por qué Room
+// Hero → problema → qué hacemos → vídeo → ejemplos → cómo trabajamos → por qué Room
 // 714 → casos → FAQ → formulario. Sin calculadora: enlaza a la de Software a
 // medida. Mismas clases que la landing de ERP y CRM a medida.
 
@@ -133,6 +134,11 @@ export default async function AutomatizacionIaPage({ params }) {
             <Pasos pasos={T.queHacemos.pasos} />
           </div>
           <RobotAgentico className="w-52 md:w-full max-w-xs mx-auto" />
+        </section>
+
+        {/* El vídeo de presentación, con el enlace al formulario debajo */}
+        <section className="mb-16 lg:mb-24">
+          <BloqueVideo anclaRevision={ANCLAS.revision} placement={`${PLACEMENT}_video_revision`} />
         </section>
 
         {/* 3. Ejemplos de procesos, genéricos */}

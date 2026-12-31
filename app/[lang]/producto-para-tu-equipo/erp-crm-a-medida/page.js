@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Navbar from "@/app/components/Navbar";
+import BloqueVideo from "@/app/components/BloqueVideo";
 import PrimaryButton from "@/app/components/PrimaryButton";
 import CalculadoraErp from "@/app/components/erpCrm/CalculadoraErp";
 import FormularioRevision from "@/app/components/erpCrm/FormularioRevision";
@@ -21,7 +22,7 @@ import { ANCLAS, ERP_CRM as T, ORIGEN_ERP_CRM } from "@/app/data/erpCrmAMedida";
 // para tu equipo, que la enlaza; el BreadcrumbList (Inicio › Producto para tu
 // equipo › ERP y CRM a medida) lo emite el layout.
 //
-// Hero → el problema → por qué ahora → calculadora → cómo trabajamos →
+// Hero → el problema → por qué ahora → vídeo → calculadora → cómo trabajamos →
 // honestidad → FAQ → formulario. Tipografías, tarjetas y botones son los de
 // las páginas de servicio y la landing de IA en tu empresa.
 
@@ -147,6 +148,11 @@ export default async function ErpCrmAMedidaPage({ params }) {
             </div>
           </div>
           <RelojArena className="w-36 md:w-full max-w-60 mx-auto" />
+        </section>
+
+        {/* El vídeo de presentación, con el enlace al formulario debajo */}
+        <section className="mb-16 lg:mb-24">
+          <BloqueVideo anclaRevision={ANCLAS.revision} placement="erp_crm_video_revision" />
         </section>
 
         {/* d) Calculadora */}

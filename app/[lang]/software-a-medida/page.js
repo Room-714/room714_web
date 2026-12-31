@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import Navbar from "@/app/components/Navbar";
+import BloqueVideo from "@/app/components/BloqueVideo";
 import PrimaryButton from "@/app/components/PrimaryButton";
 import CalculadoraErp from "@/app/components/erpCrm/CalculadoraErp";
 import FormularioRevision from "@/app/components/erpCrm/FormularioRevision";
@@ -32,7 +33,7 @@ import { ORIGEN_SOFTWARE, SOFTWARE_A_MEDIDA as T } from "@/app/data/softwareAMed
 // en routes.mjs) y aquí cualquier otro idioma es un 404. El BreadcrumbList
 // (Inicio › Software a medida) lo emite el layout.
 //
-// Hero → problema → qué hacemos → cómo trabajamos → por qué Room 714 →
+// Hero → problema → qué hacemos → vídeo → cómo trabajamos → por qué Room 714 →
 // calculadora → casos → FAQ → formulario. Mismas clases, tarjetas y botones
 // que la landing de ERP y CRM a medida; la calculadora es la suya.
 
@@ -137,6 +138,11 @@ export default async function SoftwareAMedidaPage({ params }) {
           </p>
           <FraseConEnlaces partes={T.queHacemos.verTambien} placement={`${PLACEMENT}_ver_tambien`} />
         </Seccion>
+
+        {/* El vídeo de presentación, con el enlace al formulario debajo */}
+        <section className="mb-16 lg:mb-24">
+          <BloqueVideo anclaRevision={ANCLAS.revision} placement={`${PLACEMENT}_video_revision`} />
+        </section>
 
         {/* 3. Cómo trabajamos */}
         <Seccion titulo={T.comoTrabajamos.titulo}>
