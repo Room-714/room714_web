@@ -78,7 +78,7 @@ function bloqueClusters() {
 }
 
 // Exportada para probarla.
-export function buildPlanPrompt({ category, clusterSugerido, clusterFijo, temaFijo, trending = [], existentes = [], evitar = [] }) {
+export function buildPlanPrompt({ category, clusterSugerido, clusterFijo, temaFijo, trending = [], existentes = [], evitar = [], convive = [] }) {
   const tendencias = trending.length
     ? trending
         .slice(0, 12)
@@ -90,6 +90,12 @@ export function buildPlanPrompt({ category, clusterSugerido, clusterFijo, temaFi
     ? `El tema está fijado: **"${temaFijo}"**. Ponlo tal cual en tema_es (y su equivalente en tema_en). No lo cambies por otro: tu trabajo es comprobarlo y proponer el ángulo.`
     : `Propón UN tema para un post de la categoría ${category}${clusterFijo ? ` (cluster obligatorio: ${clusterFijo}; el tema tiene que pertenecer a ese cluster)` : clusterSugerido ? ` (cluster sugerido: ${clusterSugerido})` : ""}, a partir de las tendencias de abajo, que NO esté cubierto por ningún post existente.`;
 
+  // Artículos cercanos que no impiden escribir un tema de la cola de compra.
+  const cercanos = existentes.filter((p) => convive.includes(p.slug_es)).map((p) => `"${p.title_es}"`);
+  const excepcion = cercanos.length
+    ? ` Excepción aprobada: ${cercanos.join(" y ")} no cuenta como duplicado de este tema; propón en angulo_es un ángulo que no repita lo que ya cuenta.`
+    : "";
+
   const rechazados = evitar.length
     ? `\n## Temas ya descartados (no los propongas ni propongas uno equivalente)\n${evitar.map((t) => `- ${t}`).join("\n")}\n`
     : "";
@@ -99,13 +105,13 @@ export function buildPlanPrompt({ category, clusterSugerido, clusterFijo, temaFi
 ## Tarea
 ${tarea}
 
-1. Comprueba el tema contra la lista de posts existentes. Si alguno ya responde a la misma pregunta o defiende la misma tesis central —aunque el título, las palabras o el enfoque sean distintos—, pon su número en duplicado_de y explica por qué en motivo. Dos posts que compiten por la misma búsqueda en Google son duplicados aunque cada uno tenga su matiz.
+1. Comprueba el tema contra la lista de posts existentes. Si alguno ya responde a la misma pregunta o defiende la misma tesis central —aunque el título, las palabras o el enfoque sean distintos—, pon su número en duplicado_de y explica por qué en motivo. Dos posts que compiten por la misma búsqueda en Google son duplicados aunque cada uno tenga su matiz.${excepcion}
 2. Si no es duplicado, propón en angulo_es un ángulo nuevo, que no repita el de ningún post existente.
 3. Asigna el cluster. Si el tema no encaja con claridad en ninguno de los tres, usa ${SIN_CLUSTER} y explica por qué en motivo.
 4. Nunca propongas un tema que sea o contenga un término principal, tampoco con artículo o en plural: ${HEAD_TERMS.map((t) => `"${t.es}"`).join("; ")}. Son de páginas comerciales. Elige una variante long tail concreta de lo que tratará el post (por ejemplo "handoff entre diseño y desarrollo", no "diseño y desarrollo de producto digital").
 5. ${temaFijo ? `Las búsquedas reservadas a páginas (${RESERVED_QUERIES.es.join("; ")}) no son motivo para rechazar el tema fijado: lo ha aprobado una persona.` : `Nunca uses como tema una búsqueda reservada a una página: ${RESERVED_QUERIES.es.join("; ")}.`}
 
-${temaFijo ? "" : `6. Prioridad alta: lo que se pregunta quien va a contratar en España (cuánto cuesta un producto digital, cuándo cambiar de ERP, qué procesos automatizar). Prioridad baja: observabilidad de agentes de IA; no la propongas si hay otra opción.\n`}
+${temaFijo ? "" : `6. El tema se decide en español, por lo que se busca en España; tema_en es solo su equivalente. Muchas tendencias llegan en inglés: úsalas como contexto, nunca para elegir un tema que solo se busca en inglés. Prioridad alta: lo que se pregunta quien va a contratar en España (cuánto cuesta un producto digital, cuándo cambiar de ERP, qué procesos automatizar). Prioridad baja: observabilidad de agentes de IA; no la propongas si hay otra opción.\n`}
 ## Clusters
 ${bloqueClusters()}
 
@@ -150,6 +156,7 @@ export async function planificarTema({
   trending,
   existentes,
   evitar,
+  convive,
   timeoutMs = MAX_PLANIFICADOR_MS,
 }) {
   const client = getAnthropicClient();
@@ -164,7 +171,7 @@ export async function planificarTema({
         messages: [
           {
             role: "user",
-            content: buildPlanPrompt({ category, clusterSugerido, clusterFijo, temaFijo, trending, existentes, evitar }),
+            content: buildPlanPrompt({ category, clusterSugerido, clusterFijo, temaFijo, trending, existentes, evitar, convive }),
           },
         ],
       },

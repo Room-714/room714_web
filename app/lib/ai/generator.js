@@ -28,6 +28,7 @@ import {
   contarMenciones,
   describirProblemas,
   problemasHeadTerms,
+  terminosPermitidos,
 } from "../seo/headTerms";
 import { metasRepetidas } from "./duplicados";
 import {
@@ -196,7 +197,7 @@ ${clusters}
 - ES: ${RESERVED_QUERIES.es.map((q) => `"${q}"`).join(", ")}
 - EN: ${RESERVED_QUERIES.en.map((q) => `"${q}"`).join(", ")}
 ${excepcionReservadas(targetQuery)}
-${buildHeadTermsBlock()}
+${buildHeadTermsBlock()}${excepcionTerminos(targetQuery)}
 ### Casos aprobados (la ÚNICA lista de casos de cliente que puedes usar)
 Enlaza a uno SOLO si el tema encaja de verdad; máximo uno por idioma.
 ${cases}
@@ -217,6 +218,15 @@ ${
 ${buildVentaLine(targetQuery)}- Esos enlaces van a URLs distintas y en párrafos distintos; ninguno se repite.
 - Ningún TÉRMINO PRINCIPAL en \`slug\`, \`title\` (H1), \`meta_title\` ni \`target_query\`; en el cuerpo, como mucho ${MAX_MENCIONES_PROMPT} veces cada uno y con la primera mención enlazada a su página.
 - Ángulo: la experiencia de cliente primero.`;
+}
+
+// Los temas de la cola de compra llevan en el título términos principales de su
+// página de venta: ese día, y solo esos, están permitidos.
+function excepcionTerminos(targetQuery) {
+  const permitidos = [...terminosPermitidos(targetQuery)];
+  if (!permitidos.length) return "";
+  return `- **Excepción de hoy**, por encima de cualquier otra regla sobre términos principales: la búsqueda objetivo está aprobada. En castellano SÍ puedes usar ${permitidos.map((t) => `"${t}"`).join(", ")} en \`slug\`, \`title\`, \`meta_title\`, \`target_query\` y en el cuerpo, con naturalidad y sin repetirlos en cada párrafo. El título plantea la pregunta de la búsqueda, no el servicio: el servicio es de su página de venta, a la que enlazas. Los demás términos siguen prohibidos.
+`;
 }
 
 // Los posts de la cola de compra (app/lib/seo/compra.js) enlazan además a su
@@ -1027,7 +1037,7 @@ async function generateViaCreateBlogPostTool({
       };
       // Términos principales en slug, título, metaTitle o repetidos en el
       // cuerpo (app/lib/seo/headTerms.js): se regenera con el aviso.
-      const problemas = problemasHeadTerms(resultado, { slugsPropios });
+      const problemas = problemasHeadTerms(resultado, { slugsPropios, permitidos: terminosPermitidos(targetQuery) });
       if (!problemas.length) return resultado;
       conTerminos = { resultado, problemas };
       lastError = new Error(`términos principales: ${describirProblemas(problemas).join("; ")}`);

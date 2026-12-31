@@ -83,6 +83,69 @@ export const ERP_CRM = {
     },
   },
 
+  erp: {
+    titulo: "ERP a medida: cuándo compensa frente a un ERP estándar",
+    parrafos: [
+      "Un ERP estándar resuelve muy bien lo que todas las empresas hacen igual. El problema empieza con lo que haces de otra manera: tus tarifas, tu forma de producir, tus condiciones con cada cliente. Ahí el programa pide personalizaciones, y cada personalización se paga al hacerla y otra vez en cada actualización.",
+      "Un ERP a medida parte de tu proceso y solo tiene lo que usas. Compensa cuando se cumplen varias de estas señales:",
+    ],
+    puntos: [
+      "Hay hojas de cálculo que completan lo que el ERP no hace, y alguien dedica parte de la semana a cuadrarlas.",
+      "Pagas licencias completas para personas que solo consultan un dato o validan un paso.",
+      "Un cambio pequeño tarda porque depende del calendario del partner.",
+      "El mismo dato se escribe en dos programas y no siempre coincide.",
+      "Formar a alguien nuevo consiste, sobre todo, en explicarle los atajos para esquivar el sistema.",
+    ],
+    cierre: [
+      "Un ERP a medida puede llevar tarifas distintas por cliente, avisar cuando un material no va a llegar a tiempo, pedir la aprobación de una compra a quien toca o enseñar a cada persona solo lo que necesita para su trabajo. No es una versión reducida de un ERP grande, sino tu manera de operar convertida en herramienta.",
+      "Si solo te suena una de las señales, quizá baste con integrar mejor lo que ya tienes. Y si tu empresa trabaja como la mayoría de su sector, un ERP estándar bien implantado es una buena decisión: no hay motivo para construir lo que ya existe.",
+      [
+        "Tampoco hay que cambiarlo todo. Puedes dejar la contabilidad donde está y empezar por el proceso que más duele, como pedidos, almacén o compras. El mismo criterio vale para cualquier otra herramienta, y lo explicamos en ",
+        { clave: "softwareAMedida", texto: "software a medida para empresas" },
+        ".",
+      ],
+    ],
+  },
+
+  crm: {
+    titulo: "CRM a medida: cuándo se te queda corto el CRM estándar",
+    parrafos: [
+      "Los CRM de mercado están pensados para un equipo comercial que persigue oportunidades por fases. Si vendes así, encajan. Si tu venta depende de visitas, renovaciones, proyectos largos o distribuidores, el equipo acaba rellenando campos para el informe y llevando la relación con el cliente en otra parte.",
+      "Estas son las señales de que se te ha quedado corto:",
+    ],
+    puntos: [
+      "El equipo comercial apunta lo importante en su libreta o en el correo, y el CRM se rellena a última hora.",
+      "Atención al cliente no ve lo que se prometió en la venta, y ventas no ve las incidencias abiertas.",
+      "Para preparar un presupuesto hay que salir del CRM y buscar precios, stock o condiciones en otro sitio.",
+      "Los informes no responden a lo que pregunta la dirección y se rehacen a mano.",
+      "Usas una parte pequeña de las funciones, pero pagas el plan que las incluye todas.",
+    ],
+    cierre: [
+      "Antes de cambiarlo, conviene mirar por qué no se usa. A veces sobran campos obligatorios o falta una integración, y con eso basta. Otras veces el problema es de fondo: el CRM obliga a contar la venta de una forma que no es la vuestra, y ninguna configuración lo arregla.",
+      "Un CRM a medida pone delante lo que tu equipo necesita en cada conversación: qué ha comprado el cliente, qué tiene pendiente, qué se le prometió y cuál es el siguiente paso. Y como comparte datos con el ERP, el presupuesto aceptado se convierte en pedido sin volver a escribirlo.",
+      [
+        "Es también donde antes se nota la IA: un agente puede resumir la última conversación, preparar el seguimiento o avisar de un cliente que ha dejado de pedir. Tienes más ejemplos en ",
+        { clave: "automatizacionIa", texto: "automatización de procesos con IA" },
+        ".",
+      ],
+    ],
+  },
+
+  porDondeEmpezar: {
+    titulo: "¿ERP, CRM o los dos? Por dónde empezar",
+    parrafos: [
+      "No hace falta decidirlo todo de golpe. Empieza por el sitio donde hoy se pierde más tiempo o más dinero y deja que lo demás venga después:",
+    ],
+    puntos: [
+      "Si el atasco está dentro (pedidos que se reescriben, stock que no cuadra, compras sin control), empieza por la parte de ERP.",
+      "Si está fuera (oportunidades que se enfrían, clientes que preguntan dos veces lo mismo), empieza por la de CRM.",
+      "Si está entre los dos, porque ventas promete lo que operaciones no puede cumplir, empieza por conectar los datos que comparten.",
+    ],
+    cierre: [
+      "En la revisión de procesos lo vemos contigo: qué herramientas tenéis, qué se hace fuera de ellas y qué cambio se notaría antes. Sales con una propuesta de por dónde empezar, también si la respuesta es que no hace falta cambiar nada.",
+    ],
+  },
+
   comoTrabajamos: {
     titulo: "Cómo trabajamos",
     pasos: [
@@ -148,7 +211,19 @@ export const ERP_CRM = {
       },
       {
         q: "¿Podemos empezar por un solo proceso?",
-        a: "Sí.",
+        a: "Sí, y es lo que recomendamos: se elige el proceso que más compensa y el resto llega después.",
+      },
+      {
+        q: "¿Cuánto tarda?",
+        a: "Depende de los procesos que cubra, y no damos plazos antes de la revisión. Sustituimos un proceso cada vez: el primero empieza a usarse mientras preparamos el siguiente.",
+      },
+      {
+        q: "¿De quién es el código?",
+        a: "Tuyo. Si el día de mañana lo lleva otro equipo, podrá hacerlo.",
+      },
+      {
+        q: "¿Se integra con lo que ya tengo?",
+        a: "Sí. Mantenemos lo que funciona, como la contabilidad o las nóminas, y conectamos con ello lo nuevo. En la revisión comprobamos cómo se conecta cada herramienta y, si alguna no lo permite, te lo decimos.",
       },
     ],
   },

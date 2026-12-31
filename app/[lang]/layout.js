@@ -22,6 +22,7 @@ import {
 } from "@/app/lib/seo/schema";
 import { LINKEDIN_COMPANY, withUtm } from "@/app/lib/links";
 import { path } from "@/app/lib/routes.mjs";
+import { SERVICIOS } from "@/app/data/servicios";
 import AnalyticsEvents from "@/app/components/AnalyticsEvents";
 import CapturaCampana from "@/app/components/CapturaCampana";
 import KitConsultingFooter from "@/app/components/KitConsultingFooter";
@@ -169,7 +170,7 @@ export default async function RootLayout({ children, params }) {
           {/* FOOTER */}
           <footer className="w-full bg-[#1A1A1A] relative z-10 -mt-1">
             {/* BLOQUE PRINCIPAL */}
-            <div className="w-full mx-auto flex justify-between items-start py-8 px-6">
+            <div className="w-full mx-auto flex flex-wrap lg:flex-nowrap justify-between items-start gap-y-8 py-8 px-6">
               {/* LADO IZQUIERDO: Personaje y frase */}
               <div className="flex flex-col justify-start items-start gap-2">
                 <span className="t-acento-sm whitespace-nowrap mb-2">
@@ -186,6 +187,28 @@ export default async function RootLayout({ children, params }) {
                   />
                 </div>
               </div>
+
+              {/* SERVICIOS: las páginas de venta, solo en castellano. En
+                  escritorio, en el centro; en móvil, debajo. */}
+              {lang === "es" && (
+                <nav
+                  aria-label="Servicios"
+                  className="order-last w-full lg:order-none lg:w-auto flex flex-col items-start gap-3 text-white"
+                >
+                  <p className="t-texto font-bold">Servicios</p>
+                  {SERVICIOS.map((s) => (
+                    <Link
+                      key={s.clave}
+                      href={path(s.clave, "es")}
+                      data-track="cta_click"
+                      data-track-placement="footer_servicios"
+                      className="t-pequeno hover:text-red-500 transition-colors duration-300"
+                    >
+                      {s.nombre}
+                    </Link>
+                  ))}
+                </nav>
+              )}
 
               {/* LADO DERECHO: Logo y Links */}
               <div className="flex flex-col items-end gap-2 w-auto">
