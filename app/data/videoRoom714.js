@@ -14,7 +14,7 @@ export const VIDEO_ROOM714 = {
   boton: "Reproducir vídeo: Room 714, de la idea a la acción (2 min 52 s)",
   tituloIframe: "Room 714: de la idea a la acción · Estudio de producto digital",
   // Solo en las páginas de campaña, que son las que tienen formulario.
-  enlaceRevision: "Pide tu revisión gratuita",
+  botonRevision: "Pide tu revisión gratuita",
 
   portada: "/video/room714-entrevista-poster.jpg",
   embedUrl: `https://www.youtube-nocookie.com/embed/${YOUTUBE_ID}`,

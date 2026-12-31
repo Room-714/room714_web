@@ -83,11 +83,17 @@ describe.each(Object.entries(PAGINAS))("bloque de vídeo en %s", (clave, pagina)
     expect(img).toContain('loading="lazy"');
   });
 
-  it("el enlace a la revisión solo está en las páginas de campaña, y su ancla existe", async () => {
+  it("el botón de la revisión solo está en las páginas de campaña, y su ancla existe", async () => {
     const html = await pintar(pagina);
-    expect(veces(html, `>${V.enlaceRevision}</a>`)).toBe(pagina.campana ? 1 : 0);
+    expect(veces(html, `>${V.botonRevision}</span>`)).toBe(pagina.campana ? 1 : 0);
     if (pagina.campana) {
-      expect(html).toMatch(new RegExp(`<a[^>]*href="#revision"[^>]*>${V.enlaceRevision}</a>`));
+      // Mismo destino y mismas clases que el botón principal de la cabecera.
+      const enlaces = [...html.matchAll(/<a[^>]*?>/g)].map((m) => ({ tag: m[0], fin: m.index + m[0].length }));
+      const clases = (tag) => tag.match(/class="([^"]*)"/)[1];
+      const boton = enlaces.find(({ fin }) => html.slice(fin, fin + 200).includes(`>${V.botonRevision}</span>`));
+      const principal = enlaces.find(({ tag }) => /track-placement="[a-z_]+_hero_/.test(tag));
+      expect(boton.tag).toContain('href="#revision"');
+      expect(clases(boton.tag)).toBe(clases(principal.tag));
       expect(veces(html, 'id="revision"')).toBe(1);
     }
   });
@@ -118,4 +124,12 @@ it.each(["home", "comoTrabajamos"])("%s en inglés no lleva el vídeo ni su JSON
 
 it("la portada pesa menos de 120 KB", () => {
   expect(statSync(`public${V.portada}`).size).toBeLessThan(120 * 1024);
+});
+
+it.each([
+  ["es", /modo de privacidad mejorada \(youtube-nocookie\.com\), que no instala cookies hasta que se reproduce/],
+  ["en", /privacy-enhanced mode \(youtube-nocookie\.com\), which does not set cookies until the video plays/],
+])("la política de cookies (%s) explica el reproductor de YouTube", async (lang, frase) => {
+  const html = await pintar({ cargar: () => import("@/app/[lang]/(legal)/cookies/page") }, lang);
+  expect(html).toMatch(frase);
 });

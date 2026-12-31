@@ -139,7 +139,7 @@ export default async function SoftwareAMedidaPage({ params }) {
           <FraseConEnlaces partes={T.queHacemos.verTambien} placement={`${PLACEMENT}_ver_tambien`} />
         </Seccion>
 
-        {/* El vídeo de presentación, con el enlace al formulario debajo */}
+        {/* El vídeo de presentación, con el botón al formulario debajo */}
         <section className="mb-16 lg:mb-24">
           <BloqueVideo anclaRevision={ANCLAS.revision} placement={`${PLACEMENT}_video_revision`} />
         </section>

@@ -136,7 +136,7 @@ export default async function AutomatizacionIaPage({ params }) {
           <RobotAgentico className="w-52 md:w-full max-w-xs mx-auto" />
         </section>
 
-        {/* El vídeo de presentación, con el enlace al formulario debajo */}
+        {/* El vídeo de presentación, con el botón al formulario debajo */}
         <section className="mb-16 lg:mb-24">
           <BloqueVideo anclaRevision={ANCLAS.revision} placement={`${PLACEMENT}_video_revision`} />
         </section>

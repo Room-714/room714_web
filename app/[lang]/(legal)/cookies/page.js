@@ -117,6 +117,7 @@ export default async function CookiesPage({ params }) {
                 </tbody>
               </table>
             </div>
+            <p className="mt-6">{dict.cookiePolicy.youtube_text}</p>
           </section>
 
           {/* Sección 4 */}

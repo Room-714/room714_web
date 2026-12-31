@@ -150,7 +150,7 @@ export default async function ErpCrmAMedidaPage({ params }) {
           <RelojArena className="w-36 md:w-full max-w-60 mx-auto" />
         </section>
 
-        {/* El vídeo de presentación, con el enlace al formulario debajo */}
+        {/* El vídeo de presentación, con el botón al formulario debajo */}
         <section className="mb-16 lg:mb-24">
           <BloqueVideo anclaRevision={ANCLAS.revision} placement="erp_crm_video_revision" />
         </section>
