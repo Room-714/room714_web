@@ -192,7 +192,7 @@ export default async function PostPage({ params }) {
       <div className={`relative z-10 w-full ${CANAL} py-6 flex justify-start`}>
         <Link
           href={`/${lang}/blog`}
-          className="group inline-flex items-center gap-2 text-gray-400 hover:text-red-500 transition-colors duration-200 font-title text-xs sm:text-sm uppercase tracking-widest cursor-pointer"
+          className="t-menu group inline-flex items-center gap-2 text-gray-400 hover:text-red-500 transition-colors duration-200 uppercase tracking-widest cursor-pointer"
         >
           <ArrowLeft
             size={18}
@@ -225,13 +225,13 @@ export default async function PostPage({ params }) {
           <div className="pt-2">
             {" "}
             {/* Un pequeño padding para alinear visualmente con el borde de la foto */}
-            <span className="text-red-500 text-base sm:text-lg md:text-xl lg:text-2xl font-hand">
+            <span className="t-acento-sm text-red-500">
               {dict.blog.categories?.[category] || category}
             </span>
-            <h1 className="font-title font-black text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-black my-4 leading-tight">
+            <h1 className="t-h1 text-black my-4">
               {title}
             </h1>
-            <span className="text-gray-400 text-sm sm:text-base md:text-lg lg:text-xl font-medium">
+            <span className="t-pequeno text-gray-400">
               {post.date}
             </span>
             {/* Firma del autor. Mismos tamaños y colores que la categoría y
@@ -246,7 +246,7 @@ export default async function PostPage({ params }) {
                 className="rounded-full shrink-0"
               />
               <div className="flex flex-col">
-                <span className="text-red-500 text-base sm:text-lg md:text-xl font-hand">
+                <span className="t-texto text-red-500">
                   {dict.blog.author.by} {dict.blog.author.name}
                 </span>
                 <Link
@@ -257,7 +257,7 @@ export default async function PostPage({ params }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   data-track-placement="firma-articulo"
-                  className="text-gray-400 hover:text-red-500 transition-colors text-sm sm:text-base font-medium"
+                  className="t-pequeno text-gray-400 hover:text-red-500 transition-colors"
                 >
                   {dict.blog.author.role} · {dict.blog.author.linkedin}
                 </Link>
@@ -270,7 +270,7 @@ export default async function PostPage({ params }) {
             {tags.map((tag, index) => (
               <span
                 key={index}
-                className="text-xs sm:text-sm md:text-base lg:text-lg font-title text-red-500 border border-red-500 px-3 py-1 rounded-full"
+                className="t-pequeno text-red-500 border border-red-500 px-3 py-1 rounded-full"
               >
                 #{tag}
               </span>
@@ -279,29 +279,10 @@ export default async function PostPage({ params }) {
         </div>
       </div>
 
-      <style
-        dangerouslySetInnerHTML={{
-          __html: `
-  .prose h2 {
-    line-height: 1.625 !important; 
-    margin-top: 2.5rem !important;
-    margin-bottom: 1.25rem !important;
-  }
-`,
-        }}
-      />
-
       <article className="py-2 px-8 sm:py-4 sm:px-10 md:py-6 md:px-14 lg:py-8 lg:px-22">
         {/* Cuerpo del Artículo (HTML del idioma seleccionado) */}
         <div
-          className="prose prose-red max-w-none 
-             font-body text-black leading-relaxed
-             text-lg sm:text-xl lg:text-2xl 
-             prose-headings:text-black prose-headings:font-title prose-headings:font-black
-             prose-h1:text-4xl sm:prose-h1:text-5xl lg:prose-h1:text-6xl
-             prose-h2:text-3xl sm:prose-h2:text-4xl
-             prose-strong:text-black prose-strong:font-bold
-             prose-img:rounded-xl"
+          className="prose prose-red max-w-none t-texto text-black"
           // target y rel según el href: los posts guardados desde el editor
           // llevan nofollow y pestaña nueva también en los enlaces internos.
           dangerouslySetInnerHTML={{ __html: normalizarEnlaces(content) }}
@@ -313,7 +294,7 @@ export default async function PostPage({ params }) {
       {/* Footer de artículos recientes con Diccionario */}
       <section className={`mt-20 bg-gray-300 ${CANAL} py-10 sm:py-14 md:py-16 lg:py-18 rounded-t-[50px]`}>
         <div>
-          <h2 className="font-title font-black px-4 sm:px-6 md:px-8 lg:px-10 text-xl sm:text-2xl md:text-3xl lg:text-4xl pb-6 md:pb-10 text-black">
+          <h2 className="t-h2 px-4 sm:px-6 md:px-8 lg:px-10 pb-6 md:pb-10 text-black">
             {dict.blog.related_articles}
           </h2>
 

@@ -9,11 +9,9 @@ import {
   CierreConFormulario,
   Faq,
   FraseConEnlaces,
-  H2,
   Pasos,
   Puntos,
   Seccion,
-  TEXTO,
   Tarjetas,
 } from "@/app/components/servicio/Bloques";
 import { getDictionary } from "@/app/dictionaries";
@@ -95,10 +93,10 @@ export default async function AutomatizacionIaPage({ params }) {
       <main className={`${CANAL} pt-8 pb-8`}>
         {/* Hero */}
         <header className="max-w-4xl mb-16 lg:mb-24">
-          <h1 className="font-title font-black text-4xl md:text-5xl lg:text-6xl leading-tight text-balance text-white mb-8">
+          <h1 className="t-h1 text-balance text-white mb-8">
             {T.hero.titular}
           </h1>
-          <p className={`${TEXTO} text-gray-300 mb-10`}>{T.hero.subtitulo}</p>
+          <p className="t-entradilla text-gray-300 mb-10">{T.hero.subtitulo}</p>
           <div className="flex flex-wrap gap-4">
             <PrimaryButton
               text={T.hero.ctaRevision}
@@ -121,7 +119,7 @@ export default async function AutomatizacionIaPage({ params }) {
           <div className="grid md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] gap-10 lg:gap-16 items-center">
             <RelojArena className="w-36 md:w-full max-w-60 mx-auto" />
             <div>
-              <h2 className={`${H2} mb-8 text-balance`}>{T.problema.titulo}</h2>
+              <h2 className="t-h2 mb-8 text-balance">{T.problema.titulo}</h2>
               <Puntos puntos={T.problema.puntos} color="text-white/90" punto="text-white" />
             </div>
           </div>
@@ -130,7 +128,7 @@ export default async function AutomatizacionIaPage({ params }) {
         {/* 2. Qué hacemos: el texto a la izquierda y el robot a la derecha */}
         <section className="mb-16 lg:mb-24 grid md:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] gap-10 lg:gap-16 items-center">
           <div>
-            <h2 className={`${H2} text-white mb-8 text-balance`}>{T.queHacemos.titulo}</h2>
+            <h2 className="t-h2 text-white mb-8 text-balance">{T.queHacemos.titulo}</h2>
             <Pasos pasos={T.queHacemos.pasos} />
           </div>
           <RobotAgentico className="w-52 md:w-full max-w-xs mx-auto" />
@@ -144,7 +142,7 @@ export default async function AutomatizacionIaPage({ params }) {
         {/* 3. Ejemplos de procesos, genéricos */}
         <Seccion id={ANCLA_EJEMPLOS} titulo={T.ejemplos.titulo}>
           <Tarjetas bloques={T.ejemplos.bloques} />
-          <p className="font-body text-base md:text-lg text-gray-400 leading-normal mt-8">
+          <p className="t-pequeno text-gray-400 mt-8">
             {T.ejemplos.nota}
           </p>
         </Seccion>

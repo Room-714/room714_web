@@ -5,6 +5,106 @@
   --font-body: var(--font-gantari);
   --font-title: var(--font-montserrat-alternates);
   --font-hand: var(--font-mynerve);
+
+  /* La escala tipográfica (docs/guia-de-estilo.md). Aquí, los valores de
+     móvil; los de escritorio, justo debajo. */
+  --text-h1: 2.25rem;
+  --text-h2: 1.875rem;
+  --text-h3: 1.5rem;
+  --text-h4: 1.25rem;
+  --text-destacado: 1.5rem;
+  --text-entradilla: 1.25rem;
+  --text-texto: 1rem;
+  --text-pequeno: 0.875rem;
+  --text-legal: 0.75rem;
+  --text-acento: 1.75rem;
+  --text-acento-sm: 1.25rem;
+
+  /* Unas 75 letras de Gantari por línea: max-w-lectura */
+  --container-lectura: 59ch;
+}
+
+@layer theme {
+  @media (width >= 64rem) {
+    :root {
+      --text-h1: 3.75rem;
+      --text-h2: 3rem;
+      --text-h3: 1.875rem;
+      --text-h4: 1.5rem;
+      --text-destacado: 1.875rem;
+      --text-entradilla: 1.5rem;
+      --text-texto: 1.125rem;
+      --text-pequeno: 1rem;
+      --text-legal: 0.875rem;
+      --text-acento: 2.25rem;
+      --text-acento-sm: 1.5rem;
+    }
+  }
+}
+
+/* --- Estilos tipográficos (docs/guia-de-estilo.md) ---
+   Los componentes públicos usan estas clases y no escriben tamaños, pesos ni
+   familias. Van en `components` para que una utilidad (el color, un
+   font-bold) pueda completarlas. */
+@layer components {
+  .t-h1,
+  .t-h2,
+  .t-h3,
+  .t-h4,
+  .t-numero,
+  .t-cifra,
+  .t-cifra-lg,
+  .t-boton {
+    font-family: var(--font-title), sans-serif;
+    font-weight: 700;
+  }
+
+  .t-h1 { font-size: var(--text-h1); line-height: 1.15; }
+  .t-h2 { font-size: var(--text-h2); line-height: 1.2; }
+  .t-h3 { font-size: var(--text-h3); line-height: 1.25; }
+  .t-h4 { font-size: var(--text-h4); line-height: 1.3; }
+
+  .t-destacado,
+  .t-entradilla,
+  .t-texto,
+  .t-pequeno,
+  .t-legal {
+    font-family: var(--font-body), sans-serif;
+    font-weight: 400;
+  }
+
+  .t-destacado { font-size: var(--text-destacado); line-height: 1.4; }
+  .t-entradilla { font-size: var(--text-entradilla); line-height: 1.5; }
+  .t-texto { font-size: var(--text-texto); line-height: 1.6; }
+  .t-pequeno { font-size: var(--text-pequeno); line-height: 1.5; }
+  .t-legal { font-size: var(--text-legal); line-height: 1.5; }
+
+  /* Manuscrita: frases de 8 palabras como mucho, una por sección, siempre en
+     rojo y sin negrita (Mynerve solo tiene peso 400). */
+  .t-acento,
+  .t-acento-sm {
+    font-family: var(--font-hand), cursive;
+    font-weight: 400;
+    line-height: 1.45;
+    color: var(--color-red-500);
+  }
+
+  .t-acento { font-size: var(--text-acento); }
+  .t-acento-sm { font-size: var(--text-acento-sm); }
+
+  /* Números de lista y viñetas; cifras de resultados. */
+  .t-numero { font-size: var(--text-h4); line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .t-cifra { font-size: var(--text-h3); line-height: 1.25; }
+  .t-cifra-lg { font-size: var(--text-h1); line-height: 1.15; }
+
+  /* Interfaz: botones y menú. */
+  .t-boton { font-size: var(--text-pequeno); line-height: 1.5; }
+  .t-menu {
+    font-family: var(--font-title), sans-serif;
+    font-weight: 400;
+    font-size: var(--text-pequeno);
+    line-height: 1.5;
+  }
 }
 
 /* --- Animaciones y Estilos Base --- */
@@ -71,7 +171,8 @@ body {
 .prose h2 {
   font-family: var(--font-title), sans-serif !important;
   color: #1a1a1a !important;
-  font-weight: 900 !important;
+  font-weight: 700 !important;
+  font-size: var(--text-h2) !important;
   border-left: 4px solid #ef4444 !important;
   padding-left: 1.25rem !important;
   margin-top: 3rem !important;
@@ -84,11 +185,22 @@ body {
 .prose h3 {
   font-family: var(--font-title), sans-serif !important;
   color: #1a1a1a !important;
-  font-weight: 800 !important;
-  font-size: 0.9em !important;
+  font-weight: 700 !important;
+  font-size: var(--text-h3) !important;
   padding-left: 1.25rem !important;
   margin-top: 2.25rem !important;
   margin-bottom: 0.75rem !important;
+  line-height: 1.3 !important;
+}
+
+.prose h4 {
+  font-family: var(--font-title), sans-serif !important;
+  color: #1a1a1a !important;
+  font-weight: 700 !important;
+  font-size: var(--text-h4) !important;
+  padding-left: 1.25rem !important;
+  margin-top: 2rem !important;
+  margin-bottom: 0.5rem !important;
   line-height: 1.3 !important;
 }
 
@@ -123,26 +235,26 @@ body {
   line-height: 1.7 !important;
 }
 
-/* Blockquotes: nota manuscrita al margen, alineada a la derecha */
+/* Citas: destacado de la guía, a la izquierda. No van en manuscrita, que es
+   solo para frases de 8 palabras como mucho. */
 .prose blockquote {
-  font-family: var(--font-hand), cursive !important;
+  font-family: var(--font-body), sans-serif !important;
   font-style: normal !important;
-  font-size: 1.85rem !important;
-  line-height: 1.45 !important;
-  text-align: right !important;
+  font-size: var(--text-destacado) !important;
+  line-height: 1.4 !important;
+  text-align: left !important;
   color: #374151 !important;
   background-color: transparent !important;
-  border-left: none !important;
-  border-right: 4px solid #ef4444 !important;
+  border-left: 4px solid #ef4444 !important;
+  border-right: none !important;
   border-radius: 0 !important;
-  padding: 0.25rem 1.5rem 0.25rem 0 !important;
-  margin: 3rem 0 3rem auto !important;
-  max-width: 85%;
+  padding: 0.25rem 0 0.25rem 1.5rem !important;
+  margin: 3rem 0 !important;
 }
 
 .prose blockquote p {
   margin-top: 0 !important;
-  line-height: 1.45 !important;
+  line-height: 1.4 !important;
 }
 
 /* Links */

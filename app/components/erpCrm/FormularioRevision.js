@@ -26,11 +26,11 @@ import { leerCalculoCrudo, suscribirCalculo } from "./calculoCompartido";
 // Al enviarse con éxito mide `solicitud_revision` con el origen y muestra la
 // misma confirmación que Hablemos, en su sitio.
 
-const ETIQUETA = "font-body font-bold text-sm sm:text-base md:text-lg lg:text-xl uppercase";
+const ETIQUETA = "t-texto font-bold uppercase";
 const CAMPO =
-  "w-full bg-[#E5E5E5] text-gray-700 font-bold rounded-full px-6 py-3 outline-none focus-visible:ring-2 focus-visible:ring-red-500";
+  "t-texto font-bold w-full bg-[#E5E5E5] text-gray-700 rounded-full px-6 py-3 outline-none focus-visible:ring-2 focus-visible:ring-red-500";
 
-const PASTILLA = `px-6 py-1 border border-black rounded-full text-xs sm:text-sm md:text-base lg:text-lg font-bold
+const PASTILLA = `t-pequeno font-bold px-6 py-1 border border-black rounded-full
   cursor-pointer transition-all select-none hover:bg-black/5
   has-checked:bg-black has-checked:text-white
   has-focus-visible:ring-2 has-focus-visible:ring-red-500 has-focus-visible:ring-offset-2`;
@@ -75,10 +75,10 @@ export default function FormularioRevision({ confirmacion, origen, textos: T, co
     return (
       <div className="flex flex-col items-start" role="status">
         <CheckCircle2 size={60} className="text-red-600 mb-8" />
-        <p className="font-hand text-5xl sm:text-6xl md:text-7xl mb-4 text-black leading-[1.45]">
+        <p className="t-h2 mb-4 text-black">
           {confirmacion.title}
         </p>
-        <p className="font-body text-xl sm:text-2xl md:text-3xl text-gray-600 max-w-2xl">
+        <p className="t-entradilla text-gray-600 max-w-2xl">
           {confirmacion.description}
         </p>
       </div>
@@ -138,19 +138,19 @@ export default function FormularioRevision({ confirmacion, origen, textos: T, co
           id="revision-message"
           name="message"
           rows={4}
-          className="w-full bg-[#E5E5E5] text-gray-700 font-bold rounded-3xl px-6 py-4 outline-none focus-visible:ring-2 focus-visible:ring-red-500"
+          className="t-texto font-bold w-full bg-[#E5E5E5] text-gray-700 rounded-3xl px-6 py-4 outline-none focus-visible:ring-2 focus-visible:ring-red-500"
         />
       </div>
 
       {calculo?.resultado && T.conCalculo && (
-        <p className="font-body text-base md:text-lg text-gray-700 leading-normal">
+        <p className="t-texto text-gray-700">
           {T.conCalculo
             .replace("{total}", formatearEuros(calculo.resultado.total))
             .replace("{anios}", textoAnios(calculo.resultado.anios))}
         </p>
       )}
 
-      <p className="font-body text-sm md:text-base text-gray-700 leading-normal">
+      <p className="t-pequeno text-gray-700">
         {T.privacidad.antes}
         <Link href={path("privacidad", "es")} target="_blank" className="underline hover:text-red-600">
           {T.privacidad.enlace}
@@ -159,7 +159,7 @@ export default function FormularioRevision({ confirmacion, origen, textos: T, co
       </p>
 
       {status === "error" && (
-        <p role="alert" className="font-body text-sm md:text-base text-red-700">
+        <p role="alert" className="t-pequeno text-red-700">
           {T.error}
         </p>
       )}

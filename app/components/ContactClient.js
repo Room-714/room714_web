@@ -51,18 +51,18 @@ export default function ContactClient({ dict }) {
 
         <div className="w-full">
           {status === "success" ? (
-            <div className="flex flex-col jusfity-center items-end animate-in fade-in duration-500 lg:mt-24 lg:mb-36">
+            <div className="flex flex-col items-start animate-in fade-in duration-500 lg:mt-24 lg:mb-36">
               <CheckCircle2 size={60} className="text-red-600 mb-8" />
-              <h1 className="font-hand text-5xl sm:text-6xl md:text-7xl lg:text-8xl mb-4 text-white leading-[1.45]">
+              <h1 className="t-h1 mb-4 text-white">
                 {t.success.title}
               </h1>
-              <p className="font-body text-xl sm:text-2xl md:text-3xl lg:text-4xl text-gray-400 mb-8 max-w-2xl">
+              <p className="t-destacado text-gray-400 mb-8 max-w-2xl">
                 {t.success.description}
               </p>
 
               <Link
                 href={path("home", lang)}
-                className="text-white font-title text-sm sm:text-base md:text-lg lg:text-xl"
+                className="t-texto text-white"
               >
                 {t.success.link}
               </Link>
@@ -76,31 +76,31 @@ export default function ContactClient({ dict }) {
                   debajo de este main, y ahí el pb-12 sí hace falta. */}
               {/* Hero, con el mismo par que el índice de Casos: titular en
                   la tipografía del sitio y el rótulo a mano en rojo debajo. */}
-              <h1 className="font-body font-black text-4xl md:text-6xl lg:text-7xl mb-4 leading-tight text-left">
+              <h1 className="t-h1 mb-4">
                 {t.hero.title}
               </h1>
-              <p className="font-hand text-red-500 text-3xl md:text-4xl lg:text-5xl mb-8 leading-[1.45] text-right">
+              <p className="t-acento text-red-500 mb-8">
                 {t.hero.subtitle}
               </p>
-              <p className="font-body text-lg md:text-xl lg:text-2xl text-gray-300 mb-12 leading-normal text-right">
+              <p className="t-entradilla text-gray-300 mb-12">
                 {t.hero.description}
               </p>
 
               {/* Qué pasa en la sesión */}
               <section className="mb-10">
-                <h2 className="font-title font-bold text-xl md:text-2xl uppercase mb-5">
+                <h2 className="t-h4 uppercase mb-5">
                   {t.sesion.title}
                 </h2>
                 <ul className="flex flex-col gap-3">
                   {t.sesion.items.map((item) => (
-                    <li key={item} className="flex gap-3">
+                    <li key={item} className="flex items-baseline gap-3">
                       <span
-                        className="font-hand text-red-500 text-xl shrink-0"
+                        className="t-numero text-red-500 shrink-0"
                         aria-hidden="true"
                       >
                         ·
                       </span>
-                      <p className="font-body text-base md:text-lg text-gray-300 leading-normal">
+                      <p className="t-texto text-gray-300">
                         {item}
                       </p>
                     </li>
@@ -111,10 +111,10 @@ export default function ContactClient({ dict }) {
               {/* Qué te llevas y para quién es */}
               {[t.llevas, t.paraQuien].map((bloque) => (
                 <section key={bloque.title} className="mb-10">
-                  <h2 className="font-title font-bold text-xl md:text-2xl uppercase mb-4">
+                  <h2 className="t-h4 uppercase mb-4">
                     {bloque.title}
                   </h2>
-                  <p className="font-body text-base md:text-lg text-gray-300 leading-normal">
+                  <p className="t-texto text-gray-300">
                     {bloque.body}
                   </p>
                 </section>
@@ -136,10 +136,10 @@ export default function ContactClient({ dict }) {
                     dibujo: el blanco cruza justo por donde caían los dos
                     últimos campos y no se leían. */}
                 <div className="lg:w-[52%] lg:ml-auto lg:mr-16 lg:pt-10 lg:pb-40">
-                  <h2 className="font-hand text-3xl md:text-4xl lg:text-5xl mb-3 leading-[1.45]">
+                  <h2 className="t-h2 mb-3">
                     {f.title}
                   </h2>
-                  <p className="font-body text-base md:text-lg text-gray-400 mb-8">
+                  <p className="t-texto text-gray-400 mb-8">
                     {f.lead}
                   </p>
 

@@ -32,14 +32,14 @@ export default function BlogCard({ post, lang = "en", dict }) {
 
         {/* Contenido */}
         <div className="px-2 pb-4 grow">
-          <span className="text-red-500 text-sm md:text-base font-hand">
+          <span className="t-pequeno text-red-500">
             {categoryLabel}
           </span>
-          <h3 className="text-xl sm:text-xl md:text-2xl font-black text-black mt-2 leading-[1.1] group-hover:text-gray-700 transition-colors">
+          <h3 className="t-h4 text-black mt-2 group-hover:text-gray-700 transition-colors">
             {title}
           </h3>
 
-          <p className="text-gray-400 text-right text-xs mt-4 font-body">
+          <p className="t-legal text-gray-400 mt-4">
             {new Date(post.date).toLocaleDateString(
               lang === "es" ? "es-ES" : "en-US",
               {

@@ -24,7 +24,7 @@ import { AIRE_TRAS_BOTON, CANAL } from "@/app/lib/layout";
 function Seccion({ titulo, children }) {
   return (
     <section className="mb-9 lg:mb-12">
-      <h2 className="font-title font-black text-2xl md:text-3xl lg:text-4xl text-black mb-5 leading-tight">
+      <h2 className="t-h2 text-black mb-5">
         {titulo}
       </h2>
       {children}
@@ -90,7 +90,7 @@ export function caso(clave) {
         <div className={`relative z-10 w-full ${CANAL} py-6 flex justify-start`}>
           <Link
             href={path("casos", lang)}
-            className="group inline-flex items-center gap-2 text-gray-400 hover:text-red-500 transition-colors duration-200 font-title text-xs sm:text-sm uppercase tracking-widest"
+            className="t-menu group inline-flex items-center gap-2 text-gray-400 hover:text-red-500 transition-colors duration-200 uppercase tracking-widest"
           >
             <ArrowLeft
               size={18}
@@ -105,10 +105,10 @@ export function caso(clave) {
           <div className="w-full">
             {/* Hero */}
             <header className="mb-9 lg:mb-12">
-              <h1 className="font-title font-black text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-black leading-tight mb-6">
+              <h1 className="t-h1 text-black mb-6">
                 {t.heroTitle}
               </h1>
-              <p className="font-body text-lg md:text-xl lg:text-2xl text-gray-700 leading-normal">
+              <p className="t-entradilla text-gray-700">
                 {t.heroSubtitle}
               </p>
             </header>
@@ -130,10 +130,10 @@ export function caso(clave) {
                       Y la cifra no se parte: "+200 → <20" se rompía en dos
                       líneas y empujaba su etiqueta hacia abajo. */}
                   <div className="px-6 py-8 flex flex-col h-full">
-                    <p className="font-hand font-black text-red-500 text-2xl md:text-3xl lg:text-4xl whitespace-nowrap mb-6">
+                    <p className="t-cifra text-red-500 whitespace-nowrap mb-6">
                       {cifra.valor}
                     </p>
-                    <p className="font-body text-sm md:text-base text-gray-700 leading-snug mt-auto">
+                    <p className="t-pequeno text-gray-700 mt-auto">
                       {cifra.etiqueta}
                     </p>
                   </div>
@@ -142,19 +142,19 @@ export function caso(clave) {
             </div>
 
             <Seccion titulo={labels.contexto}>
-              <p className="font-body text-lg md:text-xl lg:text-2xl text-gray-800 leading-normal">
+              <p className="t-texto text-gray-800">
                 {t.contexto}
               </p>
             </Seccion>
 
             <Seccion titulo={labels.parecia}>
-              <p className="font-body text-lg md:text-xl lg:text-2xl text-gray-800 leading-normal">
+              <p className="t-texto text-gray-800">
                 {t.parecia}
               </p>
             </Seccion>
 
             <Seccion titulo={labels.era}>
-              <p className="font-body text-lg md:text-xl lg:text-2xl text-gray-800 leading-normal">
+              <p className="t-texto text-gray-800">
                 {t.era}
               </p>
             </Seccion>
@@ -162,11 +162,11 @@ export function caso(clave) {
             <Seccion titulo={labels.hicimos}>
               <div className="flex flex-col gap-6">
                 {t.hicimos.map((paso, index) => (
-                  <div key={paso.title} className="flex gap-4 lg:gap-6">
-                    <span className="font-hand text-xl md:text-2xl text-red-500 shrink-0 pt-1">
+                  <div key={paso.title} className="flex items-baseline gap-4 lg:gap-6">
+                    <span className="t-numero text-red-500 shrink-0 pt-1">
                       {`0${index + 1}`}
                     </span>
-                    <p className="font-body text-lg md:text-xl lg:text-2xl text-gray-800 leading-normal">
+                    <p className="t-texto text-gray-800">
                       <strong className="font-bold text-black">
                         {paso.title}
                       </strong>{" "}
@@ -178,7 +178,7 @@ export function caso(clave) {
             </Seccion>
 
             <Seccion titulo={labels.donde}>
-              <p className="font-body text-lg md:text-xl lg:text-2xl text-gray-800 leading-normal">
+              <p className="t-texto text-gray-800">
                 {t.donde}
               </p>
             </Seccion>
@@ -186,14 +186,14 @@ export function caso(clave) {
             {/* Solo el primer caso tiene "Lo que viene" */}
             {t.viene && (
               <Seccion titulo={labels.viene}>
-                <p className="font-body text-lg md:text-xl lg:text-2xl text-gray-800 leading-normal">
+                <p className="t-texto text-gray-800">
                   {t.viene}
                 </p>
               </Seccion>
             )}
 
             <Seccion titulo={labels.llevamos}>
-              <p className="font-body text-lg md:text-xl lg:text-2xl text-gray-800 leading-normal">
+              <p className="t-texto text-gray-800">
                 {t.llevamos}
               </p>
             </Seccion>
@@ -201,11 +201,11 @@ export function caso(clave) {
         </article>
 
         {/* Cierre, con el patrón del CTA final de Casos */}
-        <section className="relative z-10 w-full bg-gray-300 rounded-t-[50px] px-8 py-20 md:px-20 md:py-28 text-center text-black">
-          <h2 className="font-hand text-3xl md:text-4xl lg:text-5xl mb-10 mx-auto max-w-4xl leading-[1.45]">
+        <section className="relative z-10 w-full bg-gray-300 rounded-t-[50px] px-8 py-20 md:px-20 md:py-28 text-black">
+          <h2 className="t-h2 mb-10 max-w-4xl">
             {t.cierre}
           </h2>
-          <div className={`flex justify-center ${AIRE_TRAS_BOTON}`}>
+          <div className={`flex ${AIRE_TRAS_BOTON}`}>
             <PrimaryButton
               text={labels.cta}
               isRed={true}

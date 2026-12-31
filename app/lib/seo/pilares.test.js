@@ -101,11 +101,9 @@ describe("Cómo trabajamos · contenido y datos estructurados", () => {
     });
   }
 
-  it("el title, la description y el H1 no cambian", () => {
+  it("el title y el H1 son los acordados", () => {
     expect(es.about.seo.title).toBe("Estudio de producto digital en Madrid | Room 714");
     expect(en.about.seo.title).toBe("How we work: a digital product studio in Madrid | Room 714");
-    expect(es.about.hero.title).toBe(
-      "No somos una agencia al uso ni una consultora. Somos un estudio de producto digital",
-    );
+    expect(es.about.hero.title).toBe("Somos un estudio de producto digital");
   });
 });

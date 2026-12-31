@@ -105,25 +105,25 @@ export default function CareersWizard({ dict, lang }) {
         initial={{ opacity: 0, scale: 0.96 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.4 }}
-        className="bg-white rounded-3xl p-10 md:p-16 text-center max-w-2xl mx-auto"
+        className="bg-white rounded-3xl p-10 md:p-16 max-w-2xl"
       >
-        <div className="flex justify-center mb-6">
+        <div className="flex mb-6">
           <div className="w-20 h-20 rounded-full bg-red-500/10 flex items-center justify-center">
             <Check className="w-12 h-12 text-red-500" strokeWidth={3} />
           </div>
         </div>
-        <h2 className="font-title font-black text-3xl md:text-5xl text-black mb-4 leading-tight">
+        <h2 className="t-h2 text-black mb-4">
           {t.thanks.title}
         </h2>
-        <p className="font-hand text-2xl md:text-3xl text-red-500 mb-6">
+        <p className="t-acento text-red-500 mb-6">
           {t.thanks.subtitle}
         </p>
-        <p className="font-body text-base md:text-lg text-gray-700 mb-8 leading-relaxed">
+        <p className="t-texto text-gray-700 mb-8">
           {t.thanks.body}
         </p>
         <Link
           href={`/${lang}/`}
-          className="inline-block bg-black text-white px-8 py-3 rounded-full font-hand text-lg hover:bg-red-600 transition-all hover:scale-105"
+          className="t-boton inline-block bg-black text-white px-8 py-3 rounded-full hover:bg-red-600 transition-all hover:scale-105"
         >
           {t.thanks.cta}
         </Link>
@@ -132,15 +132,15 @@ export default function CareersWizard({ dict, lang }) {
   }
 
   return (
-    <div className="bg-white rounded-3xl p-6 md:p-10 lg:p-14 max-w-3xl mx-auto">
+    <div className="bg-white rounded-3xl p-6 md:p-10 lg:p-14 max-w-3xl">
       <div className="flex items-center justify-between mb-8">
-        <span className="font-hand text-red-500 text-lg md:text-xl">
+        <span className="t-pequeno font-bold text-red-500">
           {t.step} {step} / {totalSteps}
         </span>
         {step > 1 && !submitting && (
           <button
             onClick={goBack}
-            className="flex items-center gap-2 text-gray-500 hover:text-red-500 transition-colors text-sm font-title uppercase tracking-wide"
+            className="t-menu flex items-center gap-2 text-gray-500 hover:text-red-500 transition-colors uppercase tracking-wide"
           >
             <ArrowLeft size={16} />
             <span>{t.back}</span>
@@ -167,7 +167,7 @@ export default function CareersWizard({ dict, lang }) {
             exit="exit"
             transition={{ duration: 0.3 }}
           >
-            <h2 className="font-title font-black text-2xl md:text-4xl lg:text-5xl text-black mb-8 leading-tight">
+            <h2 className="t-h2 text-black mb-8">
               {t.steps.position.title}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -192,7 +192,7 @@ export default function CareersWizard({ dict, lang }) {
                     }`}
                     strokeWidth={1.6}
                   />
-                  <p className="font-title font-black text-base md:text-lg text-black text-center leading-tight">
+                  <p className="t-texto font-bold text-black text-center">
                     {t.steps.position.options[id].line1}
                     <br />
                     {t.steps.position.options[id].line2}
@@ -212,7 +212,7 @@ export default function CareersWizard({ dict, lang }) {
             exit="exit"
             transition={{ duration: 0.3 }}
           >
-            <h2 className="font-title font-black text-2xl md:text-4xl lg:text-5xl text-black mb-8 leading-tight">
+            <h2 className="t-h2 text-black mb-8">
               {t.steps.country.title}
             </h2>
             <div className="grid grid-cols-2 gap-4">
@@ -226,7 +226,7 @@ export default function CareersWizard({ dict, lang }) {
                     setCountry(opt.value);
                     goNext();
                   }}
-                  className={`p-8 rounded-2xl border-2 transition-all font-title font-black text-2xl md:text-3xl ${
+                  className={`t-destacado font-bold p-8 rounded-2xl border-2 transition-all ${
                     country === opt.value
                       ? "border-red-500 bg-red-50 text-red-500"
                       : "border-gray-200 text-black hover:border-black"
@@ -248,7 +248,7 @@ export default function CareersWizard({ dict, lang }) {
             exit="exit"
             transition={{ duration: 0.3 }}
           >
-            <h2 className="font-title font-black text-2xl md:text-4xl lg:text-5xl text-black mb-8 leading-tight">
+            <h2 className="t-h2 text-black mb-8">
               {t.steps.education.title}
             </h2>
             <div className="space-y-3">
@@ -265,7 +265,7 @@ export default function CareersWizard({ dict, lang }) {
                       : "border-gray-200 hover:border-black"
                   }`}
                 >
-                  <p className="font-title font-bold text-base md:text-lg text-black">
+                  <p className="t-texto font-bold text-black">
                     {t.steps.education.options[e]}
                   </p>
                 </button>
@@ -283,7 +283,7 @@ export default function CareersWizard({ dict, lang }) {
             exit="exit"
             transition={{ duration: 0.3 }}
           >
-            <h2 className="font-title font-black text-2xl md:text-4xl lg:text-5xl text-black mb-8 leading-tight">
+            <h2 className="t-h2 text-black mb-8">
               {t.steps.cv.title}
             </h2>
 
@@ -299,20 +299,20 @@ export default function CareersWizard({ dict, lang }) {
                 <Upload className="w-10 h-10 text-gray-400 mb-3" />
                 {cv ? (
                   <>
-                    <p className="font-title font-bold text-black break-all px-4">
+                    <p className="t-texto font-bold text-black break-all px-4">
                       {cv.name}
                     </p>
-                    <p className="font-body text-sm text-gray-500 mt-1">
+                    <p className="t-pequeno text-gray-500 mt-1">
                       {(cv.size / 1024 / 1024).toFixed(2)} MB —{" "}
                       {t.steps.cv.replace}
                     </p>
                   </>
                 ) : (
                   <>
-                    <p className="font-title font-bold text-black">
+                    <p className="t-texto font-bold text-black">
                       {t.steps.cv.dropzone}
                     </p>
-                    <p className="font-body text-sm text-gray-500 mt-1">
+                    <p className="t-pequeno text-gray-500 mt-1">
                       {t.steps.cv.requirements}
                     </p>
                   </>
@@ -328,7 +328,7 @@ export default function CareersWizard({ dict, lang }) {
             </label>
 
             {error && (
-              <p className="mt-4 font-body text-sm text-red-600">{error}</p>
+              <p className="t-pequeno mt-4 text-red-600">{error}</p>
             )}
 
             <label className="flex items-start gap-3 mt-8 cursor-pointer">
@@ -338,7 +338,7 @@ export default function CareersWizard({ dict, lang }) {
                 onChange={(e) => setAcceptedPrivacy(e.target.checked)}
                 className="mt-1 w-5 h-5 accent-red-500 cursor-pointer flex-none"
               />
-              <span className="font-body text-sm md:text-base text-gray-700 leading-relaxed">
+              <span className="t-pequeno text-gray-700">
                 {t.steps.cv.privacyPrefix}{" "}
                 <Link
                   href={`/${lang}/privacy`}
@@ -355,7 +355,7 @@ export default function CareersWizard({ dict, lang }) {
               <button
                 onClick={handleSubmit}
                 disabled={!canSubmit}
-                className="inline-flex items-center gap-2 bg-black text-white font-title font-bold uppercase tracking-wide px-8 py-4 rounded-full hover:bg-red-600 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+                className="t-boton inline-flex items-center gap-2 bg-black text-white uppercase tracking-wide px-8 py-4 rounded-full hover:bg-red-600 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 {submitting && (
                   <Loader2 className="w-5 h-5 animate-spin" />

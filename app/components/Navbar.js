@@ -77,8 +77,8 @@ export default function Navbar({
                 href={link.href}
                 aria-label={link.Icono ? link.name : undefined}
                 title={link.Icono ? link.name : undefined}
-                className={`font-title text-sm lg:text-base xl:text-xl tracking-tight lg:font-medium transition-all duration-300 ${
-                  isActive ? "text-red-600 font-bold" : "hover:text-red-500"
+                className={`t-menu tracking-tight transition-all duration-300 ${
+                  isActive ? "font-bold text-red-600" : "hover:text-red-500"
                 }`}
               >
                 {link.Icono ? (
@@ -101,7 +101,7 @@ export default function Navbar({
         />
 
         {/* Selector de Idioma Desktop */}
-        <div className="relative border-l pl-4 lg:pl-6 xl:pl-8 border-gray-500/30 font-hand text-base lg:text-lg uppercase">
+        <div className="t-menu relative border-l pl-4 lg:pl-6 xl:pl-8 border-gray-500/30 uppercase">
           {/* Botón que controla el dropdown */}
           <button
             onClick={() => setLangOpen(!langOpen)}
@@ -130,9 +130,9 @@ export default function Navbar({
                       key={l}
                       href={getLanguagePath(l)}
                       onClick={() => setLangOpen(false)}
-                      className={`px-4 py-3 text-left transition-colors hover:bg-gray-50 text-[12px] ${
+                      className={`t-legal px-4 py-3 text-left transition-colors hover:bg-gray-50 ${
                         lang === l
-                          ? "text-red-600 font-bold bg-red-50/50"
+                          ? "font-bold text-red-600 bg-red-50/50"
                           : "text-gray-600 hover:text-black"
                       }`}
                     >
@@ -165,8 +165,8 @@ export default function Navbar({
                 key={link.name}
                 href={link.href}
                 onClick={() => setIsOpen(false)}
-                className={`font-title text-2xl tracking-wider flex items-center gap-3 ${
-                  isActive ? "text-red-600 font-bold" : ""
+                className={`t-menu text-entradilla tracking-wider flex items-center gap-3 ${
+                  isActive ? "font-bold text-red-600" : ""
                 }`}
               >
                 {/* En el desplegable móvil la casita va con su texto al
@@ -192,7 +192,7 @@ export default function Navbar({
           </div>
 
           {/* Selector de Idioma Móvil */}
-          <div className="flex items-center gap-6 pt-4 border-t border-gray-500/20 uppercase font-bold tracking-widest text-sm">
+          <div className="t-pequeno font-bold flex items-center gap-6 pt-4 border-t border-gray-500/20 uppercase tracking-widest">
             <Link
               href={getLanguagePath("en")}
               onClick={() => setIsOpen(false)}

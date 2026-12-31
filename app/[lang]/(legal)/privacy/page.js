@@ -27,19 +27,19 @@ export default async function PrivacyPage({ params }) {
       <Navbar dict={dict} isDark={false} />
 
       <div className="w-full mt-20 px-6 py-8 md:px-10 md:py-10 lg:px-24 lg:py-12">
-        <h1 className="font-title text-4xl md:text-6xl mb-12 text-black uppercase font-bold">
+        <h1 className="t-h1 mb-12 text-black uppercase">
           {dict.privacy.title}
         </h1>
 
-        <div className="space-y-12 font-body text-black leading-relaxed">
+        <div className="t-texto space-y-12 text-black">
           {/* Introducción */}
           <section>
-            <p className="text-lg">{dict.privacy.intro}</p>
+            <p className="t-entradilla">{dict.privacy.intro}</p>
           </section>
 
           {/* Responsable del Tratamiento */}
           <section>
-            <h2 className="font-title text-xl font-bold mb-4 uppercase tracking-wider text-red-600">
+            <h2 className="t-h4 mb-4 uppercase tracking-wider text-red-600">
               1. {dict.privacy.responsible_title}
             </h2>
             <p>{dict.privacy.responsible_text}</p>
@@ -55,7 +55,7 @@ export default async function PrivacyPage({ params }) {
 
           {/* Finalidad */}
           <section>
-            <h2 className="font-title text-xl font-bold mb-4 uppercase tracking-wider text-red-600">
+            <h2 className="t-h4 mb-4 uppercase tracking-wider text-red-600">
               2. {dict.privacy.purpose_title}
             </h2>
             <p>{dict.privacy.purpose_text}</p>
@@ -68,7 +68,7 @@ export default async function PrivacyPage({ params }) {
 
           {/* Derechos */}
           <section>
-            <h2 className="font-title text-xl font-bold mb-4 uppercase tracking-wider text-red-600">
+            <h2 className="t-h4 mb-4 uppercase tracking-wider text-red-600">
               3. {dict.privacy.rights_title}
             </h2>
             <p>{dict.privacy.rights_text}</p>
@@ -76,7 +76,7 @@ export default async function PrivacyPage({ params }) {
 
           {/* Candidaturas y CVs */}
           <section>
-            <h2 className="font-title text-xl font-bold mb-4 uppercase tracking-wider text-red-600">
+            <h2 className="t-h4 mb-4 uppercase tracking-wider text-red-600">
               4. {dict.privacy.cv_title}
             </h2>
             <p>{dict.privacy.cv_text}</p>
@@ -84,13 +84,13 @@ export default async function PrivacyPage({ params }) {
 
           {/* Formularios de contacto (y respuestas antiguas del cuestionario de IA) */}
           <section>
-            <h2 className="font-title text-xl font-bold mb-4 uppercase tracking-wider text-red-600">
+            <h2 className="t-h4 mb-4 uppercase tracking-wider text-red-600">
               5. {dict.privacy.forms_title}
             </h2>
             <p>{dict.privacy.forms_text}</p>
           </section>
 
-          <p className="text-base text-red-500 pt-10">
+          <p className="t-pequeno text-red-500 pt-10">
             <strong>{dict.privacy.last_update.text}:</strong>{" "}
             {dict.privacy.last_update.date}
           </p>

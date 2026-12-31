@@ -6,16 +6,15 @@
 
 .band {
   display: grid;
-  justify-items: center;
+  justify-items: start;
   gap: 22px;
-  padding: 32px 16px 4px;
+  padding: 32px 24px 4px;
 }
 
 .claim {
   margin: 0;
   max-width: 90ch;
-  text-align: center;
-  font-size: 13px;
+  font-size: var(--text-legal);
   line-height: 1.5;
 }
 
@@ -46,7 +45,7 @@
   --s: 0.4;
   display: grid;
   grid-template-columns: auto auto;
-  justify-content: center;
+  justify-content: start;
   align-items: center;
   gap: 16px 18px;
   margin: 0;
@@ -57,7 +56,7 @@
 .item {
   position: relative;
   overflow: hidden;
-  justify-self: center;
+  justify-self: start;
   width: calc(var(--w) * var(--s) * 1px);
   height: calc(168 * var(--s) * 1px);
 }
@@ -80,10 +79,6 @@
 @media (min-width: 768px) {
   .band {
     padding: 40px 24px 8px;
-  }
-
-  .claim {
-    font-size: 14px;
   }
 
   .ristra {
