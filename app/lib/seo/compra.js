@@ -30,9 +30,9 @@ export const BUSQUEDAS_DE_COMPRA = [
     convive: ["cuanto-cuesta-desarrollar-un-producto-digital"],
   },
   {
-    busqueda: "Software a medida o SaaS: cómo decidir",
+    busqueda: "Cuánto tarda en desarrollarse un software a medida",
     pagina: "softwareAMedida",
-    convive: ["software-a-medida-o-estandar-como-decidir"],
+    convive: ["fases-del-desarrollo-de-un-producto-digital"],
   },
   { busqueda: "ERP a medida: cuándo dejar el ERP estándar", pagina: "erpCrm" },
   { busqueda: "CRM a medida: señales de que tu CRM se ha quedado corto", pagina: "erpCrm" },

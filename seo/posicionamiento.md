@@ -164,7 +164,7 @@ Páginas que solo existen en castellano (`SOLO_ES` en `app/lib/routes.mjs`), des
 - **Inglés:** los posts se siguen publicando en los dos idiomas, pero el inglés no decide los temas ni descarta uno de la cola por parecerse a otro post en inglés.
 - **Cifras:** en los posts de coste, rangos orientativos de mercado en euros. Nunca tarifas ni resultados de Room 714.
 - **Revisión mensual:** reponer la cola con los términos reales de Google Ads y medir las 15 búsquedas de `app/lib/seo/seguimiento.js`. Los pasos están en `seo/revision-mensual.md`.
-- **Pendiente de orden:** la versión reforzada de «cómo medir la experiencia de cliente» está en `seo/experiencia-cliente-2027.data.json` y se aplica con `scripts/seo-aplicar-compra-2027.mjs --datos=…`.
+- **Versión reforzada de «cómo medir la experiencia de cliente»:** José ordenó aplicarla el 2026-12-31. Los cambios están en `seo/experiencia-cliente-2027.data.json` y se aplican con `scripts/seo-aplicar-compra-2027.mjs --datos=…`.
 - **Posts ya publicados:** los cambios preparados están en `seo/compra-2027.data.json`. No se aplican sin una orden expresa de José.
 
 ## 5. Metadatos propuestos

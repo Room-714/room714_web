@@ -95,25 +95,25 @@ describe("la cola de compra va antes que la rotación de clusters", () => {
 
 describe("temas aprobados de la cola", () => {
   const post = (id, slug, title) => ({ id, published: true, date: new Date("2026-10-01"), category: "TECH", es: { slug, title, metaTitle: title, tags: [] }, en: null });
-  const TEMA = "Software a medida o SaaS: cómo decidir";
-  const cercano = post(1, "software-a-medida-o-estandar-como-decidir", "Software a medida o estándar: cómo decidir");
+  const TEMA = "Cuánto cuesta un software a medida";
+  const cercano = post(1, "cuanto-cuesta-desarrollar-un-producto-digital", "Cuánto cuesta desarrollar un producto digital");
   const plan = { tema_es: TEMA, tema_en: "", duplicadoDe: { id: 1 } };
 
   it("el artículo con el que convive no lo descarta, ni por parecido ni según el modelo", () => {
     expect(decidirDuplicado(plan, [cercano])).not.toBeNull();
     expect(decidirDuplicado(plan, corpusParaTema(TEMA, [cercano]))).toBeNull();
-    expect(objetivoDelDia({ cluster: "C3", compra: true }, [{ title_es: "Cuánto cuesta un software a medida" }], [cercano], []).busqueda).toBe(TEMA);
+    expect(objetivoDelDia({ cluster: "C3", compra: true }, [], [cercano], []).busqueda).toBe(TEMA);
   });
 
   it("una vez publicado, no se repite", () => {
-    const publicado = post(2, "software-a-medida-o-saas-como-decidir", "Software a medida o SaaS: cómo decidir");
+    const publicado = post(2, "cuanto-cuesta-un-software-a-medida", TEMA);
     expect(decidirDuplicado({ ...plan, duplicadoDe: null }, corpusParaTema(TEMA, [cercano, publicado])).existente.id).toBe(2);
   });
 
   it("el planificador recibe la excepción y el generador, los términos permitidos", () => {
-    const existentes = [{ title_es: "Software a medida o estándar", slug_es: "software-a-medida-o-estandar-como-decidir", estado: "publicado", date: "2026-10-01" }];
-    const prompt = buildPlanPrompt({ category: "TECH", temaFijo: TEMA, existentes, convive: ["software-a-medida-o-estandar-como-decidir"] });
-    expect(prompt).toContain('Excepción aprobada: "Software a medida o estándar" no cuenta como duplicado');
+    const existentes = [{ title_es: "Cuánto cuesta desarrollar un producto digital", slug_es: "cuanto-cuesta-desarrollar-un-producto-digital", estado: "publicado", date: "2026-10-01" }];
+    const prompt = buildPlanPrompt({ category: "TECH", temaFijo: TEMA, existentes, convive: ["cuanto-cuesta-desarrollar-un-producto-digital"] });
+    expect(prompt).toContain('Excepción aprobada: "Cuánto cuesta desarrollar un producto digital" no cuenta como duplicado');
     expect(buildSeoBlock("TECH", { cluster: "C3", targetQuery: TEMA })).toContain('SÍ puedes usar "software a medida"');
     expect(buildSeoBlock("TECH", { cluster: "C3", targetQuery: "deuda técnica en productos digitales" })).not.toContain("SÍ puedes usar");
   });

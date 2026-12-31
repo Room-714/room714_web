@@ -16,7 +16,7 @@ describe("BUSQUEDAS_DE_COMPRA (la cola real)", () => {
   it("los ocho temas de José, en su orden", () => {
     expect(busquedas).toEqual([
       "Cuánto cuesta un software a medida",
-      "Software a medida o SaaS: cómo decidir",
+      "Cuánto tarda en desarrollarse un software a medida",
       "ERP a medida: cuándo dejar el ERP estándar",
       "CRM a medida: señales de que tu CRM se ha quedado corto",
       "Qué procesos automatizar primero con IA",
