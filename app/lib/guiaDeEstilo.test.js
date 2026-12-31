@@ -144,7 +144,7 @@ describe.each(casos)("%s (%s)", (_, lang, ruta) => {
   it("los acentos manuscritos: 8 palabras como mucho y uno por sección", async () => {
     for (const seccion of (await pintar()).split(/<\/?section/)) {
       const acentos = [...seccion.matchAll(/class="[^"]*\bt-acento[^"]*"[^>]*>(.*?)<\/(?:p|span|a)>/g)].map((m) =>
-        m[1].replace(/<[^>]+>/g, "").trim(),
+        m[1].split(/<[^>]+>/).join("").trim(),
       );
       expect(acentos.length, acentos.join(" / ")).toBeLessThanOrEqual(1);
       for (const a of acentos) expect(a.split(/\s+/).length, a).toBeLessThanOrEqual(8);
