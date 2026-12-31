@@ -31,7 +31,8 @@ async function revertir(fichero) {
   console.log(`Revertir ${filas.length} posts desde ${fichero}${APLICAR ? "" : " (simulación)"}`);
   if (!APLICAR) return;
   await prisma.$transaction(
-    filas.map(({ id, slug: _slug, ...data }) => prisma.postTranslation.update({ where: { id }, data })),
+    // Por slug: guardar un post en el panel recrea las traducciones y cambia los ids.
+    filas.map(({ slug, ...data }) => prisma.postTranslation.update({ where: { slug }, data })),
   );
   console.log("Revertido.");
 }
@@ -80,7 +81,6 @@ async function aplicar() {
   fs.mkdirSync(BACKUPS, { recursive: true });
   const copia = path.join(BACKUPS, `seo-compra-2027-${new Date().toISOString().replace(/[:.]/g, "-")}.json`);
   const previas = cambios.map(({ f, data }) => ({
-    id: f.id,
     slug: f.slug,
     ...Object.fromEntries(Object.keys(data).map((k) => [k, f[k]])),
   }));
