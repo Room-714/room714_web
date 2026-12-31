@@ -987,7 +987,7 @@
     "desc_clarity": "Analítica de comportamiento y sesiones de usuario.",
     "desc_ga": "Analítica: distingue visitantes y mide cómo se usa la web.",
     "desc_ads": "Publicidad: mide las conversiones de las campañas de Google Ads.",
-    "youtube_text": "Algunas páginas incluyen un vídeo de presentación. Al pulsarlo se carga el reproductor de YouTube (Google) en modo de privacidad mejorada (youtube-nocookie.com), que no instala cookies hasta que se reproduce. Mientras no lo pulses, no se carga nada de YouTube.",
+    "youtube_text": "Algunas páginas incluyen un vídeo de presentación. El reproductor de YouTube (Google) solo se carga cuando pulsas el vídeo, en modo de privacidad mejorada (youtube-nocookie.com), que no instala cookies hasta que se reproduce. Al cargarse, YouTube puede guardar datos técnicos en el almacenamiento local de tu navegador, necesarios para reproducirlo. Si no pulsas el vídeo, no se carga ni se guarda nada de YouTube.",
     "sec4_title": "Gestión de cookies",
     "sec4_text": "Puedes cambiar tu decisión en cualquier momento desde «Configurar cookies», en el pie de página. Si las rechazas después de haberlas aceptado, borramos las cookies analíticas y de publicidad.",
     "last_update": {
