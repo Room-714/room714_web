@@ -6,12 +6,15 @@
 // y, dentro de él, la primera búsqueda que ningún título publicado cubre todavía. Si no queda ninguna, el
 // generador vuelve a su comportamiento anterior y el correo lo avisa.
 //
+// Desde enero de 2027 la cola de compra (compra.js) va por delante de esta
+// rotación mientras tenga búsquedas sin cubrir.
+//
 // Ninguna búsqueda puede ser una reservada a una página de servicio
 // (RESERVED_QUERIES en clusters.js), salvo los temas aprobados uno a uno en
 // TEMAS_APROBADOS_DIC_2026: lo comprueba busquedasObjetivo.test.js.
 
-import { CATEGORY_CLUSTER } from "./clusters";
-import { headTermsIn } from "./headTerms";
+import { CATEGORY_CLUSTER } from "./clusters.js";
+import { headTermsIn } from "./headTerms.js";
 
 /**
  * Los 8 temas de la sección 4 de docs/seo-diciembre-2026.md, aprobados por
@@ -164,13 +167,19 @@ function palabras(texto) {
 // "productos", "error" y "errores").
 const raiz = (p) => (p.length > 4 ? p.replace(/(es|s)$/, "") : p);
 
+/** Las raíces de las palabras con significado de un texto, en su orden. */
+export const palabrasClave = (texto) => palabras(texto).map(raiz);
+
+/** Clave común a las búsquedas con las mismas palabras, en cualquier orden. */
+export const claveDeBusqueda = (texto) => [...new Set(palabrasClave(texto))].sort().join(" ");
+
 /**
  * Un texto responde a una búsqueda si contiene todas sus palabras con
  * significado, en cualquier orden y sin importar acentos ni plurales.
  */
 export function respondeABusqueda(busqueda, texto) {
-  const delTexto = new Set(palabras(texto).map(raiz));
-  const deLaBusqueda = palabras(busqueda).map(raiz);
+  const delTexto = new Set(palabrasClave(texto));
+  const deLaBusqueda = palabrasClave(busqueda);
   return deLaBusqueda.length > 0 && deLaBusqueda.every((p) => delTexto.has(p));
 }
 

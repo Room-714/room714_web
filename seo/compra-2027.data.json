@@ -1,0 +1,102 @@
+{
+  "nota": "Cambios preparados el 2026-12-31 en posts ya publicados (seo/posicionamiento.md 4.3). NO se aplican sin orden de José: scripts/seo-aplicar-compra-2027.mjs.",
+  "posts": [
+    {
+      "slug": "cuanto-cuesta-desarrollar-un-producto-digital",
+      "metaTitle": "Cuánto cuesta desarrollar un producto digital",
+      "metaDescription": "Rangos orientativos: un MVP, de 25.000 a 60.000 €; con backoffice, de 80.000 a 200.000 €. Qué lo encarece y qué costes no salen en el primer presupuesto.",
+      "textos": [
+        {
+          "buscar": "<p>La respuesta corta existe:",
+          "poner": "<p>En rangos orientativos:</p>\n\n<ul>\n<li><strong>MVP con un flujo principal:</strong> entre 25.000€ y 60.000€.</li>\n<li><strong>Producto con varios módulos y backoffice:</strong> entre 80.000€ y 200.000€.</li>\n<li><strong>Plataforma con varias audiencias e integraciones críticas:</strong> más de 300.000€ en la primera versión.</li>\n</ul>\n\n<p>La respuesta corta existe:"
+        },
+        {
+          "buscar": "tiene lógica de negocio compleja.</p>",
+          "poner": "tiene lógica de negocio compleja. Si lo que necesitas es solo la herramienta interna, la comparación correcta es otra: seguir pagando licencias o tener <a href=\"/es/producto-para-tu-equipo/erp-crm-a-medida\">un ERP o un CRM a medida</a>.</p>"
+        },
+        {
+          "reescribe": true,
+          "buscar": "El artículo de Medium que circula esta semana sobre gestión de deuda técnica lo menciona de pasada, pero el punto real es más incómodo: la deuda técnica no es un accidente, es una decisión.",
+          "poner": "La deuda técnica no es un accidente, es una decisión."
+        },
+        {
+          "buscar": "especulación con formato de propuesta.</p>",
+          "poner": "especulación con formato de propuesta. Si el producto es para tu propia empresa, en la página de <a href=\"/es/software-a-medida\">desarrollo de software a medida</a> puedes estimar lo que te cuestan hoy las licencias y el trabajo manual, que es la cifra con la que hay que comparar.</p>"
+        }
+      ]
+    },
+    {
+      "slug": "como-medir-la-experiencia-de-cliente-en-un-producto-digital",
+      "metaTitle": "Cómo medir la experiencia de cliente: métricas CX",
+      "textos": [
+        {
+          "buscar": "<p>La pregunta \"¿cómo medimos la experiencia de cliente?\"",
+          "poner": "<p><strong>Para medir la experiencia de cliente (CX) en un producto digital, mira primero si el cliente completa la tarea que vino a hacer</strong> (completitud, abandono por paso, errores), después si vuelve (retención a 30 y 90 días) y por último lo que declara (NPS, CSAT). En ese orden.</p><p>La pregunta \"¿cómo medimos la experiencia de cliente?\""
+        },
+        {
+          "buscar": "sin necesidad de instrumentación sofisticada.</p>",
+          "poner": "sin necesidad de instrumentación sofisticada. Y si el volumen no permite hacerlo a mano, clasificar esas consultas es un buen primer candidato para la <a href=\"/es/automatizacion-de-procesos-con-ia\">automatización de procesos con IA</a>.</p>"
+        }
+      ]
+    },
+    {
+      "slug": "como-modernizar-software-interno-heredado",
+      "textos": [
+        {
+          "buscar": "se dedican a tareas que el sistema debería automatizar.",
+          "poner": "se dedican a <a href=\"/es/automatizacion-de-procesos-con-ia\">tareas que el sistema debería automatizar</a>.",
+          "reescribe": true
+        },
+        {
+          "buscar": "libera horas de equipo inmediatamente.</p>",
+          "poner": "libera horas de equipo inmediatamente. Es también la forma de pasar a <a href=\"/es/producto-para-tu-equipo/erp-crm-a-medida\">un ERP a medida</a>: un proceso cada vez, conviviendo con lo que ya hay.</p>"
+        }
+      ]
+    },
+    {
+      "slug": "software-a-medida-o-estandar-como-decidir",
+      "textos": [
+        {
+          "buscar": "Va a aplanarla.</p>",
+          "poner": "Va a aplanarla. Ahí es donde compensa el <a href=\"/es/software-a-medida\">desarrollo de software a medida</a>.</p>"
+        },
+        {
+          "buscar": "cuánto llevaría construir un back-office a medida?",
+          "poner": "cuánto llevaría construir <a href=\"/es/producto-para-tu-equipo/erp-crm-a-medida\">un ERP a medida</a>?",
+          "reescribe": true
+        }
+      ]
+    },
+    {
+      "slug": "fases-del-desarrollo-de-un-producto-digital",
+      "textos": [
+        {
+          "buscar": "Sin dogma de metodología, con criterio de negocio.</p>",
+          "poner": "Sin dogma de metodología, con criterio de negocio. Y si lo que necesitas es una herramienta para tu propia empresa, empieza por <a href=\"/es/software-a-medida\">cómo hacemos software a medida</a>.</p>"
+        }
+      ]
+    },
+    {
+      "slug": "que-es-el-discovery-de-producto-digital",
+      "textos": [
+        {
+          "buscar": "Cambiarla en producción cuesta meses y, a veces, el producto entero.</p>",
+          "poner": "Cambiarla en producción cuesta meses y, a veces, el producto entero. Lo ponemos en cifras en <a href=\"/es/blog/cuanto-cuesta-desarrollar-un-producto-digital\">cuánto cuesta desarrollar un producto digital</a>.</p>"
+        },
+        {
+          "buscar": "una investigación que la confirme o la tumbe.</p>",
+          "poner": "una investigación que la confirme o la tumbe. En ese ejemplo, el discovery puede acabar en una integración o en <a href=\"/es/producto-para-tu-equipo/erp-crm-a-medida\">un ERP o un CRM a medida</a>: no se sabe hasta que se investiga.</p>"
+        }
+      ]
+    },
+    {
+      "slug": "como-estructurar-el-business-case-de-un-producto-digital",
+      "textos": [
+        {
+          "buscar": "el coste de operación y mantenimiento después del lanzamiento.</p>",
+          "poner": "el coste de operación y mantenimiento después del lanzamiento. Tienes los rangos y las partidas que faltan en <a href=\"/es/blog/cuanto-cuesta-desarrollar-un-producto-digital\">cuánto cuesta desarrollar un producto digital</a>.</p>"
+        }
+      ]
+    }
+  ]
+}

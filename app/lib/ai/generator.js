@@ -19,6 +19,7 @@ import {
   reservadasPermitidas,
 } from "../seo/clusters";
 import { respondeABusqueda } from "../seo/busquedasObjetivo";
+import { FALLBACK_VENTA_SENTENCE, paginaDeVenta } from "../seo/compra";
 import { normalizarEnlaces } from "../enlacesContenido";
 import {
   HEAD_TERMS,
@@ -213,9 +214,19 @@ ${
 - Exactamente UN enlace por idioma a la página del cluster elegido, con su URL literal, dentro de un <p> (normalmente en el cierre), con anclaje natural.
 - Exactamente UN enlace por idioma al **post principal del cluster elegido**, con su URL literal, dentro de un <p> del cuerpo (no en el cierre), donde el lector quiera profundizar. Anclaje descriptivo de lo que va a encontrar, no "aquí" ni "este artículo".
 - Exactamente UN enlace por idioma a **Cómo trabajamos** (ES \`${aboutHref("es")}\` · EN \`${aboutHref("en")}\`), dentro de un <p>, con anclaje natural. Anclaje sugerido para hoy: ES "${anclaEs}" · EN "${anclaEn}" (puedes declinarlo o ajustarlo para que encaje en la frase, pero no uses el mismo texto que en el enlace a la página del cluster).
-- Los tres enlaces van a URLs distintas y en párrafos distintos; ninguno se repite.
+${buildVentaLine(targetQuery)}- Esos enlaces van a URLs distintas y en párrafos distintos; ninguno se repite.
 - Ningún TÉRMINO PRINCIPAL en \`slug\`, \`title\` (H1), \`meta_title\` ni \`target_query\`; en el cuerpo, como mucho ${MAX_MENCIONES_PROMPT} veces cada uno y con la primera mención enlazada a su página.
 - Ángulo: la experiencia de cliente primero.`;
+}
+
+// Los posts de la cola de compra (app/lib/seo/compra.js) enlazan además a su
+// página de venta, que solo existe en castellano.
+function buildVentaLine(targetQuery) {
+  const venta = paginaDeVenta(targetQuery);
+  if (!venta) return "";
+  return `- Este post es para alguien que está a punto de contratar en España. Exactamente UN enlace, SOLO en \`content_es\`, a la **página de venta** \`${venta.href}\`, dentro de un <p> del cuerpo, donde el lector se plantee encargarlo, con anclaje natural. En \`content_en\` no la enlaces: no existe en inglés. Si mencionas un término principal de esa página, ese es el enlace.
+- Las cifras de coste, en euros y como rangos orientativos de mercado, diciendo de qué dependen. Nunca como tarifas ni resultados de Room 714.
+`;
 }
 
 /**
@@ -631,7 +642,21 @@ function applySeoRules(data, category, { cluster: clusterDelDia, targetQuery, pi
       data[key] = keepFirstLinkTo(data[key], about);
     }
 
-    const cases =caseHrefs(lang).filter((h) => data[key].includes(`href="${h}"`));
+    // Página de venta de los posts de compra: exactamente uno, solo en español.
+    const venta = lang === "es" ? paginaDeVenta(targetQuery) : null;
+    if (venta) {
+      const nVenta = data[key].split(`href="${venta.href}"`).length - 1;
+      if (nVenta === 0) {
+        warnings.push(`es: sin enlace a ${venta.href}; se añade la frase de respaldo`);
+        const sentence = FALLBACK_VENTA_SENTENCE[venta.clave].replace(/\[\[(.+?)\]\]/, `<a href="${venta.href}">$1</a>`);
+        data[key] = appendToBodyParagraph(data[key], sentence);
+      } else if (nVenta > 1) {
+        warnings.push(`es: ${nVenta} enlaces a ${venta.href}; se deja el primero`);
+        data[key] = keepFirstLinkTo(data[key], venta.href);
+      }
+    }
+
+    const cases = caseHrefs(lang).filter((h) => data[key].includes(`href="${h}"`));
     for (const extra of cases.slice(1)) {
       warnings.push(`${lang}: más de un caso enlazado; se quita ${extra}`);
       data[key] = data[key].replace(

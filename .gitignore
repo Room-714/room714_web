@@ -47,3 +47,6 @@ backup-consolidacion-*.json
 
 # Copias que dejan los scripts antes de escribir en la BD de producción
 /scripts/backups/
+
+# Informes de Google Ads y resultados de Search Console: el repositorio es público
+/seo/datos/
