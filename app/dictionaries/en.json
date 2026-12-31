@@ -961,11 +961,12 @@
     "desc_clarity": "Analyses user behaviour and sessions.",
     "desc_ga": "Analytics: distinguishes visitors and measures how the website is used.",
     "desc_ads": "Advertising: measures conversions from Google Ads campaigns.",
+    "youtube_text": "Some pages of our Spanish site include an introductory video. Clicking it loads the YouTube (Google) player in privacy-enhanced mode (youtube-nocookie.com), which does not set cookies until the video plays. Until you click it, nothing is loaded from YouTube.",
     "sec4_title": "Cookie management",
     "sec4_text": "You can change your decision at any time from «Cookie settings» in the footer. If you reject them after having accepted, we delete the analytics and advertising cookies.",
     "last_update": {
       "text": "Last updated",
-      "date": "November 2026"
+      "date": "December 2026"
     }
   },
   "privacy": {

@@ -145,6 +145,23 @@ export function faqSchema({ url, items }) {
   };
 }
 
+/**
+ * Un vídeo insertado en la página. `video`: los datos de
+ * app/data/videoRoom714.js, con el título y el texto que se pintan encima.
+ */
+export function videoSchema({ url, video }) {
+  return {
+    "@type": "VideoObject",
+    "@id": `${url}#video`,
+    name: video.titulo,
+    description: video.texto,
+    thumbnailUrl: `${SITE_URL}${video.portada}`,
+    uploadDate: video.uploadDate,
+    duration: video.duration,
+    embedUrl: video.embedUrl,
+  };
+}
+
 /** El fundador, que es quien firma los artículos y atiende el diagnóstico. */
 export function founderSchema() {
   return {

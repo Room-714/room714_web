@@ -5,15 +5,17 @@ import { FraseConEnlaces } from "@/app/components/servicio/Bloques";
 import { ENLACES_SERVICIOS } from "@/app/data/enlacesServicios";
 import { ArrowRight, Phone } from "lucide-react";
 import Navbar from "@/app/components/Navbar";
+import BloqueVideo from "@/app/components/BloqueVideo";
 import PrimaryButton from "@/app/components/PrimaryButton";
 import RulesSlider from "@/app/components/RulesSlider";
 import { getRules } from "@/app/data/Rules";
+import { VIDEO_ROOM714 } from "@/app/data/videoRoom714";
 import { SITE_URL, buildAlternates, langPaths } from "@/app/lib/seo/urls";
 import { socialMeta } from "@/app/lib/seo/social";
 import { path, pathsOf } from "@/app/lib/routes.mjs";
 import { LINKEDIN_FOUNDER, withUtm } from "@/app/lib/links";
 import { AIRE_TRAS_BOTON, CANAL, FILETE, TARJETA } from "@/app/lib/layout";
-import { faqSchema, jsonLdGraph, serviceSchema } from "@/app/lib/seo/schema";
+import { faqSchema, jsonLdGraph, serviceSchema, videoSchema } from "@/app/lib/seo/schema";
 import { CLUSTERS, pillarHref } from "@/app/lib/seo/clusters";
 
 export async function generateMetadata({ params }) {
@@ -68,6 +70,8 @@ export default async function ComoTrabajamosPage({ params }) {
       },
     },
     faqSchema({ url, items: t.faq.items }),
+    // El vídeo solo está en la versión en castellano.
+    lang === "es" && videoSchema({ url, video: VIDEO_ROOM714 }),
   );
 
   return (
@@ -116,6 +120,13 @@ export default async function ComoTrabajamosPage({ params }) {
             {t.hero.description}
           </p>
         </section>
+
+        {/* El vídeo de presentación, solo en castellano */}
+        {lang === "es" && (
+          <section className={`w-full bg-white ${CANAL} pb-16`}>
+            <BloqueVideo claro />
+          </section>
+        )}
 
         {/* El método */}
         <section className={`w-full bg-white ${CANAL} pb-16`}>
