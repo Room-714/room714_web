@@ -31,6 +31,7 @@ import {
   clusterQueToca,
   elegirBusqueda,
 } from "@/app/lib/seo/busquedasObjetivo";
+import { BUSQUEDAS_DE_COMPRA, CLUSTER_DE_COMPRA } from "@/app/lib/seo/compra";
 import { flujoAprobacionActivo } from "@/app/lib/linkedin/config";
 import { CATEGORY_CLUSTER, CLUSTERS, clusterForCategory, clusterHref } from "@/app/lib/seo/clusters";
 import { describirProblemas, headTermsIn } from "@/app/lib/seo/headTerms";
@@ -104,6 +105,32 @@ export function elegirBusquedaLibre(cluster, existentes, corpus, rechazados, lis
   }
 }
 
+// La cola de compra con la forma de lista por cluster que usa elegirBusqueda.
+const LISTA_DE_COMPRA = { [CLUSTER_DE_COMPRA]: BUSQUEDAS_DE_COMPRA.map((b) => b.busqueda) };
+
+/**
+ * Cluster y categoría del próximo post del cron: los de la cola de compra
+ * (compra.js) mientras le quede alguna búsqueda libre; después, la rotación de
+ * siempre (clusterQueToca). No modifica `evitar`. Exportada para probarla.
+ */
+export function diaQueToca(existentes, corpus, evitar = []) {
+  if (elegirBusquedaLibre(CLUSTER_DE_COMPRA, existentes, corpus, [...evitar], LISTA_DE_COMPRA)) {
+    return { cluster: CLUSTER_DE_COMPRA, category: CATEGORIA_DEL_CLUSTER[CLUSTER_DE_COMPRA], compra: true };
+  }
+  return clusterQueToca(corpus);
+}
+
+/**
+ * La búsqueda del día: la primera libre de la cola de compra si el día es de
+ * compra; si no (o si se agotó en los intentos), la de la lista del cluster.
+ */
+export function objetivoDelDia(dia, existentes, corpus, rechazados) {
+  const deCompra = dia.compra
+    ? elegirBusquedaLibre(CLUSTER_DE_COMPRA, existentes, corpus, rechazados, LISTA_DE_COMPRA)
+    : null;
+  return deCompra ?? elegirBusquedaLibre(dia.cluster, existentes, corpus, rechazados);
+}
+
 /** Intentos de planificación del cron cuando el tema sale duplicado o de otro cluster. */
 export const INTENTOS_CRON = 4;
 
@@ -156,11 +183,12 @@ export async function generateDraftForToday({
   const corpus = await cargarCorpus();
   const existentes = titulosExistentes(corpus);
 
-  // Cada post pertenece a un cluster: rota entre C1, C2 y C3 empezando por el
+  // Primero la cola de compra (app/lib/seo/compra.js). Cuando se agota, cada
+  // post pertenece a un cluster: rota entre C1, C2 y C3 empezando por el
   // que lleva más tiempo sin post (app/lib/seo/busquedasObjetivo.js). Una
   // categoría forzada a mano o un tema pedido a mano no rotan: el cluster lo
   // asigna el planificador.
-  const dia = categoryOverride || temaManual ? null : clusterQueToca(corpus);
+  const dia = categoryOverride || temaManual ? null : diaQueToca(existentes, corpus, evitar);
   let category = categoryOverride ?? dia?.category ?? categoryForDate(today);
 
   if (!category && !temaManual) {
@@ -206,7 +234,7 @@ export async function generateDraftForToday({
   for (let intento = 1; ; intento += 1) {
     // La primera búsqueda del cluster que ningún post existente cubre. Si no
     // queda ninguna, el planificador propone tema y el correo lo avisa.
-    objetivo = dia ? elegirBusquedaLibre(dia.cluster, existentes, corpus, rechazados) : null;
+    objetivo = dia ? objetivoDelDia(dia, existentes, corpus, rechazados) : null;
     const temaFijo = temaManual ?? objetivo?.busqueda ?? null;
 
     plan = await planificarTema({

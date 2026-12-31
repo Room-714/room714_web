@@ -11,7 +11,7 @@
 // una página de SOLO_ES: llevan `en: null` y `owner.en: null`, y en inglés
 // no cuentan.
 
-import { aboutHref, pillarHref } from "./clusters";
+import { aboutHref, pillarHref } from "./clusters.js";
 import { path } from "../routes.mjs";
 
 export const HEAD_TERMS = [

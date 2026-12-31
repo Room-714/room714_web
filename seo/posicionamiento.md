@@ -6,6 +6,7 @@ Fuente de verdad para todo lo que Google lee de room714.com y para todo lo que s
 *Versión 1.1 · 2026-11-30: post principal de cada cluster, Cómo trabajamos como página de apoyo de "diseño y desarrollo de producto digital" y enlaces de los posts a Cómo trabajamos (PR #111).*
 *Versión 1.2 · 2026-12-11: términos principales con página dueña (sección 4.1). "Diseño y desarrollo de producto digital" pasa a Cómo trabajamos y "desarrollo de producto digital" al post de fases. Ningún post nuevo los persigue.*
 *Versión 1.3 · 2026-12-22: términos principales solo en castellano (sección 4.2) para las páginas de servicio Software a medida y Automatización de procesos con IA, y para la landing de ERP y CRM a medida. Se retira la landing «IA en tu empresa» (`/es/incorporar-ia-empresa`, 301 a Automatización de procesos con IA), que hereda sus términos.*
+*Versión 1.4 · 2026-12-31: los temas del blog los marca quien va a contratar en España (sección 4.3): cola de compra, enlaces a las páginas de venta, paso mensual con Google Ads y seguimiento de 15 búsquedas.*
 
 ## 1. Posicionamiento
 
@@ -139,6 +140,28 @@ Páginas que solo existen en castellano (`SOLO_ES` en `app/lib/routes.mjs`), des
 - "IA para empresas" e "implementar IA en la empresa" eran el objetivo de la landing «IA en tu empresa» (`/es/incorporar-ia-empresa`), retirada el 2026-12-22. Nunca estuvieron en esta tabla; pasan a Automatización de procesos con IA, que recibe también la 301 de la landing.
 - Sale de la cola del generador la búsqueda "software a medida o estándar: cómo decidir" (C3): contiene un término principal y la página dueña la responde en su FAQ.
 - **Riesgo de canibalización:** "software a medida" (Software a medida) y "ERP a medida" / "CRM a medida" (landing de ERP y CRM) comparten intención. Las dos páginas se enlazan entre sí; vigilar en Search Console qué URL sale para cada búsqueda.
+
+### 4.3 Búsquedas de compra (desde el 2026-12-31)
+
+**Por qué.** El blog atraía sobre todo a lectores que no van a contratar en España. Desde ahora los temas los marca quien va a contratar en España.
+
+**Prioridades de contenido**
+
+| Prioridad | Temas | Página de venta |
+|---|---|---|
+| Alta | Coste de un producto digital | Software a medida — `/es/software-a-medida` |
+| Alta | ERP a medida (en variantes long tail: cuándo cambiar, cuánto cuesta, pasar de Excel) | ERP y CRM a medida — `/es/producto-para-tu-equipo/erp-crm-a-medida` |
+| Alta | Automatización de procesos (qué automatizar primero, cuánto cuesta, facturas) | Automatización de procesos con IA — `/es/automatizacion-de-procesos-con-ia` |
+| Baja | Observabilidad de agentes de IA: ni temas nuevos ni refuerzo del post que ya existe | — |
+
+**Reglas**
+- **Cola de compra** (`BUSQUEDAS_DE_COMPRA` en `app/lib/seo/compra.js`): va por delante de la rotación de clusters. Mientras tenga búsquedas sin cubrir, los posts del lunes y del jueves salen de ella, en el cluster 3. Al agotarse vuelve la rotación C1/C2/C3.
+- **Las reglas de las secciones 4.1 y 4.2 siguen igual:** ninguna búsqueda de la cola contiene un término principal ni una reservada.
+- **Enlace a la página de venta:** además de los tres de la sección 2.1, el post en castellano lleva exactamente uno a la suya. Lo pide el prompt y lo garantiza la validación.
+- **Inglés:** los posts se siguen publicando en los dos idiomas, pero el inglés ya no decide los temas.
+- **Cifras:** en los posts de coste, rangos orientativos de mercado en euros. Nunca tarifas ni resultados de Room 714.
+- **Revisión mensual:** reponer la cola con los términos reales de Google Ads y medir las 15 búsquedas de `app/lib/seo/seguimiento.js`. Los pasos están en `seo/revision-mensual.md`.
+- **Posts ya publicados:** los cambios preparados están en `seo/compra-2027.data.json`. No se aplican sin una orden expresa de José.
 
 ## 5. Metadatos propuestos
 

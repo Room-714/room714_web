@@ -105,6 +105,7 @@ ${tarea}
 4. Nunca propongas un tema que sea o contenga un término principal, tampoco con artículo o en plural: ${HEAD_TERMS.map((t) => `"${t.es}"`).join("; ")}. Son de páginas comerciales. Elige una variante long tail concreta de lo que tratará el post (por ejemplo "handoff entre diseño y desarrollo", no "diseño y desarrollo de producto digital").
 5. ${temaFijo ? `Las búsquedas reservadas a páginas (${RESERVED_QUERIES.es.join("; ")}) no son motivo para rechazar el tema fijado: lo ha aprobado una persona.` : `Nunca uses como tema una búsqueda reservada a una página: ${RESERVED_QUERIES.es.join("; ")}.`}
 
+${temaFijo ? "" : `6. Prioridad alta: lo que se pregunta quien va a contratar en España (cuánto cuesta un producto digital, cuándo cambiar de ERP, qué procesos automatizar). Prioridad baja: observabilidad de agentes de IA; no la propongas si hay otra opción.\n`}
 ## Clusters
 ${bloqueClusters()}
 
