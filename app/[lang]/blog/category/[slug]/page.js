@@ -143,7 +143,7 @@ export default async function CategoryPage({ params }) {
       <div className={`relative z-10 w-full ${CANAL} py-6 flex justify-start`}>
         <Link
           href={`/${lang}/blog`}
-          className="group inline-flex items-center gap-2 text-gray-400 hover:text-red-500 transition-colors duration-200 font-title text-xs sm:text-sm uppercase tracking-widest"
+          className="t-menu group inline-flex items-center gap-2 text-gray-400 hover:text-red-500 transition-colors duration-200 uppercase tracking-widest"
         >
           <ArrowLeft
             size={18}
@@ -155,23 +155,23 @@ export default async function CategoryPage({ params }) {
       </div>
 
       <header className={`w-full ${CANAL} py-10 sm:py-14`}>
-        <p className="text-red-500 font-hand text-2xl mb-2">
+        <p className="t-acento-sm text-red-500 mb-2">
           {lang === "es" ? "Categoría" : "Category"}
         </p>
-        <h1 className="text-5xl md:text-6xl lg:text-7xl font-black text-black leading-tight">
+        <h1 className="t-h1 text-black">
           {label}
         </h1>
-        <p className="mt-6 text-gray-500 text-lg max-w-3xl leading-relaxed">
+        <p className="t-entradilla mt-6 text-gray-500 max-w-3xl">
           {description}
         </p>
-        <p className="mt-4 text-gray-400 text-sm font-mono uppercase tracking-widest">
+        <p className="t-legal mt-4 text-gray-400 uppercase tracking-widest">
           {posts.length} {lang === "es" ? "artículos" : "articles"}
         </p>
       </header>
 
       <section className={`${CANAL} pb-20`}>
         {posts.length === 0 ? (
-          <p className="text-gray-500 italic">
+          <p className="t-texto text-gray-500 italic">
             {lang === "es" ? "No hay artículos publicados en esta categoría todavía." : "No published articles in this category yet."}
           </p>
         ) : (

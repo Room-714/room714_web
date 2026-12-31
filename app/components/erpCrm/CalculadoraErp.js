@@ -36,14 +36,14 @@ const T = ERP_CRM.calculadora;
 const [mensajeAntes, mensajeDespues] = T.mensaje.split("{ahorro}");
 
 const PASTILLA = `flex items-center gap-3 px-5 py-2 border border-black rounded-full
-  text-sm md:text-base lg:text-lg font-bold cursor-pointer transition-all select-none
+  t-pequeno font-bold cursor-pointer transition-all select-none
   hover:bg-black/5
   has-checked:bg-black has-checked:text-white
   has-focus-visible:ring-2 has-focus-visible:ring-red-500 has-focus-visible:ring-offset-2 has-focus-visible:ring-offset-[#F2F2F2]`;
 
-const PREGUNTA = "font-body font-bold text-sm sm:text-base md:text-lg uppercase";
+const PREGUNTA = "t-texto font-bold uppercase";
 const CAMPO =
-  "bg-white border border-black/15 text-gray-800 font-bold rounded-full px-6 py-3 outline-none focus-visible:ring-2 focus-visible:ring-red-500";
+  "t-texto font-bold bg-white border border-black/15 text-gray-800 rounded-full px-6 py-3 outline-none focus-visible:ring-2 focus-visible:ring-red-500";
 
 /** Sustituye {clave} en un texto. */
 const rellenar = (texto, valores) =>
@@ -166,7 +166,7 @@ export default function CalculadoraErp({ placement = "erp_crm_calculadora" }) {
               className={`${CAMPO} w-40`}
             />
             {(aviso || mostrado) && !valido && (
-              <p id="calc-personas-error" role="alert" className="font-body text-sm md:text-base text-red-700">
+              <p id="calc-personas-error" role="alert" className="t-pequeno text-red-700">
                 {T.personas.error}
               </p>
             )}
@@ -199,13 +199,13 @@ export default function CalculadoraErp({ placement = "erp_crm_calculadora" }) {
         <div aria-live="polite" className="flex flex-col">
           {verResultado ? (
             <>
-              <p className="font-hand text-red-500 text-xl md:text-2xl leading-[1.45] mb-1">
+              <p className="t-texto font-bold text-red-500 mb-1">
                 {rellenar(T.resultado.total, { anios })}
               </p>
-              <p className="font-title font-black text-4xl md:text-5xl lg:text-6xl leading-tight mb-1">
+              <p className="t-cifra-lg mb-1">
                 {formatearEuros(r.total)}
               </p>
-              <p className="font-body text-lg md:text-xl text-gray-700 mb-6">
+              <p className="t-texto text-gray-700 mb-6">
                 {rellenar(T.resultado.mensual, { mensual: formatearEuros(r.mensual) })}
               </p>
 
@@ -219,21 +219,21 @@ export default function CalculadoraErp({ placement = "erp_crm_calculadora" }) {
                     key={etiqueta}
                     className="flex justify-between gap-4 py-3 border-b border-black/15"
                   >
-                    <dt className="font-body text-base md:text-lg text-gray-800">{etiqueta}</dt>
-                    <dd className="font-body font-bold text-base md:text-lg whitespace-nowrap">
+                    <dt className="t-texto text-gray-800">{etiqueta}</dt>
+                    <dd className="t-texto font-bold whitespace-nowrap">
                       {formatearEuros(valor)}
                     </dd>
                   </div>
                 ))}
               </dl>
 
-              <p className="font-body text-base md:text-lg lg:text-xl text-gray-900 leading-normal mb-3">
+              <p className="t-texto text-gray-900 mb-3">
                 {/* La cifra de ahorro, en negrita roja dentro de la frase */}
                 {rellenar(mensajeAntes, { anios })}
                 <strong className="font-bold text-red-600">{formatearEuros(r.ahorro)}</strong>
                 {rellenar(mensajeDespues, { anios })}
               </p>
-              <p className="font-body text-xs md:text-sm text-gray-600 leading-normal mb-8">
+              <p className="t-legal text-gray-600 mb-8">
                 {T.nota}
               </p>
               <PrimaryButton
@@ -245,7 +245,7 @@ export default function CalculadoraErp({ placement = "erp_crm_calculadora" }) {
               />
             </>
           ) : (
-            <p className="font-hand text-red-500 text-2xl md:text-3xl leading-[1.45] lg:mt-10">
+            <p className="t-entradilla text-red-500 lg:mt-10">
               {T.vacio}
             </p>
           )}
@@ -254,17 +254,17 @@ export default function CalculadoraErp({ placement = "erp_crm_calculadora" }) {
 
       {/* Los supuestos, ajustables */}
       <details className="group mt-10 border-t border-black/15 pt-6">
-        <summary className="font-title font-black text-lg md:text-xl cursor-pointer select-none list-none flex items-center gap-2 w-fit hover:text-red-600">
+        <summary className="t-texto font-bold cursor-pointer select-none list-none flex items-center gap-2 w-fit hover:text-red-600">
           <span className="transition-transform group-open:rotate-90" aria-hidden="true">›</span>
           {T.supuestos.titulo}
         </summary>
-        <p className="font-body text-base md:text-lg text-gray-700 leading-normal mt-4 mb-6">
+        <p className="t-texto text-gray-700 mt-4 mb-6">
           {T.supuestos.texto}
         </p>
         <div className="grid md:grid-cols-2 gap-x-10 gap-y-5">
           {Object.entries(CALCULADORA.supuestos).map(([clave, def]) => (
             <div key={clave} className="flex flex-col gap-1">
-              <label htmlFor={`calc-${clave}`} className="font-body font-bold text-sm md:text-base">
+              <label htmlFor={`calc-${clave}`} className="t-pequeno font-bold">
                 {def.etiqueta}
               </label>
               <div className="flex items-center gap-3">
@@ -281,9 +281,9 @@ export default function CalculadoraErp({ placement = "erp_crm_calculadora" }) {
                   }
                   className={`${CAMPO} w-32 py-2`}
                 />
-                <span className="font-body text-sm md:text-base text-gray-700">{def.unidad}</span>
+                <span className="t-pequeno text-gray-700">{def.unidad}</span>
               </div>
-              <p className="font-body text-xs md:text-sm text-gray-600 leading-normal">
+              <p className="t-legal text-gray-600">
                 {def.explicacion}
               </p>
             </div>

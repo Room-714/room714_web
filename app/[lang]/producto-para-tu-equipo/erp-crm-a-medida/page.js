@@ -29,13 +29,11 @@ import { ANCLAS, ERP_CRM as T, ORIGEN_ERP_CRM } from "@/app/data/erpCrmAMedida";
 const CLAVE = "erpCrm";
 const URL_PAGINA = `${SITE_URL}${path(CLAVE, "es")}`;
 
-const H2 = "font-title font-black text-2xl md:text-4xl lg:text-5xl leading-tight";
-const TEXTO = "font-body text-lg md:text-xl lg:text-2xl leading-normal";
 
 function Seccion({ id, titulo, children, className = "" }) {
   return (
     <section id={id} className={`mb-16 lg:mb-24 scroll-mt-20 ${className}`}>
-      <h2 className={`${H2} text-white mb-8 max-w-4xl text-balance`}>{titulo}</h2>
+      <h2 className="t-h2 text-white mb-8 max-w-4xl text-balance">{titulo}</h2>
       {children}
     </section>
   );
@@ -94,10 +92,10 @@ export default async function ErpCrmAMedidaPage({ params }) {
       <main className={`${CANAL} pt-8 pb-8`}>
         {/* a) Hero */}
         <header className="max-w-4xl mb-16 lg:mb-24">
-          <h1 className="font-title font-black text-4xl md:text-5xl lg:text-6xl leading-tight text-balance text-white mb-8">
+          <h1 className="t-h1 text-balance text-white mb-8">
             {T.hero.titular}
           </h1>
-          <p className={`${TEXTO} text-gray-300 mb-10`}>{T.hero.subtitulo}</p>
+          <p className="t-entradilla text-gray-300 mb-10">{T.hero.subtitulo}</p>
           <div className="flex flex-wrap gap-4">
             <PrimaryButton
               text={T.hero.ctaCalculadora}
@@ -121,14 +119,14 @@ export default async function ErpCrmAMedidaPage({ params }) {
           <div className="grid md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] gap-10 lg:gap-16 items-center">
             <CafeHumeante className="w-44 md:w-full max-w-xs mx-auto" />
             <div>
-              <h2 className={`${H2} mb-8 text-balance`}>{T.problema.titulo}</h2>
+              <h2 className="t-h2 mb-8 text-balance">{T.problema.titulo}</h2>
               <ul className="flex flex-col gap-5">
                 {T.problema.puntos.map((punto) => (
-                  <li key={punto} className="flex gap-4">
-                    <span className="font-hand text-white text-2xl shrink-0 leading-tight" aria-hidden="true">
+                  <li key={punto} className="flex items-baseline gap-4">
+                    <span className="t-numero text-white shrink-0" aria-hidden="true">
                       ·
                     </span>
-                    <p className={`${TEXTO} text-white/90`}>{punto}</p>
+                    <p className="t-texto text-white/90">{punto}</p>
                   </li>
                 ))}
               </ul>
@@ -140,10 +138,10 @@ export default async function ErpCrmAMedidaPage({ params }) {
             la derecha, en el lado opuesto al café. */}
         <section className="mb-16 lg:mb-24 grid md:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] gap-10 lg:gap-16 items-center">
           <div>
-            <h2 className={`${H2} text-white mb-8 text-balance`}>{T.porQueAhora.titulo}</h2>
+            <h2 className="t-h2 text-white mb-8 text-balance">{T.porQueAhora.titulo}</h2>
             <div className="flex flex-col gap-6">
               {T.porQueAhora.parrafos.map((p) => (
-                <p key={p} className={`${TEXTO} text-gray-300`}>{p}</p>
+                <p key={p} className="t-texto text-gray-300">{p}</p>
               ))}
             </div>
           </div>
@@ -157,7 +155,7 @@ export default async function ErpCrmAMedidaPage({ params }) {
 
         {/* d) Calculadora */}
         <Seccion id={ANCLAS.calculadora} titulo={T.calculadora.titulo}>
-          <p className={`${TEXTO} text-gray-300 mb-10 max-w-4xl`}>{T.calculadora.texto}</p>
+          <p className="t-entradilla text-gray-300 mb-10 max-w-4xl">{T.calculadora.texto}</p>
           <CalculadoraErp />
         </Seccion>
 
@@ -165,18 +163,18 @@ export default async function ErpCrmAMedidaPage({ params }) {
         <Seccion titulo={T.comoTrabajamos.titulo}>
           <ol className="flex flex-col gap-6">
             {T.comoTrabajamos.pasos.map((paso, i) => (
-              <li key={paso.titulo} className="flex gap-4 lg:gap-6">
-                <span className="font-hand text-xl md:text-2xl text-red-500 shrink-0 pt-1">
+              <li key={paso.titulo} className="flex items-baseline gap-4 lg:gap-6">
+                <span className="t-numero text-red-500 shrink-0">
                   {`0${i + 1}`}
                 </span>
-                <p className={`${TEXTO} text-gray-300`}>
+                <p className="t-texto text-gray-300">
                   <strong className="font-bold text-white">{paso.titulo}</strong>{" "}
                   {paso.texto}
                 </p>
               </li>
             ))}
           </ol>
-          <p className="font-body text-base md:text-lg text-gray-400 leading-normal mt-8">
+          <p className="t-pequeno text-gray-400 mt-8">
             {T.comoTrabajamos.casos.antes}
             <Link
               href={path("casos", "es")}
@@ -195,9 +193,9 @@ export default async function ErpCrmAMedidaPage({ params }) {
         <section className="mb-16 lg:mb-24 grid md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] gap-10 lg:gap-16 items-center">
           <RobotAgentico className="w-52 md:w-full max-w-xs mx-auto" />
           <div>
-            <h2 className={`${H2} text-white mb-8 text-balance`}>{T.honestidad.titulo}</h2>
-            <p className={`${TEXTO} text-gray-300 mb-8`}>{T.honestidad.texto}</p>
-            <p className="font-hand text-red-500 text-2xl md:text-3xl lg:text-4xl leading-[1.45] text-balance">
+            <h2 className="t-h2 text-white mb-8 text-balance">{T.honestidad.titulo}</h2>
+            <p className="t-texto text-gray-300 mb-8">{T.honestidad.texto}</p>
+            <p className="t-destacado text-red-500 text-balance">
               {T.honestidad.remate}
             </p>
           </div>
@@ -208,16 +206,16 @@ export default async function ErpCrmAMedidaPage({ params }) {
           <div className="border-t border-white/20 max-w-4xl">
             {T.faq.items.map(({ q, a }) => (
               <details key={q} className="group border-b border-white/20 py-5">
-                <summary className="flex justify-between items-center gap-6 cursor-pointer list-none font-title font-black text-xl md:text-2xl text-white hover:text-red-500">
+                <summary className="flex justify-between items-center gap-6 cursor-pointer list-none t-h4 text-white hover:text-red-500">
                   {q}
                   <span
-                    className="font-hand text-red-500 text-3xl leading-none transition-transform group-open:rotate-45"
+                    className="t-numero text-red-500 transition-transform group-open:rotate-45"
                     aria-hidden="true"
                   >
                     +
                   </span>
                 </summary>
-                <p className={`${TEXTO} text-gray-300 mt-4`}>{a}</p>
+                <p className="t-texto text-gray-300 mt-4">{a}</p>
               </details>
             ))}
           </div>
@@ -231,8 +229,8 @@ export default async function ErpCrmAMedidaPage({ params }) {
       >
         <div className="grid lg:grid-cols-2 gap-x-16 gap-y-10">
           <div>
-            <h2 className={`${H2} mb-6 text-balance`}>{T.formulario.titulo}</h2>
-            <p className={`${TEXTO} text-gray-700`}>{T.formulario.texto}</p>
+            <h2 className="t-h2 mb-6 text-balance">{T.formulario.titulo}</h2>
+            <p className="t-texto text-gray-700">{T.formulario.texto}</p>
           </div>
           <FormularioRevision
             confirmacion={dict.contact.success}

@@ -10,7 +10,7 @@ import { SITE_URL, buildAlternates, langPaths } from "@/app/lib/seo/urls";
 import { ORGANIZATION_ID, jsonLdGraph } from "@/app/lib/seo/schema";
 import { socialMeta } from "@/app/lib/seo/social";
 import { CASOS, path, pathsOf } from "@/app/lib/routes.mjs";
-import { AIRE_TRAS_BOTON, CANAL, TARJETA, TITULAR } from "@/app/lib/layout";
+import { AIRE_TRAS_BOTON, CANAL, TARJETA } from "@/app/lib/layout";
 
 export async function generateMetadata({ params }) {
   const { lang } = await params;
@@ -89,16 +89,16 @@ export default async function CasosPage({ params }) {
             mitad en tipografía de titular y la segunda a mano y en rojo, como
             el cierre de la portada. */}
         <div className={`${CANAL} mb-16`}>
-          <h1 className="font-body font-black text-4xl md:text-6xl lg:text-7xl mb-4 leading-tight">
+          <h1 className="t-h1 mb-4">
             {t.indice.title}
           </h1>
-          <p className="font-hand text-red-500 text-3xl md:text-4xl lg:text-5xl mb-8 leading-[1.45]">
+          <p className="t-acento text-red-500 mb-8">
             {t.indice.subtitle}
           </p>
-          <p className="font-body text-xl lg:text-2xl max-w-3xl text-gray-300 leading-normal mb-6">
+          <p className="t-entradilla max-w-3xl text-gray-300 mb-6">
             {t.indice.lead}
           </p>
-          <p className="font-body text-xl lg:text-2xl max-w-3xl text-gray-300 leading-normal">
+          <p className="t-entradilla max-w-3xl text-gray-300">
             {t.indice.lead2}
           </p>
         </div>
@@ -112,15 +112,15 @@ export default async function CasosPage({ params }) {
           {destacados.map((caso, index) => (
             <div key={caso.clave} className={TARJETA}>
               <div className="px-6 py-8 lg:px-10 lg:py-10">
-                <div className="flex items-start gap-4 lg:gap-6">
-                  <span className="font-hand font-black text-red-500 text-2xl md:text-3xl lg:text-4xl shrink-0 leading-[1.45]">
+                <div className="flex items-baseline gap-4 lg:gap-6">
+                  <span className="t-numero text-red-500 shrink-0">
                     {`0${index + 1}`}
                   </span>
                   <div>
-                    <h2 className="font-title font-bold text-black text-xl md:text-2xl lg:text-4xl leading-tight mb-4">
+                    <h2 className="t-h3 text-black mb-4">
                       {caso.heroTitle}
                     </h2>
-                    <p className="font-body text-gray-700 text-base md:text-lg lg:text-2xl leading-normal mb-6">
+                    <p className="t-texto text-gray-700 mb-6">
                       {caso.heroSubtitle}
                     </p>
                     <PrimaryButton
@@ -140,7 +140,7 @@ export default async function CasosPage({ params }) {
         {/* Los proyectos anteriores, como listado secundario y con el mismo
             acordeón que ya tenían */}
         <div className={`${CANAL} mb-8`}>
-          <h2 className="font-hand text-3xl md:text-5xl text-white leading-[1.45]">
+          <h2 className="t-h2 text-white">
             {t.indice.secondaryTitle}
           </h2>
         </div>
@@ -155,14 +155,14 @@ export default async function CasosPage({ params }) {
 
       {/* Cierre, con el mismo bloque que cierra la portada: titular, rótulo
           a mano en rojo y botón. */}
-      <section className="relative z-10 -mt-30 w-full bg-white rounded-t-[50px] px-6 py-16 lg:px-16 lg:py-16 text-center text-black">
-        <h2 className={`font-title font-black ${TITULAR} mb-4`}>
+      <section className="relative z-10 -mt-30 w-full bg-white rounded-t-[50px] px-6 py-16 lg:px-16 lg:py-16 text-black">
+        <h2 className="t-h2 mb-4">
           {dict.projects.footer_cta.line_1}
         </h2>
-        <p className="font-hand text-red-500 text-3xl md:text-4xl lg:text-5xl mb-8 leading-[1.45]">
+        <p className="t-acento text-red-500 mb-8">
           {dict.projects.footer_cta.line_2}
         </p>
-        <div className={`flex justify-center ${AIRE_TRAS_BOTON}`}>
+        <div className={`flex ${AIRE_TRAS_BOTON}`}>
           <PrimaryButton
             text={t.labels.cta}
             isRed={true}

@@ -89,7 +89,7 @@ export default function CookieBanner({ dict, lang }) {
 
   const t = dict.cookies;
   const boton =
-    "w-full font-title py-3 rounded-full transition-all duration-300 text-[10px] font-bold uppercase tracking-[2px] border border-black";
+    "t-boton text-legal w-full py-3 rounded-full transition-all duration-300 uppercase tracking-[2px] border border-black";
 
   return (
     <div
@@ -99,17 +99,17 @@ export default function CookieBanner({ dict, lang }) {
     >
       <div className="bg-white border border-gray-100 shadow-[0_20px_50px_rgba(0,0,0,0.15)] rounded-3xl p-6 flex flex-col gap-4">
         <div className="flex flex-col gap-2 text-left">
-          <h3
+          <p
             id="cookies-titulo"
-            className="font-title font-bold text-lg text-black flex items-center gap-2"
+            className="t-h4 text-black flex items-center gap-2"
           >
             <span aria-hidden="true">🍪</span> {t.title}
-          </h3>
-          <p className="font-body text-sm text-gray-600 leading-relaxed">
+          </p>
+          <p className="t-legal text-gray-600">
             {t.description}{" "}
             <Link
               href={path("cookies", lang)}
-              className="underline font-bold hover:text-red-500 transition-colors"
+              className="font-bold underline hover:text-red-500 transition-colors"
             >
               {t.link}
             </Link>

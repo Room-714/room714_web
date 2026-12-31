@@ -50,33 +50,8 @@ export const MEDIDA = "";
 export const MEDIDA_ENTRADILLA = "max-w-3xl";
 
 // ─── TIPOGRAFÍA ────────────────────────────────────────────────────────────
-// Cuatro tamaños y un micro. Cada uno con sus tramos responsive. La familia
-// (font-title / font-body / font-hand) y el color se ponen en cada uso,
-// porque cambian según el fondo de la sección.
-
-/** Display. Solo para el gesto grande de una portada o cabecera de sección. */
-export const DISPLAY = "text-6xl md:text-8xl lg:text-9xl leading-none";
-
-/** Titular de página o de sección. Es el h2 más repetido del original. */
-export const TITULAR = "text-3xl md:text-4xl lg:text-5xl leading-tight";
-
-/** Titular dentro de una sección, y entradillas. */
-export const SUBTITULAR = "text-xl md:text-2xl lg:text-3xl leading-snug";
-
-/** Cuerpo de texto. */
-export const CUERPO = "text-base md:text-lg lg:text-2xl leading-normal";
-
-/** Avisos, pies, micro-copy. */
-export const MICRO = "text-sm md:text-base leading-normal";
-
-/**
- * `font-hand` (Mynerve) necesita más interlineado que las otras dos familias
- * en cuanto pasa de una línea: sus ascendentes y descendentes son largos y la
- * T de una línea se monta sobre la g de la anterior.
- *
- * Se escribe literal donde se usa para que Tailwind la vea.
- */
-export const HAND = "leading-[1.45]";
+// Familias, tamaños, pesos y alineación: docs/guia-de-estilo.md. Las clases
+// (t-h1, t-h2, t-texto…) están definidas en app/globals.css.
 
 // ─── COLOR ─────────────────────────────────────────────────────────────────
 // Tres rojos con un trabajo cada uno, y dos parejas de texto según el fondo.

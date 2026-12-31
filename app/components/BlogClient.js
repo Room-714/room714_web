@@ -55,9 +55,9 @@ export default function BlogClient({ posts, dict, lang }) {
                 e.preventDefault();
                 handleFilterChange(cat.id);
               }}
-              className={`px-6 py-2 rounded-full text-sm sm:text-base md:text-lg lg:text-xl font-hand transition-all whitespace-nowrap shrink-0 ${
+              className={`t-texto px-6 py-2 rounded-full transition-all whitespace-nowrap shrink-0 ${
                 activeFilterId === cat.id
-                  ? "text-red-500 font-bold scale-110"
+                  ? "font-bold text-red-500 scale-110"
                   : "text-gray-600 hover:text-black"
               }`}
             >
@@ -81,14 +81,14 @@ export default function BlogClient({ posts, dict, lang }) {
             </div>
           ))
         ) : (
-          <div className="col-span-full font-title text-center py-20 text-gray-600 text-2xl">
+          <div className="t-entradilla col-span-full py-20 text-gray-600">
             {dict.no_results || "No se han encontrado artículos"}
           </div>
         )}
       </section>
 
       {visibleCount < filteredPosts.length && (
-        <div className="w-full flex justify-center mt-20">
+        <div className="w-full px-4 md:px-8 flex mt-20">
           <PrimaryButton
             text={dict.load_more || "Cargar más"}
             isRed={true}

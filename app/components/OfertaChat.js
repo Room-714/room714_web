@@ -127,7 +127,7 @@ export default function OfertaChat({ dict, lang, position }) {
   const pregunta = typeof fase === "number";
 
   return (
-    <div className="bg-white rounded-3xl max-w-3xl mx-auto overflow-hidden flex flex-col">
+    <div className="bg-white rounded-3xl max-w-3xl overflow-hidden flex flex-col">
       <div
         className="h-[28rem] md:h-[32rem] overflow-y-auto px-4 md:px-8 py-6 md:py-8 space-y-3"
         role="log"
@@ -178,7 +178,7 @@ export default function OfertaChat({ dict, lang, position }) {
             }}
             placeholder={t.placeholder}
             aria-label={t.placeholder}
-            className="flex-1 resize-none rounded-2xl bg-gray-100 px-4 py-3 font-body text-base text-black placeholder:text-gray-400 outline-none focus:ring-2 focus:ring-red-500 max-h-40"
+            className="t-texto flex-1 resize-none rounded-2xl bg-gray-100 px-4 py-3 text-black placeholder:text-gray-400 outline-none focus:ring-2 focus:ring-red-500 max-h-40"
           />
           <button
             type="submit"
@@ -196,7 +196,7 @@ export default function OfertaChat({ dict, lang, position }) {
           <button
             type="button"
             onClick={() => fileRef.current?.click()}
-            className="w-full inline-flex items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-gray-300 hover:border-black px-4 py-3 font-title font-bold text-black transition-colors"
+            className="t-texto font-bold w-full inline-flex items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-gray-300 hover:border-black px-4 py-3 text-black transition-colors"
           >
             <Paperclip size={18} />
             {cv ? t.cv.cambiar : t.cv.adjuntar}
@@ -208,7 +208,7 @@ export default function OfertaChat({ dict, lang, position }) {
 }
 
 function Burbuja({ m, t, lang, onAcepto, activo }) {
-  const base = "max-w-[85%] md:max-w-[75%] px-4 py-3 font-body text-base leading-relaxed";
+  const base = "t-texto max-w-[85%] md:max-w-[75%] px-4 py-3";
   const bot = `${base} bg-gray-100 text-black rounded-2xl rounded-bl-md`;
 
   if (m.de === "yo") {
@@ -240,7 +240,7 @@ function Burbuja({ m, t, lang, onAcepto, activo }) {
           <button
             type="button"
             onClick={onAcepto}
-            className="mt-3 inline-flex items-center gap-2 bg-red-600 text-white font-title font-bold uppercase tracking-wide text-sm px-5 py-2.5 rounded-full hover:bg-red-700 transition-colors"
+            className="t-boton mt-3 inline-flex items-center gap-2 bg-red-600 text-white uppercase tracking-wide px-5 py-2.5 rounded-full hover:bg-red-700 transition-colors"
           >
             {t.consentimiento.acepto}
           </button>
@@ -255,7 +255,7 @@ function Burbuja({ m, t, lang, onAcepto, activo }) {
         <p>{t.fin.blog}</p>
         <Link
           href={path("blog", lang)}
-          className="mt-3 inline-block bg-black text-white font-title font-bold uppercase tracking-wide text-sm px-5 py-2.5 rounded-full hover:bg-red-600 transition-colors"
+          className="t-boton mt-3 inline-block bg-black text-white uppercase tracking-wide px-5 py-2.5 rounded-full hover:bg-red-600 transition-colors"
         >
           {t.fin.cta}
         </Link>

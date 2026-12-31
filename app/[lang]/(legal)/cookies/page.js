@@ -27,14 +27,14 @@ export default async function CookiesPage({ params }) {
       <Navbar dict={dict} isDark={false} />
 
       <div className="w-full mt-20 px-6 py-8 md:px-10 md:py-10 lg:px-24 lg:py-12">
-        <h1 className="font-title text-4xl md:text-6xl mb-12 text-black uppercase font-bold">
+        <h1 className="t-h1 mb-12 text-black uppercase">
           {dict.cookiePolicy.title}
         </h1>
 
-        <div className="space-y-12 font-body text-black leading-relaxed">
+        <div className="t-texto space-y-12 text-black">
           {/* Sección 1 */}
           <section>
-            <h2 className="font-title text-xl font-bold mb-4 uppercase tracking-wider text-red-600">
+            <h2 className="t-h4 mb-4 uppercase tracking-wider text-red-600">
               1. {dict.cookiePolicy.sec1_title}
             </h2>
             <p>{dict.cookiePolicy.sec1_text}</p>
@@ -42,7 +42,7 @@ export default async function CookiesPage({ params }) {
 
           {/* Sección 2 */}
           <section>
-            <h2 className="font-title text-xl font-bold mb-4 uppercase tracking-wider text-red-600">
+            <h2 className="t-h4 mb-4 uppercase tracking-wider text-red-600">
               2. {dict.cookiePolicy.sec2_title}
             </h2>
             <p>{dict.cookiePolicy.sec2_text}</p>
@@ -50,13 +50,13 @@ export default async function CookiesPage({ params }) {
 
           {/* Tabla de Cookies (Sección 3) */}
           <section>
-            <h2 className="font-title text-xl font-bold mb-4 uppercase tracking-wider text-red-600">
+            <h2 className="t-h4 mb-4 uppercase tracking-wider text-red-600">
               3. {dict.cookiePolicy.sec3_title}
             </h2>
             <div className="overflow-x-auto mt-6">
               <table className="w-full text-left border-collapse border border-gray-100">
                 <thead>
-                  <tr className="bg-gray-50 font-title text-xs uppercase italic">
+                  <tr className="t-legal font-bold bg-gray-50 uppercase italic">
                     <th className="p-4 border border-gray-100">
                       {dict.cookiePolicy.table_name}
                     </th>
@@ -71,7 +71,7 @@ export default async function CookiesPage({ params }) {
                     </th>
                   </tr>
                 </thead>
-                <tbody className="text-sm">
+                <tbody className="t-legal">
                   <tr>
                     <td className="p-4 border border-gray-100 font-bold italic text-red-600">
                       cookie_consent
@@ -122,13 +122,13 @@ export default async function CookiesPage({ params }) {
 
           {/* Sección 4 */}
           <section>
-            <h2 className="font-title text-xl font-bold mb-4 uppercase tracking-wider text-red-600">
+            <h2 className="t-h4 mb-4 uppercase tracking-wider text-red-600">
               4. {dict.cookiePolicy.sec4_title}
             </h2>
             <p>{dict.cookiePolicy.sec4_text}</p>
           </section>
 
-          <p className="text-base text-red-500 pt-10">
+          <p className="t-pequeno text-red-500 pt-10">
             <strong>{dict.cookiePolicy.last_update.text}:</strong>{" "}
             {dict.cookiePolicy.last_update.date}
           </p>
