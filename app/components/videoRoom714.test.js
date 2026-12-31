@@ -132,4 +132,7 @@ it.each([
 ])("la política de cookies (%s) explica el reproductor de YouTube", async (lang, frase) => {
   const html = await pintar({ cargar: () => import("@/app/[lang]/(legal)/cookies/page") }, lang);
   expect(html).toMatch(frase);
+  // Y lo que guarda en el navegador, solo si se pulsa.
+  expect(html).toMatch(lang === "es" ? /almacenamiento local de tu navegador/ : /local storage/);
+  expect(html).toMatch(lang === "es" ? /Si no pulsas el vídeo, no se carga ni se guarda nada de YouTube/ : /If you do not click the video, nothing from YouTube is loaded or stored/);
 });
