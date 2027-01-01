@@ -428,7 +428,7 @@ describe("perfil de José (martes y jueves 08:30)", () => {
     expect(payload.image).toBe("https://img/portada.jpg");
     expect(payload.texto).not.toMatch(/https?:|www\./);
     // A Make llega escapado al formato de LinkedIn: paréntesis con barra, # tal cual.
-    expect(payload.texto).toContain("pide una sesión de diagnóstico \\(enlace en mi perfil\\).");
+    expect(payload.texto).toContain("me lo cuentas en 30 minutos \\(enlace en mi perfil\\).");
     expect(payload.texto).toMatch(/\n\n#CX$/);
     expect(payload.texto).not.toContain("\\#");
 
@@ -515,7 +515,7 @@ describe("vista previa (?preview=1)", () => {
     });
     expect(body.canales.empresa.payload.url).toContain("utm_content=post-lunes");
     expect(body.canales.personal).toMatchObject({ proximaEjecucion: "2026-11-24T07:30:00.000Z", post: { id: 2 } });
-    expect(body.canales.personal.texto).toContain("diagnóstico");
+    expect(body.canales.personal.texto).toContain("30 minutos");
     expect(fetchMock).not.toHaveBeenCalled();
     expect(escrituras()).toBe(0);
     expect(consultas()).toBe(1);

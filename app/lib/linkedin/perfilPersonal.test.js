@@ -55,13 +55,14 @@ describe("montarTextoPerfil (reglas que se aplican en código)", () => {
     expect(t).toContain("Un banco perdía clientes");
   });
 
-  it("cierra siempre con la invitación al diagnóstico, una sola vez", () => {
+  it("cierra siempre con la invitación a los 30 minutos, una sola vez, y sin prometer diagnóstico", () => {
     const t = montarTextoPerfil({
       texto: `${cuerpo()}\n\n¿Te suena? Escríbeme y hacemos una sesión de diagnóstico.`,
       hashtags: [],
     });
     expect(t.endsWith(CIERRE)).toBe(true);
-    expect(t.match(/diagn[oó]stico/g)).toHaveLength(1);
+    expect(t.split(CIERRE)).toHaveLength(2);
+    expect(t).not.toMatch(/diagn[oó]stico/i);
   });
 
   it("como mucho 3 hashtags, al final y normalizados", () => {
@@ -235,7 +236,7 @@ describe("textos demasiado largos", () => {
     expect(segundo).toContain("1.100 caracteres como mucho");
     expect(segundo).toContain(PARRAFOS_LARGOS[1]);
     expect(segundo).toMatch(/Conserva el problema del cliente/);
-    expect(segundo).toMatch(/sesión de diagnóstico/);
+    expect(segundo).toContain(CIERRE);
     expect(segundo).not.toContain("## Artículo");
     // Suma el consumo de los dos intentos.
     expect(r.usage).toEqual({ input_tokens: 20, output_tokens: 40 });
