@@ -12,8 +12,8 @@ import { cuerpoSolicitud, enviarSolicitud } from "@/app/lib/solicitudRevision";
 import { textoAnios } from "@/app/data/erpCrmAMedida";
 import { leerCalculoCrudo, suscribirCalculo } from "./calculoCompartido";
 
-// Formulario de «Pide una revisión de procesos», el de la landing de ERP y
-// CRM a medida, que usan también Software a medida y Automatización de
+// Formulario de contacto («Cuéntanos tu caso») de la landing de ERP y CRM a
+// medida, que usan también Software a medida y Automatización de
 // procesos con IA. Cada página le pasa su origen, sus textos y su campo libre
 // (la herramienta principal o el proceso que se quiere automatizar).
 //

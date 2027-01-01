@@ -30,7 +30,7 @@ export const SOFTWARE_A_MEDIDA = {
     subtitulo:
       "Diseñamos y desarrollamos el software con el que tu empresa trabaja con sus clientes y con sus empleados, con agentes de IA donde aportan. Sin inversión inicial: una cuota mensual adaptada a tu caso.",
     ctaCalculadora: "Calcula cuánto puedes ahorrar",
-    ctaRevision: "Pide una revisión de procesos",
+    ctaRevision: "Cuéntanos tu caso",
   },
 
   problema: {
@@ -45,7 +45,7 @@ export const SOFTWARE_A_MEDIDA = {
   },
 
   queHacemos: {
-    titulo: "Qué hacemos",
+    titulo: "Qué software a medida desarrollamos",
     texto:
       "Producto digital a medida para los dos frentes de tu empresa, con agentes de IA integrados donde aportan.",
     frentes: [
@@ -53,13 +53,13 @@ export const SOFTWARE_A_MEDIDA = {
         titulo: "Procesos con tus clientes",
         destacado: "tus clientes",
         texto:
-          "Portal de clientes, pedidos, atención y autoservicio: lo que tus clientes usan para trabajar contigo, diseñado desde su experiencia.",
+          "Aplicaciones web y portales de cliente, pedidos, atención y autoservicio: lo que tus clientes usan para trabajar contigo, diseñado desde su experiencia.",
       },
       {
         titulo: "Procesos con tus empleados",
         destacado: "tus empleados",
         texto:
-          "Herramientas internas, backoffice, flujos de aprobación o el sustituto de un ERP o un CRM genérico: lo que tu equipo usa cada día, hecho a la medida de cómo trabaja.",
+          "Programas de gestión, herramientas internas, backoffice, flujos de aprobación o el sustituto de un ERP o un CRM genérico: lo que tu equipo usa cada día, hecho a la medida de cómo trabaja.",
       },
     ],
     remate:
@@ -75,7 +75,7 @@ export const SOFTWARE_A_MEDIDA = {
   },
 
   comoTrabajamos: {
-    titulo: "Cómo trabajamos",
+    titulo: "Cómo es un desarrollo de software a medida",
     pasos: [
       {
         titulo: "Revisión de procesos.",
@@ -136,8 +136,9 @@ export const SOFTWARE_A_MEDIDA = {
   },
 
   calculadora: {
-    // El título, el texto y la propia calculadora son los de ERP y CRM a
-    // medida (ERP_CRM.calculadora): aquí solo va lo que cambia.
+    // La calculadora es la de ERP y CRM a medida (ERP_CRM.calculadora): aquí
+    // solo va lo que cambia.
+    titulo: "¿Cuánto te cuesta el café para todos?",
     texto:
       "Tres preguntas para estimar lo que te cuesta tu ERP o tu CRM de mercado entre licencias, partner y trabajo manual.",
   },
@@ -162,7 +163,7 @@ export const SOFTWARE_A_MEDIDA = {
         a: "No hay inversión inicial: es una cuota mensual adaptada a tu caso, con el mantenimiento y la evolución incluidos. La concretamos después de la revisión de procesos, cuando sabemos qué hay que construir.",
       },
       {
-        q: "¿Cuánto tarda?",
+        q: "¿Cuánto tarda un desarrollo de software a medida?",
         a: "Depende del alcance, y no damos plazos antes de la revisión. Construimos por entregas: lo primero que sale a producción es el proceso que más compensa, y el resto llega proceso a proceso.",
       },
       {
@@ -174,7 +175,7 @@ export const SOFTWARE_A_MEDIDA = {
         a: "Lo que funciona se queda: si tu ERP lleva bien la contabilidad o las nóminas, lo integramos. Lo demás lo migramos por partes, y lo nuevo convive con tus sistemas mientras tanto.",
       },
       {
-        q: "¿Quién lo mantiene?",
+        q: "¿Quién mantiene el software a medida?",
         a: "Nosotros, dentro de la cuota. Y formamos a tu equipo para que gane autonomía y pueda hacer evolucionar el software.",
       },
     ],
@@ -182,9 +183,6 @@ export const SOFTWARE_A_MEDIDA = {
 
   formulario: {
     ...FORMULARIO_REVISION,
-    titulo: "Pide tu revisión gratuita (45 min)",
-    texto:
-      "45 minutos para ver tus procesos y tus herramientas, y decirte qué compensa hacer a medida y qué no.",
     campoLibre: {
       nombre: "herramienta",
       etiqueta: "Herramienta principal",

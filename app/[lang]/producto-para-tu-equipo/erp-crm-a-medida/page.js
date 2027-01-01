@@ -9,7 +9,7 @@ import { CafeHumeante, RelojArena, RobotAgentico } from "@/app/components/erpCrm
 import { getDictionary } from "@/app/dictionaries";
 import { SITE_URL } from "@/app/lib/seo/urls";
 import { socialMeta } from "@/app/lib/seo/social";
-import { jsonLdGraph, serviceSchema } from "@/app/lib/seo/schema";
+import { faqSchema, jsonLdGraph, serviceSchema } from "@/app/lib/seo/schema";
 import { path } from "@/app/lib/routes.mjs";
 import { CANAL } from "@/app/lib/layout";
 import { ANCLAS, ERP_CRM as T, ORIGEN_ERP_CRM } from "@/app/data/erpCrmAMedida";
@@ -67,20 +67,22 @@ export default async function ErpCrmAMedidaPage({ params }) {
   if (lang !== "es") notFound();
 
   const dict = await getDictionary("es");
-  const serviceJsonLd = jsonLdGraph(
+  // Service y FAQPage, con las mismas preguntas que se pintan abajo.
+  const jsonLd = jsonLdGraph(
     serviceSchema({
       clave: CLAVE,
       lang: "es",
       url: URL_PAGINA,
       description: T.seo.description,
     }),
+    faqSchema({ url: URL_PAGINA, items: T.faq.items }),
   );
 
   return (
     <div className="flex flex-col bg-black">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       {/* Sin versión inglesa: el selector de idioma lleva a la página
           hermana en inglés, Product for your team. */}

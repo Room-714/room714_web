@@ -23,14 +23,14 @@ export const AUTOMATIZACION_IA = {
   seo: {
     title: "Automatización de procesos con IA para empresas | Room 714",
     description:
-      "Rediseñamos tus procesos con clientes y empleados y los llevamos a producto digital con agentes de IA que trabajan en producción. Revisión gratuita.",
+      "Rediseñamos tus procesos con clientes y empleados y los llevamos a producto digital con agentes de IA que trabajan en producción. Cuéntanos tu caso.",
   },
 
   hero: {
     titular: "Automatiza tus procesos con agentes de IA que funcionan en producción",
     subtitulo:
       "Revisamos tus procesos con clientes y empleados, los rediseñamos y los llevamos a un producto digital con agentes de IA integrados en tus sistemas. Con observabilidad y control humano.",
-    ctaRevision: "Pide una revisión de procesos",
+    ctaRevision: "Cuéntanos tu caso",
     ctaEjemplos: "Mira qué procesos",
   },
 
@@ -44,7 +44,7 @@ export const AUTOMATIZACION_IA = {
   },
 
   queHacemos: {
-    titulo: "Qué hacemos",
+    titulo: "Agentes de IA para empresas: qué hacemos",
     pasos: [
       {
         titulo: "Revisión de procesos,",
@@ -70,7 +70,7 @@ export const AUTOMATIZACION_IA = {
   },
 
   ejemplos: {
-    titulo: "Procesos que se pueden automatizar",
+    titulo: "Procesos que puedes automatizar con inteligencia artificial",
     bloques: [
       {
         titulo: "Atención y respuesta a clientes",
@@ -102,7 +102,7 @@ export const AUTOMATIZACION_IA = {
   },
 
   comoTrabajamos: {
-    titulo: "Cómo trabajamos",
+    titulo: "Cómo implementamos la IA en tu empresa",
     pasos: [
       {
         titulo: "Revisión de procesos.",
@@ -198,11 +198,11 @@ export const AUTOMATIZACION_IA = {
         a: "Cada agente ve solo los datos que necesita, con los permisos que le damos, y queda registro de lo que hace. Las decisiones sensibles pasan por una persona. Diseñamos conforme al RGPD y al Reglamento europeo de IA.",
       },
       {
-        q: "¿Cuánto cuesta?",
+        q: "¿Cuánto cuesta automatizar un proceso con IA?",
         a: "No hay inversión inicial: es una cuota mensual adaptada a tu caso, con el mantenimiento y la evolución incluidos. La concretamos después de la revisión de procesos.",
       },
       {
-        q: "¿Cuánto tarda?",
+        q: "¿Cuánto se tarda en automatizar un proceso con IA?",
         a: "Depende del proceso, y no damos plazos antes de la revisión. Empezamos por un solo proceso, lo ponemos en producción por entregas y seguimos con el siguiente.",
       },
     ],
@@ -210,9 +210,6 @@ export const AUTOMATIZACION_IA = {
 
   formulario: {
     ...FORMULARIO_REVISION,
-    titulo: "Pide tu revisión de procesos gratuita (45 min)",
-    texto:
-      "45 minutos para ver tus procesos, decirte cuáles compensa automatizar con IA y por cuál empezar.",
     // Sin calculadora: no se adjunta ningún cálculo.
     conCalculo: null,
     campoLibre: {

@@ -21,11 +21,11 @@ export const ERP_CRM = {
   },
 
   hero: {
-    titular: "Tu ERP y tu CRM, hechos a la medida de tu empresa",
+    titular: "ERP y CRM a medida para tu empresa",
     subtitulo:
       "Los SaaS de café para todos te obligan a adaptar tus procesos a su software. Hoy hacer software propio cuesta menos que nunca: adaptamos tus herramientas a cómo trabaja tu empresa, con agentes de IA.",
     ctaCalculadora: "Calcula cuánto puedes ahorrar",
-    ctaRevision: "Pide una revisión de procesos",
+    ctaRevision: "Cuéntanos tu caso",
   },
 
   problema: {
@@ -39,7 +39,7 @@ export const ERP_CRM = {
   },
 
   porQueAhora: {
-    titulo: "¿Por qué ahora?",
+    titulo: "ERP y CRM a medida: por qué ahora",
     parrafos: [
       "La IA agéntica ha abaratado el desarrollo de software. Tener herramientas propias, hechas para tus procesos, ha dejado de ser cosa de grandes empresas.",
       "Y no se queda en pantallas: los agentes de IA ejecutan procesos. Pasan datos de una herramienta a otra, preparan documentos o avisan cuando algo se sale de lo normal, mientras tu equipo decide lo que importa.",
@@ -47,7 +47,7 @@ export const ERP_CRM = {
   },
 
   calculadora: {
-    titulo: "¿Cuánto te cuesta el café para todos?",
+    titulo: "¿Cuánto te cuesta tu ERP o tu CRM?",
     texto:
       "Tres preguntas para estimar lo que pagas entre licencias, partner y trabajo manual.",
     personas: {
@@ -84,7 +84,7 @@ export const ERP_CRM = {
   },
 
   comoTrabajamos: {
-    titulo: "Cómo trabajamos",
+    titulo: "Cómo cambiar de ERP o de CRM sin parar la operación",
     pasos: [
       {
         titulo: "Revisión de procesos y herramientas.",
@@ -131,7 +131,7 @@ export const ERP_CRM = {
     titulo: "Preguntas frecuentes",
     items: [
       {
-        q: "¿Cuánto cuesta?",
+        q: "¿Cuánto cuesta un ERP o un CRM a medida?",
         a: "Una cuota mensual adaptada a tu caso, sin inversión inicial. La concretamos después de la revisión de procesos, cuando sabemos qué hay que construir.",
       },
       {
@@ -143,20 +143,23 @@ export const ERP_CRM = {
         a: "No. Formamos a tu equipo para que gane autonomía y pueda hacer evolucionar el entorno.",
       },
       {
-        q: "¿Qué pasa con mis datos?",
+        q: "¿Qué pasa con mis datos al cambiar de ERP o de CRM?",
         a: "Los migramos por partes, proceso a proceso, y lo nuevo convive con tus herramientas actuales mientras tanto.",
       },
       {
         q: "¿Podemos empezar por un solo proceso?",
         a: "Sí.",
       },
+      {
+        q: "¿Es una alternativa a SAP, Salesforce o HubSpot?",
+        a: "Sí, cuando pagas por funciones que no usas o el paquete no se adapta a cómo trabajas. Si te encaja, te diremos que te quedes con él.",
+      },
     ],
   },
 
   formulario: {
-    titulo: "Pide una revisión de procesos",
-    texto:
-      "45 minutos para ver tus procesos y tus herramientas, y decirte qué compensa cambiar y qué no.",
+    titulo: "Cuéntanos tu caso",
+    texto: "30 minutos para que nos cuentes qué te pasa.",
     nombre: "Nombre",
     empresa: "Empresa",
     email: "Email",
@@ -179,7 +182,7 @@ export const ERP_CRM = {
       enlace: "política de privacidad",
       despues: ". Usamos tus datos solo para responder a tu solicitud.",
     },
-    enviar: "Pide tu revisión gratuita de 45 min",
+    enviar: "Hablemos 30 minutos",
     enviando: "Enviando…",
     error: "No hemos podido enviarlo. Inténtalo de nuevo en unos minutos.",
   },

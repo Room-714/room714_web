@@ -22,7 +22,7 @@ import { socialMeta } from "@/app/lib/seo/social";
 import { faqSchema, jsonLdGraph, serviceSchema } from "@/app/lib/seo/schema";
 import { path } from "@/app/lib/routes.mjs";
 import { CANAL } from "@/app/lib/layout";
-import { ANCLAS, ERP_CRM } from "@/app/data/erpCrmAMedida";
+import { ANCLAS } from "@/app/data/erpCrmAMedida";
 import { ORIGEN_SOFTWARE, SOFTWARE_A_MEDIDA as T } from "@/app/data/softwareAMedida";
 
 // Página de servicio «Software a medida» (Google Ads desde el 7 de enero de
@@ -152,7 +152,7 @@ export default async function SoftwareAMedidaPage({ params }) {
         </Seccion>
 
         {/* 5. La calculadora de la landing de ERP y CRM, tal cual */}
-        <Seccion id={ANCLAS.calculadora} titulo={ERP_CRM.calculadora.titulo}>
+        <Seccion id={ANCLAS.calculadora} titulo={T.calculadora.titulo}>
           <p className={`${TEXTO} text-gray-300 mb-10 max-w-4xl`}>{T.calculadora.texto}</p>
           <CalculadoraErp placement={`${PLACEMENT}_calculadora`} />
         </Seccion>
