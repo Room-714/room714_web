@@ -21,7 +21,7 @@ import { AIRE_TRAS_BOTON, CANAL } from "@/app/lib/layout";
 function Seccion({ titulo, children, className = "" }) {
   return (
     <section className={`mb-10 lg:mb-14 ${className}`}>
-      <h2 className="t-h2 text-white mb-6">
+      <h2 className="font-title font-black text-2xl md:text-3xl lg:text-4xl text-white mb-6 leading-tight">
         {titulo}
       </h2>
       {children}
@@ -74,10 +74,10 @@ export function situacion(clave) {
         <main className={`${CANAL} pt-8 pb-16`}>
           {/* Hero */}
           <header className="max-w-4xl mb-12 lg:mb-16">
-            <h1 className="t-h1 text-white mb-8">
+            <h1 className="font-title font-black text-3xl md:text-5xl lg:text-6xl text-white leading-tight mb-8">
               {t.heroTitle}
             </h1>
-            <p className="t-entradilla text-gray-300 mb-10">
+            <p className="font-body text-lg md:text-xl lg:text-2xl text-gray-300 leading-normal mb-10">
               {t.heroDescription}
             </p>
             <PrimaryButton
@@ -94,14 +94,14 @@ export function situacion(clave) {
             <Seccion titulo={labels.teSuena}>
               <ul className="flex flex-col gap-4">
                 {t.teSuenaSi.map((linea) => (
-                  <li key={linea} className="flex items-baseline gap-4">
+                  <li key={linea} className="flex gap-4">
                     <span
-                      className="t-numero text-red-500 shrink-0"
+                      className="font-hand text-red-500 text-xl md:text-2xl shrink-0 leading-tight"
                       aria-hidden="true"
                     >
                       ·
                     </span>
-                    <p className="t-texto text-gray-300">
+                    <p className="font-body text-lg md:text-xl lg:text-2xl text-gray-300 leading-normal">
                       {linea}
                     </p>
                   </li>
@@ -113,11 +113,11 @@ export function situacion(clave) {
             <Seccion titulo={labels.queHacemos}>
               <div className="flex flex-col gap-6">
                 {t.queHacemos.map((paso, index) => (
-                  <div key={paso.title} className="flex items-baseline gap-4 lg:gap-6">
-                    <span className="t-numero text-red-500 shrink-0 pt-1">
+                  <div key={paso.title} className="flex gap-4 lg:gap-6">
+                    <span className="font-hand text-xl md:text-2xl text-red-500 shrink-0 pt-1">
                       {`0${index + 1}`}
                     </span>
-                    <p className="t-texto text-gray-300">
+                    <p className="font-body text-lg md:text-xl lg:text-2xl text-gray-300 leading-normal">
                       <strong className="font-bold text-white">
                         {paso.title}
                       </strong>{" "}
@@ -132,7 +132,7 @@ export function situacion(clave) {
               {[t.verTambien ?? []].flat().map((v) => (
                 <p
                   key={v.clave}
-                  className="t-pequeno text-gray-400 mt-8"
+                  className="font-body text-base md:text-lg text-gray-400 leading-normal mt-8"
                 >
                   {v.antes}
                   <Link
@@ -162,19 +162,19 @@ export function situacion(clave) {
                       bg-size-[40px_40px]
                       hover:bg-[#F8F8F8] transition-all duration-500 p-6 lg:p-8"
                   >
-                    <p className="t-texto text-gray-900">
+                    <p className="font-body text-base md:text-lg lg:text-xl text-gray-900 leading-normal">
                       <strong className="font-bold text-black">
                         {caso.title}
                       </strong>{" "}
                       {caso.body}{" "}
-                      <span className="font-bold text-red-500 whitespace-nowrap group-hover:underline">
+                      <span className="font-hand text-red-500 whitespace-nowrap group-hover:underline">
                         → {labels.verCaso}
                       </span>
                     </p>
                   </Link>
                 ))}
               </div>
-              <p className="t-pequeno text-gray-400">
+              <p className="font-body text-base md:text-lg text-gray-400 leading-normal">
                 <strong className="font-bold text-gray-300">
                   {labels.otros}
                 </strong>{" "}
@@ -185,7 +185,7 @@ export function situacion(clave) {
             {/* Con qué hemos convivido: solo "Producto para tu equipo" */}
             {t.convivido && (
               <Seccion titulo={labels.convivido}>
-                <p className="t-texto text-gray-300">
+                <p className="font-body text-lg md:text-xl lg:text-2xl text-gray-300 leading-normal">
                   {t.convivido}
                 </p>
               </Seccion>
@@ -194,7 +194,7 @@ export function situacion(clave) {
             {/* Lo que no hacemos: no está en las cuatro páginas */}
             {t.noHacemos && (
               <Seccion titulo={labels.noHacemos}>
-                <p className="t-texto text-gray-300">
+                <p className="font-body text-lg md:text-xl lg:text-2xl text-gray-300 leading-normal">
                   {t.noHacemos}
                 </p>
               </Seccion>
@@ -203,14 +203,14 @@ export function situacion(clave) {
         </main>
 
         {/* Cierre, con el patrón del CTA final del resto del sitio */}
-        <section className="relative z-10 w-full bg-white rounded-t-[50px] px-6 py-16 lg:px-16 lg:py-16 text-black">
-          <h2 className="t-h2 mb-8">
+        <section className="relative z-10 w-full bg-white rounded-t-[50px] px-6 py-16 lg:px-16 lg:py-16 text-center text-black">
+          <h2 className="font-hand text-3xl md:text-5xl lg:text-6xl mb-8 leading-[1.45]">
             {t.cierre.title}
           </h2>
-          <p className="t-entradilla text-gray-700 mb-10 max-w-3xl">
+          <p className="font-body text-lg md:text-xl lg:text-2xl text-gray-700 mb-10 max-w-3xl mx-auto leading-normal">
             {t.cierre.body}
           </p>
-          <div className={`flex ${AIRE_TRAS_BOTON}`}>
+          <div className={`flex justify-center ${AIRE_TRAS_BOTON}`}>
             <PrimaryButton
               text={dict.situaciones.cta}
               isRed={true}

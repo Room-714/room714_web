@@ -1,17 +1,19 @@
 import "@/app/globals.css";
+import { Fragment } from "react";
 import Link from "next/link";
 import Script from "next/script";
 import Image from "next/image";
 import { getDictionary } from "@/app/dictionaries";
 import {
+  Montserrat,
   Gantari,
   Montserrat_Alternates,
   Mynerve,
 } from "next/font/google";
 import { GoogleTagManager } from "@next/third-parties/google";
 import CookieBanner from "@/app/components/CookieBanner";
-import FondoVideo from "@/app/components/FondoVideo";
 import ConfigurarCookies from "@/app/components/ConfigurarCookies";
+import { ENLACES_PIE } from "@/app/data/enlacesServicios";
 import BreadcrumbSchema from "@/app/components/BreadcrumbSchema";
 import { SITE_URL } from "@/app/lib/seo/urls";
 import { socialMeta } from "@/app/lib/seo/social";
@@ -22,7 +24,6 @@ import {
 } from "@/app/lib/seo/schema";
 import { LINKEDIN_COMPANY, withUtm } from "@/app/lib/links";
 import { path } from "@/app/lib/routes.mjs";
-import { SERVICIOS } from "@/app/data/servicios";
 import AnalyticsEvents from "@/app/components/AnalyticsEvents";
 import CapturaCampana from "@/app/components/CapturaCampana";
 import KitConsultingFooter from "@/app/components/KitConsultingFooter";
@@ -32,7 +33,12 @@ import { cookies } from "next/headers";
 const fontGantari = Gantari({
   subsets: ["latin"],
   variable: "--font-gantari",
-  weight: ["400", "700"],
+  weight: ["300", "400", "500", "700"],
+});
+
+const fontMontserrat = Montserrat({
+  subsets: ["latin"],
+  variable: "--font-montserrat",
 });
 
 const fontAlternates = Montserrat_Alternates({
@@ -108,7 +114,7 @@ export default async function RootLayout({ children, params }) {
   return (
     <html
       lang={lang}
-      className={`${fontGantari.variable} ${fontAlternates.variable} ${fontMynerve.variable}`}
+      className={`${fontGantari.variable} ${fontMontserrat.variable} ${fontAlternates.variable} ${fontMynerve.variable}`}
     >
       <head>
         <script
@@ -157,7 +163,16 @@ export default async function RootLayout({ children, params }) {
       >
         {/* CAPA 1: EL VÍDEO (FIJO AL FONDO DE TODO) */}
         <div className="fixed inset-0 w-full h-full -z-10">
-          <FondoVideo />
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            className="w-full h-full object-cover"
+          >
+            {/* Verifica que esta ruta sea exacta en tu carpeta public */}
+            <source src="/videos/background.mp4" type="video/mp4" />
+          </video>
           {/* Oscurecemos un poco el vídeo para que no distraiga en los laterales */}
           <div className="absolute inset-0" />
         </div>
@@ -170,10 +185,10 @@ export default async function RootLayout({ children, params }) {
           {/* FOOTER */}
           <footer className="w-full bg-[#1A1A1A] relative z-10 -mt-1">
             {/* BLOQUE PRINCIPAL */}
-            <div className="w-full mx-auto flex flex-wrap lg:flex-nowrap justify-between items-start gap-y-8 py-8 px-6">
+            <div className="w-full mx-auto flex justify-between items-start py-8 px-6">
               {/* LADO IZQUIERDO: Personaje y frase */}
-              <div className="flex flex-col justify-start items-start gap-2">
-                <span className="t-acento-sm whitespace-nowrap mb-2">
+              <div className="flex flex-col justify-start items-center pl-2 gap-2">
+                <span className="font-hand text-center text-base sm:text-lg md:text-xl lg:text-2xl mb-2 text-white">
                   {dict.footer.we_are}
                 </span>
                 <div className="relative w-40 h-20 sm:w-48 sm:h-24 md:w-64 md:h-32 lg:w-80 lg:h-40">
@@ -187,28 +202,6 @@ export default async function RootLayout({ children, params }) {
                   />
                 </div>
               </div>
-
-              {/* SERVICIOS: las páginas de venta, solo en castellano. En
-                  escritorio, en el centro; en móvil, debajo. */}
-              {lang === "es" && (
-                <nav
-                  aria-label="Servicios"
-                  className="order-last w-full lg:order-none lg:w-auto flex flex-col items-start gap-3 text-white"
-                >
-                  <p className="t-texto font-bold">Servicios</p>
-                  {SERVICIOS.map((s) => (
-                    <Link
-                      key={s.clave}
-                      href={path(s.clave, "es")}
-                      data-track="cta_click"
-                      data-track-placement="footer_servicios"
-                      className="t-pequeno hover:text-red-500 transition-colors duration-300"
-                    >
-                      {s.nombre}
-                    </Link>
-                  ))}
-                </nav>
-              )}
 
               {/* LADO DERECHO: Logo y Links */}
               <div className="flex flex-col items-end gap-2 w-auto">
@@ -224,7 +217,7 @@ export default async function RootLayout({ children, params }) {
 
                 {/* SOCIAL LINKS} */}
                 <div>
-                  <p className="t-pequeno text-white mb-3">
+                  <p className="font-hand text-white text-sm sm:text-base md:text-xl lg:text-2xl mb-3">
                     {dict.footer.text_links}
                   </p>
                   <div className="flex items-center justify-end gap-4">
@@ -265,12 +258,31 @@ export default async function RootLayout({ children, params }) {
               </div>
             </div>
 
+            {/* PÁGINAS DE SERVICIO: solo existen en castellano. Misma fila que
+                la de abajo; mb-3 es la separación que esa fila usa entre
+                líneas (gap-y-3). */}
+            {lang === "es" && (
+              <div className="flex flex-wrap justify-center items-center gap-x-3 gap-y-3 md:gap-x-6 px-6 text-white text-sm sm:text-base md:text-xl lg:text-2xl font-light mb-3">
+                {ENLACES_PIE.map(({ clave, texto }, i) => (
+                  <Fragment key={clave}>
+                    {i > 0 && <span className="w-px h-5 bg-white" aria-hidden="true" />}
+                    <Link
+                      href={path(clave, "es")}
+                      className="hover:text-red-500 transition-colors duration-300"
+                    >
+                      {texto}
+                    </Link>
+                  </Fragment>
+                ))}
+              </div>
+            )}
+
             {/* LINKS PRIVACY, COOKIES AND TERMS */}
             {/* Diagnóstico y Empleo bajan aquí desde el menú: conservan su
                 URL y siguen accesibles, con el mismo estilo que los
                 legales. Si no caben en una fila de móvil, flex-wrap los pasa
                 a dos. */}
-            <div className="t-pequeno justify-start flex flex-wrap items-center gap-x-3 gap-y-3 md:gap-x-6 px-6 text-white">
+            <div className="flex flex-wrap justify-center items-center gap-x-3 gap-y-3 md:gap-x-6 px-6 text-white text-sm sm:text-base md:text-xl lg:text-2xl font-light">
               <Link
                 href={path("empleo", lang)}
                 className="hover:text-red-500 transition-colors duration-300"
@@ -309,7 +321,7 @@ export default async function RootLayout({ children, params }) {
             <KitConsultingFooter dict={dict.footer.kit_consulting} />
 
             {/* COPYRIGHT */}
-            <div className="t-legal px-6 py-8 text-white">
+            <div className="py-8 text-center text-xs sm:text-sm md:text-base lg:text-lg text-white font-title font-light">
               © {new Date().getFullYear()} {dict.footer.copyright}
             </div>
           </footer>

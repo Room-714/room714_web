@@ -7,7 +7,6 @@ import { useParams, usePathname } from "next/navigation";
 import { Menu, X, ChevronDown, House } from "lucide-react";
 import PrimaryButton from "@/app/components/PrimaryButton";
 import { path } from "@/app/lib/routes.mjs";
-import { SERVICIOS } from "@/app/data/servicios";
 
 export default function Navbar({
   dict,
@@ -16,7 +15,6 @@ export default function Navbar({
 }) {
   const [isOpen, setIsOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
-  const [serviciosOpen, setServiciosOpen] = useState(false);
 
   const params = useParams();
   const pathname = usePathname();
@@ -45,58 +43,8 @@ export default function Navbar({
     { name: dict.nav.ideas, href: path("blog", lang) },
   ];
 
-  // Las páginas de venta solo existen en castellano: en inglés no hay entrada.
-  const servicios =
-    lang === "es"
-      ? SERVICIOS.map((s) => ({ name: s.nombre, href: path(s.clave, "es") }))
-      : [];
-  const enServicios = servicios.some((s) => s.href === pathname);
-
   // "Hablemos" va aparte: es el CTA, con el estilo de PrimaryButton.
   const cta = { name: dict.nav.hablemos, href: path("hablemos", lang) };
-
-  const enlaceEscritorio = (link) => {
-    const isActive = pathname === link.href;
-    return (
-      <Link
-        key={link.name}
-        href={link.href}
-        aria-label={link.Icono ? link.name : undefined}
-        title={link.Icono ? link.name : undefined}
-        className={`t-menu tracking-tight transition-all duration-300 ${
-          isActive ? "font-bold text-red-600" : "hover:text-red-500"
-        }`}
-      >
-        {link.Icono ? (
-          <link.Icono size={22} strokeWidth={2.5} aria-hidden="true" />
-        ) : (
-          link.name
-        )}
-      </Link>
-    );
-  };
-
-  const enlaceMovil = (link) => {
-    const isActive = pathname === link.href;
-    return (
-      <Link
-        key={link.name}
-        href={link.href}
-        onClick={() => setIsOpen(false)}
-        className={`t-menu text-entradilla tracking-wider flex items-center gap-3 ${
-          isActive ? "font-bold text-red-600" : ""
-        }`}
-      >
-        {/* En el desplegable móvil la casita va con su texto al
-            lado: ahí hay sitio y un icono suelto en una lista de
-            palabras se lee peor. */}
-        {link.Icono && (
-          <link.Icono size={24} strokeWidth={2.5} aria-hidden="true" />
-        )}
-        {link.name}
-      </Link>
-    );
-  };
 
   return (
     <header
@@ -121,63 +69,26 @@ export default function Navbar({
       {/* MENÚ DESKTOP + SELECTOR IDIOMA */}
       <div className="hidden lg:flex items-center gap-4 lg:gap-6 xl:gap-10">
         <nav className="flex items-center gap-3 lg:gap-5 xl:gap-8">
-          {navLinks.slice(0, 1).map(enlaceEscritorio)}
-          {servicios.length > 0 && (
-            <div
-              className="t-menu relative"
-              onKeyDown={(e) => e.key === "Escape" && setServiciosOpen(false)}
-            >
-              <button
-                type="button"
-                onClick={() => setServiciosOpen(!serviciosOpen)}
-                aria-expanded={serviciosOpen}
-                aria-controls="menu-servicios"
-                className={`flex items-center gap-1 tracking-tight transition-all duration-300 cursor-pointer ${
-                  enServicios ? "font-bold text-red-600" : "hover:text-red-500"
+          {navLinks.map((link) => {
+            const isActive = pathname === link.href;
+            return (
+              <Link
+                key={link.name}
+                href={link.href}
+                aria-label={link.Icono ? link.name : undefined}
+                title={link.Icono ? link.name : undefined}
+                className={`font-title text-sm lg:text-base xl:text-xl tracking-tight lg:font-medium transition-all duration-300 ${
+                  isActive ? "text-red-600 font-bold" : "hover:text-red-500"
                 }`}
               >
-                Servicios
-                <ChevronDown
-                  size={14}
-                  aria-hidden="true"
-                  className={`transition-transform duration-300 ${serviciosOpen ? "rotate-180" : ""}`}
-                />
-              </button>
-              {serviciosOpen && (
-                <div
-                  className="fixed inset-0 z-40 cursor-default"
-                  onClick={() => setServiciosOpen(false)}
-                />
-              )}
-              {/* Siempre en el HTML, aunque esté cerrado: así Google ve los
-                  tres enlaces en todas las páginas. */}
-              <div
-                id="menu-servicios"
-                hidden={!serviciosOpen}
-                className="absolute left-0 mt-4 w-max bg-white border border-gray-200 rounded-xl shadow-xl overflow-hidden z-50"
-              >
-                <div className="flex flex-col py-1">
-                  {servicios.map((s) => (
-                    <Link
-                      key={s.href}
-                      href={s.href}
-                      onClick={() => setServiciosOpen(false)}
-                      data-track="cta_click"
-                      data-track-placement="menu_servicios"
-                      className={`px-4 py-3 transition-colors hover:bg-gray-50 ${
-                        pathname === s.href
-                          ? "font-bold text-red-600 bg-red-50/50"
-                          : "text-gray-600 hover:text-black"
-                      }`}
-                    >
-                      {s.name}
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            </div>
-          )}
-          {navLinks.slice(1).map(enlaceEscritorio)}
+                {link.Icono ? (
+                  <link.Icono size={22} strokeWidth={2.5} aria-hidden="true" />
+                ) : (
+                  link.name
+                )}
+              </Link>
+            );
+          })}
         </nav>
 
         {/* CTA: el mismo PrimaryButton que ya usa el resto del sitio */}
@@ -190,7 +101,7 @@ export default function Navbar({
         />
 
         {/* Selector de Idioma Desktop */}
-        <div className="t-menu relative border-l pl-4 lg:pl-6 xl:pl-8 border-gray-500/30 uppercase">
+        <div className="relative border-l pl-4 lg:pl-6 xl:pl-8 border-gray-500/30 font-hand text-base lg:text-lg uppercase">
           {/* Botón que controla el dropdown */}
           <button
             onClick={() => setLangOpen(!langOpen)}
@@ -219,9 +130,9 @@ export default function Navbar({
                       key={l}
                       href={getLanguagePath(l)}
                       onClick={() => setLangOpen(false)}
-                      className={`t-legal px-4 py-3 text-left transition-colors hover:bg-gray-50 ${
+                      className={`px-4 py-3 text-left transition-colors hover:bg-gray-50 text-[12px] ${
                         lang === l
-                          ? "font-bold text-red-600 bg-red-50/50"
+                          ? "text-red-600 font-bold bg-red-50/50"
                           : "text-gray-600 hover:text-black"
                       }`}
                     >
@@ -247,29 +158,27 @@ export default function Navbar({
             isDark ? "bg-black border-gray-800" : "bg-white border-gray-200"
           }`}
         >
-          {navLinks.slice(0, 1).map(enlaceMovil)}
-          {servicios.length > 0 && (
-            <div className="flex flex-col gap-4">
-              <p className={`t-menu text-entradilla tracking-wider ${enServicios ? "font-bold text-red-600" : ""}`}>
-                Servicios
-              </p>
-              {servicios.map((s) => (
-                <Link
-                  key={s.href}
-                  href={s.href}
-                  onClick={() => setIsOpen(false)}
-                  data-track="cta_click"
-                  data-track-placement="menu_servicios_movil"
-                  className={`t-menu pl-4 border-l-2 border-red-500 ${
-                    pathname === s.href ? "font-bold text-red-600" : ""
-                  }`}
-                >
-                  {s.name}
-                </Link>
-              ))}
-            </div>
-          )}
-          {navLinks.slice(1).map(enlaceMovil)}
+          {navLinks.map((link) => {
+            const isActive = pathname === link.href;
+            return (
+              <Link
+                key={link.name}
+                href={link.href}
+                onClick={() => setIsOpen(false)}
+                className={`font-title text-2xl tracking-wider flex items-center gap-3 ${
+                  isActive ? "text-red-600 font-bold" : ""
+                }`}
+              >
+                {/* En el desplegable móvil la casita va con su texto al
+                    lado: ahí hay sitio y un icono suelto en una lista de
+                    palabras se lee peor. */}
+                {link.Icono && (
+                  <link.Icono size={24} strokeWidth={2.5} aria-hidden="true" />
+                )}
+                {link.name}
+              </Link>
+            );
+          })}
 
           {/* CTA también en móvil, donde el header no tiene sitio */}
           <div onClick={() => setIsOpen(false)}>
@@ -283,7 +192,7 @@ export default function Navbar({
           </div>
 
           {/* Selector de Idioma Móvil */}
-          <div className="t-pequeno font-bold flex items-center gap-6 pt-4 border-t border-gray-500/20 uppercase tracking-widest">
+          <div className="flex items-center gap-6 pt-4 border-t border-gray-500/20 uppercase font-bold tracking-widest text-sm">
             <Link
               href={getLanguagePath("en")}
               onClick={() => setIsOpen(false)}

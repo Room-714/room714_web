@@ -1,21 +1,19 @@
 import { notFound } from "next/navigation";
 import Navbar from "@/app/components/Navbar";
-import BloqueVideo from "@/app/components/BloqueVideo";
 import PrimaryButton from "@/app/components/PrimaryButton";
 import CalculadoraErp from "@/app/components/erpCrm/CalculadoraErp";
 import FormularioRevision from "@/app/components/erpCrm/FormularioRevision";
 import { CafeHumeante } from "@/app/components/erpCrm/Dibujos";
 import {
-  Apartado,
   CasosAnonimos,
   CierreConFormulario,
   Faq,
   FraseConEnlaces,
-  Parrafos,
+  H2,
   Pasos,
   Puntos,
   Seccion,
-  SupuestosCalculadora,
+  TEXTO,
   Tarjetas,
 } from "@/app/components/servicio/Bloques";
 import { getDictionary } from "@/app/dictionaries";
@@ -24,7 +22,7 @@ import { socialMeta } from "@/app/lib/seo/social";
 import { faqSchema, jsonLdGraph, serviceSchema } from "@/app/lib/seo/schema";
 import { path } from "@/app/lib/routes.mjs";
 import { CANAL } from "@/app/lib/layout";
-import { ANCLAS, ERP_CRM } from "@/app/data/erpCrmAMedida";
+import { ANCLAS } from "@/app/data/erpCrmAMedida";
 import { ORIGEN_SOFTWARE, SOFTWARE_A_MEDIDA as T } from "@/app/data/softwareAMedida";
 
 // Página de servicio «Software a medida» (Google Ads desde el 7 de enero de
@@ -34,9 +32,8 @@ import { ORIGEN_SOFTWARE, SOFTWARE_A_MEDIDA as T } from "@/app/data/softwareAMed
 // en routes.mjs) y aquí cualquier otro idioma es un 404. El BreadcrumbList
 // (Inicio › Software a medida) lo emite el layout.
 //
-// Hero → problema → qué hacemos → qué desarrollamos → vídeo → paso a paso → a
-// medida o SaaS → por qué Room 714 → cuánto cuesta → calculadora → casos → FAQ →
-// formulario. Mismas clases, tarjetas y botones
+// Hero → problema → qué hacemos → cómo trabajamos → por qué Room 714 →
+// calculadora → casos → FAQ → formulario. Mismas clases, tarjetas y botones
 // que la landing de ERP y CRM a medida; la calculadora es la suya.
 
 const CLAVE = "softwareAMedida";
@@ -98,10 +95,10 @@ export default async function SoftwareAMedidaPage({ params }) {
       <main className={`${CANAL} pt-8 pb-8`}>
         {/* Hero */}
         <header className="max-w-4xl mb-16 lg:mb-24">
-          <h1 className="t-h1 text-balance text-white mb-8">
+          <h1 className="font-title font-black text-4xl md:text-5xl lg:text-6xl leading-tight text-balance text-white mb-8">
             {T.hero.titular}
           </h1>
-          <p className="t-entradilla text-gray-300 mb-10">{T.hero.subtitulo}</p>
+          <p className={`${TEXTO} text-gray-300 mb-10`}>{T.hero.subtitulo}</p>
           <div className="flex flex-wrap gap-4">
             <PrimaryButton
               text={T.hero.ctaRevision}
@@ -124,8 +121,8 @@ export default async function SoftwareAMedidaPage({ params }) {
           <div className="grid md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] gap-10 lg:gap-16 items-center">
             <CafeHumeante className="w-44 md:w-full max-w-xs mx-auto" />
             <div>
-              <h2 className="t-h2 mb-8 text-balance">{T.problema.titulo}</h2>
-              <p className="t-texto text-white/90 mb-8">{T.problema.texto}</p>
+              <h2 className={`${H2} mb-8 text-balance`}>{T.problema.titulo}</h2>
+              <p className={`${TEXTO} text-white/90 mb-8`}>{T.problema.texto}</p>
               <Puntos puntos={T.problema.puntos} color="text-white/90" punto="text-white" />
             </div>
           </div>
@@ -133,25 +130,13 @@ export default async function SoftwareAMedidaPage({ params }) {
 
         {/* 2. Qué hacemos: los dos frentes */}
         <Seccion titulo={T.queHacemos.titulo}>
-          <p className="t-entradilla text-gray-300 mb-10 max-w-4xl">{T.queHacemos.texto}</p>
+          <p className={`${TEXTO} text-gray-300 mb-10 max-w-4xl`}>{T.queHacemos.texto}</p>
           <Tarjetas bloques={T.queHacemos.frentes} />
-          <p className="t-destacado text-red-500 text-balance mt-10 mb-8">
+          <p className="font-hand text-red-500 text-2xl md:text-3xl lg:text-4xl leading-[1.45] text-balance mt-10 mb-8">
             {T.queHacemos.remate}
           </p>
           <FraseConEnlaces partes={T.queHacemos.verTambien} placement={`${PLACEMENT}_ver_tambien`} />
         </Seccion>
-
-        {/* Qué desarrollamos, con enlaces a las otras dos páginas de venta */}
-        <Seccion titulo={T.tipos.titulo}>
-          <Parrafos parrafos={T.tipos.parrafos} className="mb-10" />
-          <Tarjetas bloques={T.tipos.bloques} />
-          <Parrafos parrafos={T.tipos.enlaces} placement={`${PLACEMENT}_tipos`} className="mt-10" />
-        </Seccion>
-
-        {/* El vídeo de presentación, con el botón al formulario debajo */}
-        <section className="mb-16 lg:mb-24">
-          <BloqueVideo anclaRevision={ANCLAS.revision} placement={`${PLACEMENT}_video_revision`} />
-        </section>
 
         {/* 3. Cómo trabajamos */}
         <Seccion titulo={T.comoTrabajamos.titulo}>
@@ -161,34 +146,14 @@ export default async function SoftwareAMedidaPage({ params }) {
           </div>
         </Seccion>
 
-        {/* A medida o SaaS */}
-        <Seccion titulo={T.saas.titulo}>
-          <Parrafos parrafos={T.saas.parrafos} className="mb-10" />
-          <Tarjetas bloques={T.saas.conviene} />
-          <Parrafos parrafos={T.saas.cierre} placement={`${PLACEMENT}_saas`} className="mt-10" />
-        </Seccion>
-
         {/* 4. Por qué Room 714 */}
         <Seccion titulo={T.porQue.titulo}>
           <Tarjetas bloques={T.porQue.bloques} />
         </Seccion>
 
-        {/* Cuánto cuesta: de qué depende y los supuestos de la calculadora */}
-        <Seccion titulo={T.coste.titulo}>
-          <Parrafos parrafos={T.coste.parrafos} />
-          <Apartado titulo={T.coste.factoresTitulo}>
-            <Puntos puntos={T.coste.factores} />
-          </Apartado>
-          <Apartado titulo={T.coste.comparacionTitulo}>
-            <Parrafos parrafos={T.coste.comparacion} className="mb-8" />
-            <SupuestosCalculadora claves={T.coste.supuestos} />
-            <Parrafos parrafos={T.coste.cierre} placement={`${PLACEMENT}_coste`} className="mt-8" />
-          </Apartado>
-        </Seccion>
-
         {/* 5. La calculadora de la landing de ERP y CRM, tal cual */}
-        <Seccion id={ANCLAS.calculadora} titulo={ERP_CRM.calculadora.titulo}>
-          <p className="t-entradilla text-gray-300 mb-10 max-w-4xl">{T.calculadora.texto}</p>
+        <Seccion id={ANCLAS.calculadora} titulo={T.calculadora.titulo}>
+          <p className={`${TEXTO} text-gray-300 mb-10 max-w-4xl`}>{T.calculadora.texto}</p>
           <CalculadoraErp placement={`${PLACEMENT}_calculadora`} />
         </Seccion>
 

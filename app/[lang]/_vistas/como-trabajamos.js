@@ -5,9 +5,9 @@ import { FraseConEnlaces } from "@/app/components/servicio/Bloques";
 import { ENLACES_SERVICIOS } from "@/app/data/enlacesServicios";
 import { ArrowRight, Phone } from "lucide-react";
 import Navbar from "@/app/components/Navbar";
-import BloqueVideo from "@/app/components/BloqueVideo";
 import PrimaryButton from "@/app/components/PrimaryButton";
 import RulesSlider from "@/app/components/RulesSlider";
+import VideoRoom714 from "@/app/components/VideoRoom714";
 import { getRules } from "@/app/data/Rules";
 import { VIDEO_ROOM714 } from "@/app/data/videoRoom714";
 import { SITE_URL, buildAlternates, langPaths } from "@/app/lib/seo/urls";
@@ -83,35 +83,55 @@ export default async function ComoTrabajamosPage({ params }) {
       {/* Blanco, no rojo: el rojo asomaba por las esquinas redondeadas de
           las secciones de abajo y dejaba dos piquitos en cada una. */}
       <Navbar dict={dict} isDark={false} />
-      <main className="flex flex-col overflow-x-hidden">
-        {/* Hero */}
+      <main className="flex flex-col items-center overflow-x-hidden">
+        {/* Hero. El titular baja de escala respecto al diseño anterior: el
+            del Anexo A tiene 48 caracteres y el que había ("quiénes somos")
+            catorce; al tamaño original ocupaba la pantalla entera.
+
+            La flecha que iba entre titular y entradilla ya no está: no
+            señalaba a nada en ninguna anchura. El gesto lo dan ahora las dos
+            alineaciones, titular a la izquierda y entradilla a la derecha. */}
         <section className={`w-full ${CANAL} py-16 bg-white flex flex-col`}>
-          <h1 className="t-h1 text-black mb-8">{t.hero.title}</h1>
-          <p className="t-entradilla text-red-500 max-w-4xl">
+          {/* En castellano el titular es una sola frase. En inglés son dos:
+              la segunda va en la letra manuscrita roja, dentro del h1. */}
+          <h1 className="font-body font-extrabold text-3xl md:text-5xl lg:text-7xl leading-tight text-black text-left mb-8">
+            {t.hero.title
+              .split(". ")
+              .filter(Boolean)
+              .map((frase, i, todas) =>
+                i === 0 ? (
+                  <span key={frase} className="block">
+                    {todas.length > 1 ? `${frase}.` : frase}
+                  </span>
+                ) : (
+                  <span
+                    key={frase}
+                    className="block font-hand font-normal text-red-500 text-3xl md:text-4xl lg:text-5xl leading-[1.45] mt-4"
+                  >
+                    {i < todas.length - 1 ? `${frase}.` : frase}
+                  </span>
+                ),
+              )}
+          </h1>
+
+          <p className="font-hand text-xl md:text-3xl lg:text-4xl text-red-500 text-right w-full md:w-[60%] md:ml-auto leading-[1.45]">
             {t.hero.description}
           </p>
         </section>
 
-        {/* El vídeo de presentación, solo en castellano */}
-        {lang === "es" && (
-          <section className={`w-full bg-white ${CANAL} pb-16`}>
-            <BloqueVideo claro />
-          </section>
-        )}
-
         {/* El método */}
         <section className={`w-full bg-white ${CANAL} pb-16`}>
           <div className="w-full">
-            <h2 className="t-h2 text-black mb-10">
+            <h2 className="font-title font-black text-2xl md:text-4xl lg:text-5xl text-black mb-10 leading-tight">
               {t.metodo.title}
             </h2>
             <div className="flex flex-col gap-6">
               {t.metodo.pasos.map((paso, index) => (
-                <div key={paso.title} className="flex items-baseline gap-4 lg:gap-6">
-                  <span className="t-numero text-red-500 shrink-0 pt-1">
+                <div key={paso.title} className="flex gap-4 lg:gap-6">
+                  <span className="font-hand text-xl md:text-2xl lg:text-3xl text-red-500 shrink-0 pt-1 leading-[1.45]">
                     {`0${index + 1}`}
                   </span>
-                  <p className="t-texto text-gray-700">
+                  <p className="font-body text-lg md:text-xl lg:text-2xl text-gray-700 leading-normal">
                     <strong className="font-bold text-black">
                       {paso.title}
                     </strong>{" "}
@@ -126,14 +146,13 @@ export default async function ComoTrabajamosPage({ params }) {
         {/* Diseño y desarrollo de producto digital: las tres fases de
             servicio, que son los tres clusters del posicionamiento. Cada una
             enlaza a su post principal (PILLAR_POSTS en clusters.js). Tarjeta
-            con filete rojo, como las cifras de los casos. Título y párrafo a
-            la derecha: excepción de docs/guia-de-estilo.md. */}
+            con filete rojo, como las cifras de los casos. */}
         <section className={`w-full bg-white ${CANAL} pb-16`}>
           <div className="w-full">
-            <h2 className="t-h2 text-black text-right mb-6">
+            <h2 className="font-title font-black text-2xl md:text-4xl lg:text-5xl text-black mb-6 leading-tight">
               {t.fases.title}
             </h2>
-            <p className="t-entradilla text-gray-700 text-right ml-auto max-w-lectura text-pretty mb-10">
+            <p className="font-body text-lg md:text-xl lg:text-2xl text-gray-700 leading-normal mb-10">
               {t.fases.lead}
             </p>
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -141,27 +160,27 @@ export default async function ComoTrabajamosPage({ params }) {
                 <article key={fase.cluster} className={`${TARJETA} flex flex-col`}>
                   <div className={FILETE} />
                   <div className="px-6 py-8 flex flex-col h-full">
-                    <span className="t-numero text-red-500 mb-2">
+                    <span className="font-hand text-xl md:text-2xl text-red-500 leading-[1.45] mb-2">
                       {`0${index + 1}`}
                     </span>
-                    <h3 className="t-h3 text-black mb-6">
+                    <h3 className="font-title font-black text-xl md:text-2xl lg:text-3xl text-black leading-tight mb-6">
                       {fase.title}
                     </h3>
-                    <p className="t-texto font-bold text-red-500 mb-1">
+                    <p className="font-hand text-lg md:text-xl text-red-500 leading-[1.45] mb-1">
                       {t.fases.labels.hacemos}
                     </p>
-                    <p className="t-texto text-gray-700 mb-5">
+                    <p className="font-body text-base md:text-lg text-gray-700 leading-normal mb-5">
                       {fase.hacemos}
                     </p>
-                    <p className="t-texto font-bold text-red-500 mb-1">
+                    <p className="font-hand text-lg md:text-xl text-red-500 leading-[1.45] mb-1">
                       {t.fases.labels.entregamos}
                     </p>
-                    <p className="t-texto text-gray-700 mb-8">
+                    <p className="font-body text-base md:text-lg text-gray-700 leading-normal mb-8">
                       {fase.entregamos}
                     </p>
                     <Link
                       href={pillarHref(fase.cluster, lang)}
-                      className="t-texto font-bold group mt-auto inline-flex items-start gap-2 text-black hover:text-red-500 transition-colors"
+                      className="group mt-auto inline-flex items-start gap-2 font-body font-bold text-base md:text-lg text-black hover:text-red-500 transition-colors"
                     >
                       <span>{fase.enlace}</span>
                       <ArrowRight
@@ -192,10 +211,10 @@ export default async function ComoTrabajamosPage({ params }) {
             "otros proyectos" de Producto para tus clientes). */}
         <section className={`w-full bg-white ${CANAL} pb-24`}>
           <div className="w-full">
-            <h2 className="t-h2 text-black mb-6">
+            <h2 className="font-title font-black text-2xl md:text-4xl lg:text-5xl text-black mb-6 leading-tight">
               {t.resultados.title}
             </h2>
-            <p className="t-entradilla text-gray-700 mb-10">
+            <p className="font-body text-lg md:text-xl lg:text-2xl text-gray-700 leading-normal mb-10">
               {t.resultados.lead}
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -203,18 +222,18 @@ export default async function ComoTrabajamosPage({ params }) {
                 <div key={r.sector} className={`${TARJETA} flex flex-col`}>
                   <div className={FILETE} />
                   <div className="px-6 py-8 flex flex-col h-full">
-                    <p className="t-pequeno text-gray-500 mb-4">
+                    <p className="font-body text-sm md:text-base text-gray-500 leading-snug mb-4">
                       {r.sector}
                     </p>
-                    <p className="t-cifra text-red-500 mb-4">
+                    <p className="font-hand font-black text-red-500 text-2xl md:text-3xl lg:text-4xl mb-4">
                       {r.cifra}
                     </p>
-                    <p className="t-texto text-gray-700 mb-6">
+                    <p className="font-body text-base md:text-lg text-gray-700 leading-normal mb-6">
                       {r.texto}
                     </p>
                     <Link
                       href={path(r.ruta, lang)}
-                      className="t-texto font-bold group mt-auto inline-flex items-center gap-2 text-black hover:text-red-500 transition-colors"
+                      className="group mt-auto inline-flex items-center gap-2 font-body font-bold text-base md:text-lg text-black hover:text-red-500 transition-colors"
                     >
                       {r.ruta === "casos" ? t.resultados.verCasos : t.resultados.verCaso}
                       <ArrowRight
@@ -235,7 +254,7 @@ export default async function ComoTrabajamosPage({ params }) {
           className={`w-full bg-gray-300 rounded-t-[50px] -mt-10 relative ${CANAL} pt-16 pb-16`}
         >
           <div className="w-full">
-            <h2 className="t-h2 text-black mb-10">
+            <h2 className="font-title font-black text-2xl md:text-4xl lg:text-5xl text-black mb-10 leading-tight">
               {t.quien.title}
             </h2>
 
@@ -248,16 +267,16 @@ export default async function ComoTrabajamosPage({ params }) {
                 className="rounded-full shrink-0 w-32 h-32 lg:w-40 lg:h-40 object-cover"
               />
               <div>
-                <h3 className="t-h3 text-black mb-1">
+                <p className="font-title font-bold text-xl md:text-2xl lg:text-3xl text-black mb-1">
                   {t.quien.nombre}
-                </h3>
-                <p className="t-acento-sm text-red-500 mb-6">
+                </p>
+                <p className="font-hand text-lg md:text-xl lg:text-2xl text-red-500 mb-6">
                   {t.quien.cargo}
                 </p>
-                <p className="t-destacado text-black mb-6">
+                <p className="font-hand text-xl md:text-2xl lg:text-3xl text-black mb-6 leading-[1.45]">
                   «{t.quien.cita}»
                 </p>
-                <p className="t-texto text-gray-700 mb-6">
+                <p className="font-body text-base md:text-lg lg:text-xl text-gray-700 leading-normal mb-6">
                   {t.quien.bio}
                 </p>
                 {/* El mismo botón redondo del footer, aquí a la cuenta
@@ -279,6 +298,12 @@ export default async function ComoTrabajamosPage({ params }) {
                     height={30}
                   />
                 </a>
+                {/* El vídeo de presentación: el único sitio de la web donde va */}
+                {lang === "es" && (
+                  <div className="mt-8 max-w-[820px]">
+                    <VideoRoom714 />
+                  </div>
+                )}
               </div>
             </div>
           </div>
@@ -286,25 +311,30 @@ export default async function ComoTrabajamosPage({ params }) {
 
         {/* En qué creemos: los cuatro valores que ya existían, con su
             slider */}
-        <section className="w-full bg-red-700 rounded-t-[50px] -mt-10 relative z-10 pt-16 pb-20">
-          <h2 className={`t-h2 text-white mb-10 ${CANAL}`}>
-            {t.rules.title_line1}{" "}
-            <span className="relative inline-block">
-              <span className="relative z-20">{t.rules.title_line2}</span>
-              <Image
-                src="/about/circle.svg"
-                alt=""
-                width={116}
-                height={42}
-                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-[135%] max-w-none h-auto pointer-events-none"
-              />
-            </span>
+        <section className="w-full bg-red-700 rounded-t-[50px] -mt-10 relative z-10 pt-16 pb-20 flex flex-col items-center gap-2">
+          <h2 className="font-body text-white font-black text-3xl md:text-5xl text-center px-6">
+            {t.rules.title_line1}
           </h2>
+          <div className="relative flex mb-4 items-center justify-center">
+            <p className="relative z-20 font-hand text-white text-5xl md:text-6xl text-center px-12 leading-[1.45]">
+              {t.rules.title_line2}
+            </p>
+            <div className="absolute inset-0 z-10 flex items-center justify-center">
+              <div className="relative w-[80%] md:max-w-100 h-24 md:h-36">
+                <Image
+                  src="/about/circle.svg"
+                  alt="line decoration"
+                  fill
+                  className="object-contain"
+                />
+              </div>
+            </div>
+          </div>
 
           <RulesSlider rules={rules} />
         </section>
 
-        {/* Preguntas frecuentes. En blanco y redondeada arriba, como la roja:
+        {/* Preguntas frecuentes (y, en inglés, lo que no hacemos). En blanco y redondeada arriba, como la roja:
             las dos son tarjetas apiladas. Cierra la página, así que el botón
             va dentro y ya no hace falta una sección aparte para él. */}
         <section
@@ -313,23 +343,45 @@ export default async function ComoTrabajamosPage({ params }) {
           <div className="w-full">
             {/* Preguntas frecuentes. El texto es el mismo que va en el
                 FAQPage del JSON-LD de arriba. */}
-            <h2 className="t-h2 text-black mb-10">
+            <h2 className="font-title font-black text-2xl md:text-4xl lg:text-5xl text-black mb-10 leading-tight">
               {t.faq.title}
             </h2>
-            <div className="flex flex-col gap-8 mb-12">
+            <div className="flex flex-col gap-8 mb-16">
               {t.faq.items.map((item) => (
                 <div key={item.q}>
-                  <h3 className="t-h3 text-black mb-3">
+                  <h3 className="font-title font-bold text-xl md:text-2xl lg:text-3xl text-black leading-tight mb-3">
                     {item.q}
                   </h3>
-                  <p className="t-texto text-gray-700">
+                  <p className="font-body text-base md:text-lg lg:text-xl text-gray-700 leading-normal">
                     {item.a}
                   </p>
                 </div>
               ))}
             </div>
 
-            <div className={`flex ${AIRE_TRAS_BOTON}`}>
+            {t.noHacemos && (
+              <>
+                <h2 className="font-title font-black text-2xl md:text-4xl lg:text-5xl text-black mb-10 leading-tight">
+                  {t.noHacemos.title}
+                </h2>
+                <ul className="flex flex-col gap-5 mb-12">
+                  {t.noHacemos.items.map((item) => (
+                    <li key={item} className="flex gap-4">
+                      <span
+                        className="font-hand text-red-500 text-2xl md:text-3xl shrink-0"
+                        aria-hidden="true"
+                      >
+                        ·
+                      </span>
+                      <p className="font-body text-xl md:text-2xl lg:text-3xl text-gray-700 leading-normal">
+                        {item}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+            <div className={`flex justify-center ${AIRE_TRAS_BOTON}`}>
               <PrimaryButton
                 text={t.cta}
                 isRed={true}

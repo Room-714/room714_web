@@ -147,7 +147,7 @@ export function faqSchema({ url, items }) {
 
 /**
  * Un vídeo insertado en la página. `video`: los datos de
- * app/data/videoRoom714.js, con el título y el texto que se pintan encima.
+ * app/data/videoRoom714.js, con su título y su texto.
  */
 export function videoSchema({ url, video }) {
   return {

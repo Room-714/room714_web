@@ -27,19 +27,19 @@ export default async function TermsPage({ params }) {
       <Navbar dict={dict} isDark={false} />
 
       <div className="w-full mt-20 px-6 py-8 md:px-10 md:py-10 lg:px-24 lg:py-12">
-        <h1 className="t-h1 mb-12 text-black uppercase">
+        <h1 className="font-title text-4xl md:text-6xl mb-12 text-black uppercase font-bold">
           {dict.terms.title}
         </h1>
 
-        <div className="t-texto space-y-12 text-black">
+        <div className="space-y-12 font-body text-black leading-relaxed">
           {/* Aceptación */}
           <section>
-            <p className="t-entradilla">{dict.terms.acceptance}</p>
+            <p className="text-lg">{dict.terms.acceptance}</p>
           </section>
 
           {/* Propiedad Intelectual */}
           <section>
-            <h2 className="t-h4 mb-4 uppercase tracking-wider text-red-600">
+            <h2 className="font-title text-xl font-bold mb-4 uppercase tracking-wider text-red-600">
               1. {dict.terms.ip_title}
             </h2>
             <p>{dict.terms.ip_text}</p>
@@ -47,7 +47,7 @@ export default async function TermsPage({ params }) {
 
           {/* Uso de la web */}
           <section>
-            <h2 className="t-h4 mb-4 uppercase tracking-wider text-red-600">
+            <h2 className="font-title text-xl font-bold mb-4 uppercase tracking-wider text-red-600">
               2. {dict.terms.use_title}
             </h2>
             <p>{dict.terms.use_text}</p>
@@ -55,13 +55,13 @@ export default async function TermsPage({ params }) {
 
           {/* Limitación de Responsabilidad */}
           <section>
-            <h2 className="t-h4 mb-4 uppercase tracking-wider text-red-600">
+            <h2 className="font-title text-xl font-bold mb-4 uppercase tracking-wider text-red-600">
               3. {dict.terms.liability_title}
             </h2>
             <p>{dict.terms.liability_text}</p>
           </section>
 
-          <p className="t-pequeno text-red-500 pt-10">
+          <p className="text-base text-red-500 pt-10">
             <strong>{dict.terms.last_update.text}:</strong>{" "}
             {dict.terms.last_update.date}
           </p>

@@ -66,13 +66,13 @@ export default function RulesSlider({ rules }) {
               style={{ transformStyle: "preserve-3d" }}
             >
               <div className="flex flex-col">
-                <span className="t-numero text-gray-500 block">
+                <span className="text-gray-500 font-bold font-hand text-sm md:text-base lg:text-lg block">
                   {rule.id}
                 </span>
 
-                <h3 className="t-h4 text-black">
+                <h4 className="font-body font-black text-xl md:text-2xl lg:text-3xl text-black leading-tight">
                   {rule.title}
-                </h3>
+                </h4>
 
                 <div
                   className={`
@@ -85,7 +85,7 @@ export default function RulesSlider({ rules }) {
                   `}
                 >
                   <div className="overflow-hidden min-h-0">
-                    <p className="t-texto text-black border-t border-gray-100 pt-4">
+                    <p className="font-body text-black text-sm md:text-base lg:text-xl leading-relaxed border-t border-gray-100 pt-4">
                       <span className="font-bold">
                         {rule.description_line1}
                       </span>{" "}

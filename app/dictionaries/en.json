@@ -249,7 +249,7 @@
       "noHacemos": "Campaigns, branding or “visual redesigns” with no metric behind them. If what you need is a coat of paint, others do it cheaper.",
       "cierre": {
         "title": "Start with 30 minutes",
-        "body": "Tell us which flow is losing customers. We reply within 24 working hours and leave the session with a hypothesis of where the problem is and what we would do first."
+        "body": "Tell us which flow is losing customers. We reply within 24 working hours and set a time."
       }
     },
     "productoEquipo": {
@@ -305,7 +305,7 @@
       "convivido": ".NET and Java monoliths, Angular and React front-ends, MariaDB, SQL Server, Azure and AWS, CRMs such as Zoho and Salesforce, ERPs such as Sage, contact centre platforms such as Five9, SIEM/SOAR in security environments.",
       "cierre": {
         "title": "Start with 30 minutes",
-        "body": "Tell us which tool is slowing your team down. We leave with a hypothesis of where to start without stopping the operation."
+        "body": "Tell us which tool is slowing your team down. We reply within 24 working hours and set a time."
       }
     },
     "iaProducto": {
@@ -366,7 +366,7 @@
       "noHacemos": "We don't sell a model or a platform. If your problem can be solved without AI, we will tell you; it will be cheaper.",
       "cierre": {
         "title": "Start with 30 minutes",
-        "body": "Bring the pilot. We leave the session knowing what it needs in order to become a product."
+        "body": "Tell us what's going on with your pilot. We reply within 24 working hours and set a time."
       }
     },
     "empezarDeCero": {
@@ -415,7 +415,7 @@
       "otros": "a premium security app with Zero-Trust architecture for high-net-worth profiles.",
       "cierre": {
         "title": "Start with 30 minutes",
-        "body": "Bring the idea. You will leave knowing what would need validating first and what it would cost to reach production."
+        "body": "Tell us about the idea. We reply within 24 working hours and set a time."
       }
     },
     "labels": {
@@ -471,7 +471,7 @@
       "closing": "The person you talk to is the person who does the work. No sales layer in between.",
       "num_1": {
         "title": "Diagnosis",
-        "description": "Product, technology and business on the table. You leave with a prioritised plan even if you don't continue with us."
+        "description": "Product, technology and business on the table. It is the first phase of the project and ends with a prioritised plan."
       },
       "num_2": {
         "title": "Design and architecture",
@@ -493,7 +493,7 @@
     "cierre": {
       "title": "Tired of talking about metrics?",
       "subtitle": "Let's go build them.",
-      "description": "A 30-minute diagnostic session. You write to us, we reply within 24 working hours and set a time. We tell you what we would do, in what order and what it would cost. If we are not the right team, we tell you that too."
+      "description": "30 minutes for you to tell us what's going on. You write to us, we reply within 24 working hours and set a time. If we are not the right team, we tell you that too."
     },
     "seo": {
       "title": "Digital product company in Madrid | Room 714",
@@ -537,21 +537,21 @@
     },
     "hero": {
       "title": "What is bugging you?",
-      "subtitle": "In 30 minutes I give you a diagnosis",
-      "description": "A free diagnostic session. It is not a sales meeting: it is the first half hour of work. You write to us, we reply within 24 working hours and set a time."
+      "subtitle": "In 30 minutes you tell me what's going on",
+      "description": "A free half hour for you to tell us what's going on. It is not a sales meeting. You write to us, we reply within 24 working hours and set a time."
     },
     "sesion": {
       "title": "What happens in the session",
       "items": [
         "You tell us what product you have, what isn't performing and what you have tried.",
         "We ask the uncomfortable questions about product, technology and business.",
-        "We tell you what we think is going on, what we would do first and what investment range it would take.",
+        "We tell you whether we can help.",
         "If we are not the right team for your case, we say so and, if we can, we tell you who is."
       ]
     },
     "llevas": {
       "title": "What you take away",
-      "body": "An email within 48 hours with the diagnostic hypothesis, the first steps we recommend and a rough estimate. It's yours, whether you do it with us or not."
+      "body": "Knowing whether we are the right team and what the next step would be, whether you do it with us or not."
     },
     "paraQuien": {
       "title": "Who it's for",
@@ -579,8 +579,8 @@
       "enlace": "Answer 4 questions →"
     },
     "seo": {
-      "title": "Free diagnostic session | Room 714",
-      "description": "30 minutes to find out what's wrong with your digital product and what we would do first. Free. Write to us and we reply within 24 working hours."
+      "title": "Tell us about your case | Room 714",
+      "description": "30 minutes for you to tell us what's going on with your digital product. Free. Write to us and we reply within 24 working hours."
     }
   },
   "about": {
@@ -613,7 +613,7 @@
       }
     },
     "hero": {
-      "title": "We are a digital product studio",
+      "title": "We are not your usual agency, nor a consultancy. We are a digital product studio",
       "description": "We are a team of engineers specialising in digital product: its design, its usability and its architecture, with customer experience as the yardstick. We concentrate on what can change your P&L."
     },
     "metodo": {
@@ -643,6 +643,15 @@
       "cargo": "Founder and CEO",
       "bio": "Telecommunications engineer from the Polytechnic University of Madrid with more than thirty years of experience in B2B product. From his start at Ericsson as a programmer he moved into product management and business development, first at Telefónica and later as an independent professional, founding Room 714 in 2016. In parallel he founded The Wise Seeker, a talent management SaaS, serving as COO until 2024. He has worked as a senior digital transformation consultant for companies such as LaLiga, Ingenico, GMV, Cobas Asset Management, Sercide, Zelenza, Teldat, MasOrange and Señalizaciones Villar.",
       "cita": "With me, the promise of digital transformation stops being a PowerPoint and becomes a fact"
+    },
+    "noHacemos": {
+      "title": "What we don't do",
+      "items": [
+        "Branding, campaigns or marketing content.",
+        "Body-shopping: we don't rent out people by the hour for someone else to manage.",
+        "Selling a model, a platform or a cloud. We choose the one that fits your case.",
+        "Saying yes to everything. If the problem isn't a product problem, we'll tell you in the first session."
+      ]
     },
     "fases": {
       "title": "Digital product design and development",
@@ -712,7 +721,7 @@
       "items": [
         {
           "q": "How much does a digital product project cost?",
-          "a": "It depends on where you are and what needs solving: validating an idea doesn't cost the same as redesigning sign-up for a product with thousands of customers or modernising the system your team uses. We don't work with hourly rates or fixed packages. In the diagnostic session we give you a rough investment range and, if we carry on, a prioritised plan with an estimate per phase, so you decide with the cost in front of you."
+          "a": "It depends on where you are and what needs solving: validating an idea doesn't cost the same as redesigning sign-up for a product with thousands of customers or modernising the system your team uses. We don't work with hourly rates or fixed packages. Once we know your case we give you a rough investment range and, if we carry on, a prioritised plan with an estimate per phase, so you decide with the cost in front of you."
         },
         {
           "q": "How long does a digital product project take?",
@@ -723,12 +732,12 @@
           "a": "Yes. We are based in Madrid and work remotely with the client's team, using the tools they already use. What matters is not where we are, but that product, design and technology decisions are made together and with the people who know the business."
         },
         {
-          "q": "What is the diagnostic session?",
-          "a": "A free half hour to understand what is going on with your digital product. It is not a sales meeting: it is the first half hour of work. You tell us what product you have, what isn't performing and what you have tried; we ask the uncomfortable questions about product, technology and business, and tell you what we think is going on and what we would do first. If we are not the right team for your case, we say so."
+          "q": "What is the first conversation like?",
+          "a": "A free half hour for you to tell us what's going on. It is not a sales meeting. You tell us what product you have, what isn't performing and what you have tried, and we ask the questions we need to understand it. If we are not the right team for your case, we say so."
         },
         {
-          "q": "How do I book the diagnostic session?",
-          "a": "From the \"Let's talk\" page: three questions about what the product is, what isn't working and how to reach you. A person replies, not a form, within 24 working hours, and we set a time. You take away a preliminary diagnosis, the first steps we recommend and a rough estimate, whether you work with us or not."
+          "q": "How do I tell you about my case?",
+          "a": "From the \"Let's talk\" page: three questions about what the product is, what isn't working and how to reach you. A person replies, not a form, within 24 working hours, and we set a time."
         }
       ]
     },
@@ -976,7 +985,7 @@
     "rights_text": "You can exercise your rights of access, rectification, deletion, and objection by sending an email to hello@room714.com.",
     "cv_title": "Job applications and CVs",
     "forms_title": "Contact forms",
-    "forms_text": "When you write to us from «Let's talk» or request a review from our service pages, we store the data you give us (name, company, email, message, number of employees and, depending on the form, the tool or process you tell us about and the calculator result, if you used it), together with the campaign that brought you to the website, if any (utm and gclid parameters). We use them to reply to you and manage a potential commercial relationship. If you answered the AI questionnaire that was published on our website until December 2026, we also keep your answers, for the same purpose and for the same period. We do not share them with third parties: only the providers that host the website, the database and our email sending have access to them. We keep them for a maximum of two years from your last message; after that they are deleted automatically. If we end up working together, the data from that relationship is governed by what we agree and by the periods required by law. You can ask us to delete them earlier by writing to hello@room714.com.",
+    "forms_text": "When you write to us from «Let's talk» or from our service pages, we store the data you give us (name, company, email, message, number of employees and, depending on the form, the tool or process you tell us about and the calculator result, if you used it), together with the campaign that brought you to the website, if any (utm and gclid parameters). We use them to reply to you and manage a potential commercial relationship. If you answered the AI questionnaire that was published on our website until December 2026, we also keep your answers, for the same purpose and for the same period. We do not share them with third parties: only the providers that host the website, the database and our email sending have access to them. We keep them for a maximum of two years from your last message; after that they are deleted automatically. If we end up working together, the data from that relationship is governed by what we agree and by the periods required by law. You can ask us to delete them earlier by writing to hello@room714.com.",
     "cv_text": "If you send us your CV through our Careers page, we retain the data it contains (including the PDF itself) for a maximum of 1 month for the sole purpose of evaluating you for current or future selection processes. After that period, the CV and all associated data are automatically deleted. You can request early deletion by writing to rrhh@room714.com.",
     "last_update": {
       "text": "Last updated",
@@ -1304,8 +1313,9 @@
     "blog": "blog",
     "beyond": "beyond the button",
     "headerConfig": {
-      "yourPos": "left-[0.1em] top-[1.1em]",
-      "crossConfig": "w-full scale-90 translate-y-1"
+      "yourPos": "left-2 top-20 md:top-25 lg:left-4 lg:top-30",
+      "squarePos": "-right-3 -bottom-18 sm:-bottom-21 md:-right-4 md:-bottom-28 lg:-right-5 lg:-bottom-36",
+      "crossConfig": "w-full translate-x-0 scale-90 translate-y-3"
     },
     "categories": {
       "ALL": "All",

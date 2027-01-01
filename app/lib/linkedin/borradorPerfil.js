@@ -6,7 +6,7 @@
 import { getAnthropicClient, MODEL } from "@/app/lib/ai/anthropic";
 
 export const CIERRE_POR_DEFECTO =
-  "Si te suena, te propongo una sesión de diagnóstico: escríbeme por privado y lo vemos.";
+  "Si te suena, escríbeme por privado y en 30 minutos me cuentas qué te pasa.";
 
 const SYSTEM = `Escribes posts de LinkedIn para el perfil personal de José, fundador de Room 714, una consultora de producto digital y experiencia de cliente.
 
@@ -36,13 +36,13 @@ ${textoPlano(contenidoHtml)}
 2. Cuenta en dos o tres párrafos breves qué había detrás y cómo se aborda, apoyándote en las ideas del artículo.
 3. Entre 600 y 1.100 caracteres en total.
 4. Sin enlaces ni URLs en el cuerpo, y sin mencionar "el enlace en comentarios". Sin hashtags.
-5. Termina con una invitación a una sesión de diagnóstico con José (por ejemplo, que le escriban por privado).
+5. Termina invitando a escribir a José por privado: 30 minutos para que le cuenten qué les pasa. No prometas un diagnóstico, una revisión, un plan ni un precio.
 
 Devuelve solo el texto del post, sin título, sin comillas y sin comentarios tuyos.`;
 }
 
 // Quita cualquier URL que se haya colado y garantiza el cierre con la
-// invitación al diagnóstico.
+// invitación a los 30 minutos.
 export function limpiarBorrador(texto) {
   const sinEnlaces = (texto || "")
     .replace(/\b(?:https?:\/\/|www\.)\S+/gi, "")
@@ -52,7 +52,7 @@ export function limpiarBorrador(texto) {
     .replace(/\n{3,}/g, "\n\n")
     .trim();
 
-  if (/diagn[oó]stico/i.test(sinEnlaces)) return sinEnlaces;
+  if (/30 minutos me cuentas|30 minutos para que/i.test(sinEnlaces)) return sinEnlaces;
   return `${sinEnlaces}\n\n${CIERRE_POR_DEFECTO}`.trim();
 }
 

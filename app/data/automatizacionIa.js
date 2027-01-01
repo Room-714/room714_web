@@ -23,14 +23,14 @@ export const AUTOMATIZACION_IA = {
   seo: {
     title: "Automatización de procesos con IA para empresas | Room 714",
     description:
-      "Rediseñamos tus procesos con clientes y empleados y los llevamos a producto digital con agentes de IA que trabajan en producción. Revisión gratuita.",
+      "Rediseñamos tus procesos con clientes y empleados y los llevamos a producto digital con agentes de IA que trabajan en producción. Cuéntanos tu caso.",
   },
 
   hero: {
     titular: "Automatiza tus procesos con agentes de IA que funcionan en producción",
     subtitulo:
       "Revisamos tus procesos con clientes y empleados, los rediseñamos y los llevamos a un producto digital con agentes de IA integrados en tus sistemas. Con observabilidad y control humano.",
-    ctaRevision: "Pide una revisión de procesos",
+    ctaRevision: "Cuéntanos tu caso",
     ctaEjemplos: "Mira qué procesos",
   },
 
@@ -44,7 +44,7 @@ export const AUTOMATIZACION_IA = {
   },
 
   queHacemos: {
-    titulo: "Qué hacemos",
+    titulo: "Agentes de IA para empresas: qué hacemos",
     pasos: [
       {
         titulo: "Revisión de procesos,",
@@ -69,75 +69,8 @@ export const AUTOMATIZACION_IA = {
     ],
   },
 
-  agente: {
-    titulo: "Qué es un agente de IA y qué hace en una empresa",
-    parrafos: [
-      "Un agente de IA es un programa que recibe un objetivo, entiende la información que tiene delante y da los pasos necesarios para cumplirlo usando tus herramientas. No se limita a contestar, como un chatbot: consulta el ERP, abre el documento adjunto, rellena la ficha, prepara el correo y deja constancia de lo que ha hecho.",
-      "Lo que lo hace útil en una empresa no es el modelo de IA, sino lo que lo rodea: los datos a los que accede, los permisos que tiene y el punto exacto en el que debe parar y preguntar. Por eso cada agente que ponemos en marcha tiene cuatro cosas definidas:",
-    ],
-    puntos: [
-      "Una tarea concreta. «Registrar las facturas de proveedores» funciona; «ayudar en administración», no.",
-      "Unas fuentes de información fiables: los sistemas y documentos que puede consultar, y solo esos.",
-      "Unos límites: qué puede hacer por su cuenta, qué deja preparado para que alguien lo apruebe y qué no toca nunca.",
-      "Una medida de calidad, para saber cuándo acierta, cuándo se equivoca y si mejora o empeora con el tiempo.",
-    ],
-    cierre: [
-      "Un ejemplo de cómo se reparte el trabajo: llega un pedido por correo con una referencia mal escrita. El agente lo lee, identifica al cliente, propone la referencia correcta y deja el pedido preparado. Una persona lo confirma. Tu equipo deja de teclear pedidos y se queda con la parte que necesita criterio.",
-    ],
-  },
-
-  rpa: {
-    titulo: "Automatización con IA o RPA: en qué se diferencian",
-    parrafos: [
-      "RPA son las siglas en inglés de automatización robótica de procesos: programas que repiten los mismos clics y copian los mismos campos que haría una persona. Va muy bien cuando el proceso es siempre idéntico. La automatización con IA entra cuando no lo es.",
-    ],
-    bloques: [
-      {
-        titulo: "Cuándo basta con RPA o reglas fijas",
-        texto:
-          "Los datos llegan siempre en el mismo formato, los pasos no cambian y hay pocas excepciones: pasar un listado de un programa a otro, generar un informe periódico o enviar un aviso cuando cambia un estado. Es más sencillo, más predecible y más fácil de revisar.",
-      },
-      {
-        titulo: "Cuándo hace falta un agente de IA",
-        texto:
-          "La información llega en texto libre o en documentos distintos cada vez, hay que interpretar lo que pide el cliente o el siguiente paso depende del caso. Un agente se adapta a esas variaciones, y a cambio necesita supervisión y medida.",
-      },
-    ],
-    cierre: [
-      "No hay que elegir uno para toda la empresa. En un mismo proceso, la IA puede leer y clasificar lo que llega, y unas reglas fijas hacer el registro. Usar IA donde basta una regla encarece el proceso y lo hace menos predecible, así que empezamos siempre por lo más simple que funcione.",
-    ],
-  },
-
-  coste: {
-    titulo: "Cuánto cuesta automatizar un proceso con IA",
-    parrafos: [
-      "No hay inversión inicial: trabajamos con una cuota mensual adaptada a tu caso, con el mantenimiento y la evolución incluidos, y la concretamos después de la revisión. Lo que sí podemos adelantarte es de qué depende:",
-    ],
-    factores: [
-      "El número de excepciones. Un proceso con un camino claro cuesta mucho menos que otro lleno de variantes que solo conoce una persona.",
-      "El estado de los datos. Si están repartidos o se contradicen, hay que ordenarlos antes de que un agente pueda fiarse de ellos.",
-      "Los sistemas con los que se conecta y las facilidades que dan para conectarse.",
-      "El volumen, porque cada documento o consulta que procesa un modelo de IA tiene un coste de uso.",
-      "El riesgo de equivocarse. Cuanto más delicada es la decisión, más controles, pruebas y supervisión hacen falta.",
-      "La herramienta que usa tu equipo para revisar y aprobar: a veces sirve una que ya tenéis y a veces hay que construirla.",
-    ],
-    cierre: [
-      "Para saber si compensa, compara esa cuota con lo que hoy cuesta el proceso: las horas que se le dedican, los errores que hay que corregir y lo que se retrasa por el camino. Si el proceso ocurre pocas veces al mes, probablemente no merezca la pena, y te lo diremos.",
-      [
-        "Si el trabajo manual viene de que tus herramientas no encajan entre sí, quizá el problema esté antes: mira ",
-        { clave: "erpCrm", texto: "ERP y CRM a medida" },
-        " o el resto del ",
-        { clave: "softwareAMedida", texto: "software a medida para empresas" },
-        " que desarrollamos.",
-      ],
-    ],
-  },
-
   ejemplos: {
-    titulo: "Qué procesos se pueden automatizar con IA",
-    parrafos: [
-      "Los mejores candidatos comparten tres rasgos: se repiten a menudo, siguen unas reglas que tu equipo sabría explicar y parten de información que llega en correos, documentos o formularios. Estos cinco suelen cumplirlos:",
-    ],
+    titulo: "Procesos que puedes automatizar con inteligencia artificial",
     bloques: [
       {
         titulo: "Atención y respuesta a clientes",
@@ -165,11 +98,11 @@ export const AUTOMATIZACION_IA = {
           "Informes que se preparan solos a partir de tus datos, explicados en lenguaje natural.",
       },
     ],
-    nota: "Son ejemplos orientativos: el proceso que automatizamos sale de la revisión.",
+    nota: "Son ejemplos orientativos: el proceso que automatizamos depende de tu empresa.",
   },
 
   comoTrabajamos: {
-    titulo: "Cómo trabajamos",
+    titulo: "Cómo implementamos la IA en tu empresa",
     pasos: [
       {
         titulo: "Revisión de procesos.",
@@ -254,7 +187,7 @@ export const AUTOMATIZACION_IA = {
     items: [
       {
         q: "¿Qué procesos se pueden automatizar con IA?",
-        a: "Los que se repiten, siguen unas reglas reconocibles y hoy consumen horas de tu equipo: atención a clientes, documentos y facturas, pedidos y presupuestos, onboarding o reporting. En la revisión vemos cuáles compensan en tu empresa.",
+        a: "Los que se repiten, siguen unas reglas reconocibles y hoy consumen horas de tu equipo: atención a clientes, documentos y facturas, pedidos y presupuestos, onboarding o reporting. Cuáles compensan en tu empresa lo vemos cuando conocemos tus procesos.",
       },
       {
         q: "¿En qué se diferencia un agente de IA de la automatización clásica (RPA, Make, Zapier)?",
@@ -265,29 +198,18 @@ export const AUTOMATIZACION_IA = {
         a: "Cada agente ve solo los datos que necesita, con los permisos que le damos, y queda registro de lo que hace. Las decisiones sensibles pasan por una persona. Diseñamos conforme al RGPD y al Reglamento europeo de IA.",
       },
       {
-        q: "¿Cuánto cuesta?",
-        a: "No hay inversión inicial: es una cuota mensual adaptada a tu caso, con el mantenimiento y la evolución incluidos. La concretamos después de la revisión de procesos.",
+        q: "¿Cuánto cuesta automatizar un proceso con IA?",
+        a: "No hay inversión inicial: es una cuota mensual adaptada a tu caso, con el mantenimiento y la evolución incluidos. La concretamos cuando conocemos tus procesos.",
       },
       {
-        q: "¿Cuánto tarda?",
-        a: "Depende del proceso, y no damos plazos antes de la revisión. Empezamos por un solo proceso, lo ponemos en producción por entregas y seguimos con el siguiente.",
-      },
-      {
-        q: "¿De quién es el código?",
-        a: "Tuyo. Si el día de mañana lo lleva otro equipo, podrá hacerlo.",
-      },
-      {
-        q: "¿Se integra con lo que ya tengo?",
-        a: "Sí. Los agentes trabajan dentro de tus sistemas: ERP, CRM, correo y documentos. En la revisión comprobamos cómo se conecta cada uno y, si alguno no lo permite, te lo decimos y buscamos la alternativa.",
+        q: "¿Cuánto se tarda en automatizar un proceso con IA?",
+        a: "Depende del proceso, y no damos plazos sin conocerlo antes. Empezamos por un solo proceso, lo ponemos en producción por entregas y seguimos con el siguiente.",
       },
     ],
   },
 
   formulario: {
     ...FORMULARIO_REVISION,
-    titulo: "Pide tu revisión de procesos gratuita (45 min)",
-    texto:
-      "45 minutos para ver tus procesos, decirte cuáles compensa automatizar con IA y por cuál empezar.",
     // Sin calculadora: no se adjunta ningún cálculo.
     conCalculo: null,
     campoLibre: {

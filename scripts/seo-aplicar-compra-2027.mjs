@@ -1,17 +1,17 @@
 // Aplica en posts YA PUBLICADOS los cambios preparados en
 // seo/compra-2027.data.json: enlaces a las páginas de venta (Software a
 // medida, ERP y CRM a medida, Automatización) y mejoras de los posts de coste
-// y de medir la experiencia de cliente. Solo las traducciones en castellano.
+// y de medir la experiencia de cliente.
+//
+// Con --datos=<fichero> aplica otro lote con el mismo formato, por ejemplo
+// seo/cierres-contacto-2027.data.json (la fórmula de contacto en los cierres).
+// Cada post va por slug, que es único por idioma.
 //
 // NO ejecutar con --apply sin una orden expresa de José.
 //
 // Uso (desde my-app/):
 //   node --env-file=.env.local scripts/seo-aplicar-compra-2027.mjs           (simula, no escribe)
 //   node --env-file=.env.local scripts/seo-aplicar-compra-2027.mjs --apply   (escribe)
-//
-// Otro fichero de cambios con el mismo formato, por ejemplo la versión
-// reforzada de «cómo medir la experiencia de cliente» (sin aplicar):
-//   node --env-file=.env.local scripts/seo-aplicar-compra-2027.mjs --datos=seo/experiencia-cliente-2027.data.json
 //
 // Con --apply guarda antes una copia en scripts/backups/. Para deshacerlo:
 //   node --env-file=.env.local scripts/seo-aplicar-compra-2027.mjs --revertir=scripts/backups/<fichero>.json --apply
@@ -29,6 +29,7 @@ const prisma = new PrismaClient();
 const APLICAR = process.argv.includes("--apply");
 const REVERTIR = process.argv.find((a) => a.startsWith("--revertir="))?.split("=")[1];
 const DATOS = process.argv.find((a) => a.startsWith("--datos="))?.split("=")[1] ?? "seo/compra-2027.data.json";
+const LOTE = path.basename(DATOS, ".data.json");
 const BACKUPS = path.join(process.cwd(), "scripts", "backups");
 
 async function revertir(fichero) {
@@ -45,7 +46,7 @@ async function revertir(fichero) {
 async function aplicar() {
   const { posts } = JSON.parse(fs.readFileSync(path.resolve(DATOS), "utf8"));
   const filas = await prisma.postTranslation.findMany({
-    where: { lang: "es", slug: { in: posts.map((p) => p.slug) } },
+    where: { slug: { in: posts.map((p) => p.slug) } },
     select: { id: true, slug: true, lang: true, title: true, content: true, metaTitle: true, metaDescription: true },
   });
 
@@ -68,7 +69,7 @@ async function aplicar() {
       console.log("   ya aplicado");
       continue;
     }
-    for (const campo of ["title", "metaTitle", "metaDescription"])
+    for (const campo of ["metaTitle", "metaDescription"])
       if (data[campo]) console.log(`   ${campo}:\n     - ${f[campo]}\n     + ${data[campo]}`);
     for (const t of p.textos) if (data.content) console.log(`   texto:\n     - ${t.buscar}\n     + ${t.poner.replace(/\n+/g, " ")}`);
     cambios.push({ f, data });
@@ -84,7 +85,7 @@ async function aplicar() {
     return;
   }
   fs.mkdirSync(BACKUPS, { recursive: true });
-  const copia = path.join(BACKUPS, `${path.basename(DATOS, ".data.json")}-${new Date().toISOString().replace(/[:.]/g, "-")}.json`);
+  const copia = path.join(BACKUPS, `seo-${LOTE}-${new Date().toISOString().replace(/[:.]/g, "-")}.json`);
   const previas = cambios.map(({ f, data }) => ({
     slug: f.slug,
     ...Object.fromEntries(Object.keys(data).map((k) => [k, f[k]])),

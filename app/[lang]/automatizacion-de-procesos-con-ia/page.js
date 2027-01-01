@@ -1,6 +1,5 @@
 import { notFound } from "next/navigation";
 import Navbar from "@/app/components/Navbar";
-import BloqueVideo from "@/app/components/BloqueVideo";
 import PrimaryButton from "@/app/components/PrimaryButton";
 import FormularioRevision from "@/app/components/erpCrm/FormularioRevision";
 import { RelojArena, RobotAgentico } from "@/app/components/erpCrm/Dibujos";
@@ -9,10 +8,11 @@ import {
   CierreConFormulario,
   Faq,
   FraseConEnlaces,
-  Parrafos,
+  H2,
   Pasos,
   Puntos,
   Seccion,
+  TEXTO,
   Tarjetas,
 } from "@/app/components/servicio/Bloques";
 import { getDictionary } from "@/app/dictionaries";
@@ -32,9 +32,8 @@ import { AUTOMATIZACION_IA as T, ORIGEN_AUTOMATIZACION } from "@/app/data/automa
 // en routes.mjs) y aquí cualquier otro idioma es un 404. El BreadcrumbList
 // lo emite el layout.
 //
-// Hero → problema → qué hacemos → qué es un agente → vídeo → qué procesos → IA o
-// RPA → cómo trabajamos → por qué Room 714 → cuánto cuesta → casos → FAQ →
-// formulario. Sin calculadora: enlaza a la de Software a
+// Hero → problema → qué hacemos → ejemplos → cómo trabajamos → por qué Room
+// 714 → casos → FAQ → formulario. Sin calculadora: enlaza a la de Software a
 // medida. Mismas clases que la landing de ERP y CRM a medida.
 
 const CLAVE = "automatizacionIa";
@@ -95,10 +94,10 @@ export default async function AutomatizacionIaPage({ params }) {
       <main className={`${CANAL} pt-8 pb-8`}>
         {/* Hero */}
         <header className="max-w-4xl mb-16 lg:mb-24">
-          <h1 className="t-h1 text-balance text-white mb-8">
+          <h1 className="font-title font-black text-4xl md:text-5xl lg:text-6xl leading-tight text-balance text-white mb-8">
             {T.hero.titular}
           </h1>
-          <p className="t-entradilla text-gray-300 mb-10">{T.hero.subtitulo}</p>
+          <p className={`${TEXTO} text-gray-300 mb-10`}>{T.hero.subtitulo}</p>
           <div className="flex flex-wrap gap-4">
             <PrimaryButton
               text={T.hero.ctaRevision}
@@ -121,7 +120,7 @@ export default async function AutomatizacionIaPage({ params }) {
           <div className="grid md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] gap-10 lg:gap-16 items-center">
             <RelojArena className="w-36 md:w-full max-w-60 mx-auto" />
             <div>
-              <h2 className="t-h2 mb-8 text-balance">{T.problema.titulo}</h2>
+              <h2 className={`${H2} mb-8 text-balance`}>{T.problema.titulo}</h2>
               <Puntos puntos={T.problema.puntos} color="text-white/90" punto="text-white" />
             </div>
           </div>
@@ -130,38 +129,18 @@ export default async function AutomatizacionIaPage({ params }) {
         {/* 2. Qué hacemos: el texto a la izquierda y el robot a la derecha */}
         <section className="mb-16 lg:mb-24 grid md:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] gap-10 lg:gap-16 items-center">
           <div>
-            <h2 className="t-h2 text-white mb-8 text-balance">{T.queHacemos.titulo}</h2>
+            <h2 className={`${H2} text-white mb-8 text-balance`}>{T.queHacemos.titulo}</h2>
             <Pasos pasos={T.queHacemos.pasos} />
           </div>
           <RobotAgentico className="w-52 md:w-full max-w-xs mx-auto" />
         </section>
 
-        {/* Qué es un agente de IA */}
-        <Seccion titulo={T.agente.titulo}>
-          <Parrafos parrafos={T.agente.parrafos} className="mb-8" />
-          <Puntos puntos={T.agente.puntos} />
-          <Parrafos parrafos={T.agente.cierre} className="mt-8" />
-        </Seccion>
-
-        {/* El vídeo de presentación, con el botón al formulario debajo */}
-        <section className="mb-16 lg:mb-24">
-          <BloqueVideo anclaRevision={ANCLAS.revision} placement={`${PLACEMENT}_video_revision`} />
-        </section>
-
         {/* 3. Ejemplos de procesos, genéricos */}
         <Seccion id={ANCLA_EJEMPLOS} titulo={T.ejemplos.titulo}>
-          <Parrafos parrafos={T.ejemplos.parrafos} className="mb-10" />
           <Tarjetas bloques={T.ejemplos.bloques} />
-          <p className="t-pequeno text-gray-400 mt-8">
+          <p className="font-body text-base md:text-lg text-gray-400 leading-normal mt-8">
             {T.ejemplos.nota}
           </p>
-        </Seccion>
-
-        {/* IA o RPA */}
-        <Seccion titulo={T.rpa.titulo}>
-          <Parrafos parrafos={T.rpa.parrafos} className="mb-10" />
-          <Tarjetas bloques={T.rpa.bloques} />
-          <Parrafos parrafos={T.rpa.cierre} className="mt-10" />
         </Seccion>
 
         {/* 4. Cómo trabajamos */}
@@ -179,13 +158,6 @@ export default async function AutomatizacionIaPage({ params }) {
           <div className="mt-8">
             <FraseConEnlaces partes={T.verTambien} placement={`${PLACEMENT}_ver_tambien`} />
           </div>
-        </Seccion>
-
-        {/* Cuánto cuesta: de qué depende, sin cifras */}
-        <Seccion titulo={T.coste.titulo}>
-          <Parrafos parrafos={T.coste.parrafos} className="mb-8" />
-          <Puntos puntos={T.coste.factores} />
-          <Parrafos parrafos={T.coste.cierre} placement={`${PLACEMENT}_coste`} className="mt-8" />
         </Seccion>
 
         {/* 6. Casos anónimos */}

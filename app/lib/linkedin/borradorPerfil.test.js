@@ -12,7 +12,7 @@ const clienteFalso = (respuesta) => ({
 });
 
 describe("buildBorradorPerfilPrompt", () => {
-  it("pide problema de cliente, sin enlaces y cierre con diagnóstico", () => {
+  it("pide problema de cliente, sin enlaces y cierre de 30 minutos", () => {
     const prompt = buildBorradorPerfilPrompt({
       titulo: "Onboarding que no retiene",
       contenidoHtml: "<h2>Idea</h2><p>Texto <strong>clave</strong></p>",
@@ -22,20 +22,20 @@ describe("buildBorradorPerfilPrompt", () => {
     expect(prompt).not.toContain("<p>");
     expect(prompt).toMatch(/problema concreto de un cliente/);
     expect(prompt).toMatch(/Sin enlaces ni URLs/);
-    expect(prompt).toMatch(/sesión de diagnóstico/);
+    expect(prompt).toMatch(/30 minutos para que le cuenten/);
   });
 });
 
 describe("limpiarBorrador", () => {
   it("quita cualquier URL del cuerpo", () => {
     const t = limpiarBorrador(
-      "Un cliente perdía usuarios.\nMás en https://www.room714.com/es/blog/x\nwww.room714.com\n\n¿Hacemos una sesión de diagnóstico?",
+      "Un cliente perdía usuarios.\nMás en https://www.room714.com/es/blog/x\nwww.room714.com\n\nEscríbeme y en 30 minutos me cuentas qué te pasa.",
     );
     expect(t).not.toMatch(/https?:|www\./);
-    expect(t).toContain("¿Hacemos una sesión de diagnóstico?");
+    expect(t).toContain("Escríbeme y en 30 minutos me cuentas qué te pasa.");
   });
 
-  it("añade la invitación al diagnóstico si falta", () => {
+  it("añade la invitación a los 30 minutos si falta", () => {
     expect(limpiarBorrador("Un cliente perdía usuarios.")).toBe(
       `Un cliente perdía usuarios.\n\n${CIERRE_POR_DEFECTO}`,
     );
@@ -46,10 +46,10 @@ describe("generarBorradorPerfil", () => {
   it("devuelve el texto limpio usando el modelo del proyecto", async () => {
     const client = clienteFalso({
       stop_reason: "end_turn",
-      content: [{ type: "text", text: "Un cliente perdía el 40 % en el alta. https://x.com\n\nTe propongo un diagnóstico." }],
+      content: [{ type: "text", text: "Un cliente perdía el 40 % en el alta. https://x.com\n\nEscríbeme y en 30 minutos me cuentas qué te pasa." }],
     });
     const texto = await generarBorradorPerfil({ titulo: "T", contenidoHtml: "<p>C</p>", client });
-    expect(texto).toBe("Un cliente perdía el 40 % en el alta.\n\nTe propongo un diagnóstico.");
+    expect(texto).toBe("Un cliente perdía el 40 % en el alta.\n\nEscríbeme y en 30 minutos me cuentas qué te pasa.");
     const args = client.messages.create.mock.calls[0][0];
     expect(args.model).toBe(MODEL);
     expect(args.messages[0].role).toBe("user");

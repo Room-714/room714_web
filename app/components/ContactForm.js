@@ -64,7 +64,7 @@ export default function ContactForm({
       <div className="flex flex-col gap-4">
         <p
           id="hablemos-pastillas"
-          className="t-texto font-bold uppercase"
+          className="font-body font-bold text-sm sm:text-base md:text-lg lg:text-xl uppercase"
         >
           {f.q1}
         </p>
@@ -79,7 +79,7 @@ export default function ContactForm({
               type="button"
               aria-pressed={producto === item}
               onClick={() => onProducto?.(item)}
-              className={`t-pequeno font-bold px-6 py-1 border rounded-full transition-all ${
+              className={`px-6 py-1 border rounded-full text-xs sm:text-sm md:text-base lg:text-lg font-bold transition-all ${
                 producto === item
                   ? "bg-white text-black border-white"
                   : "border-white hover:bg-white/10"
@@ -95,7 +95,7 @@ export default function ContactForm({
       <div className="flex flex-col gap-3">
         <label
           htmlFor="hablemos-message"
-          className="t-texto font-bold uppercase"
+          className="font-body font-bold text-sm sm:text-base md:text-lg lg:text-xl uppercase"
         >
           {f.q2}
         </label>
@@ -105,7 +105,7 @@ export default function ContactForm({
           required
           rows={4}
           placeholder={f.q2_ayuda}
-          className="t-texto font-bold w-full bg-[#E5E5E5] text-gray-700 rounded-3xl px-6 py-4 outline-none placeholder:font-normal placeholder:text-gray-500"
+          className="w-full bg-[#E5E5E5] text-gray-700 font-bold rounded-3xl px-6 py-4 outline-none placeholder:font-normal placeholder:text-gray-500"
         />
       </div>
 
@@ -113,7 +113,7 @@ export default function ContactForm({
       <div className="flex flex-col gap-3">
         <label
           htmlFor="hablemos-name"
-          className="t-texto font-bold uppercase"
+          className="font-body font-bold text-sm sm:text-base md:text-lg lg:text-xl uppercase"
         >
           {f.q3_nombre}
         </label>
@@ -123,13 +123,13 @@ export default function ContactForm({
           required
           type="text"
           autoComplete="name"
-          className="t-texto font-bold w-full bg-[#E5E5E5] text-gray-700 rounded-full px-6 py-3 outline-none"
+          className="w-full bg-[#E5E5E5] text-gray-700 font-bold rounded-full px-6 py-3 outline-none"
         />
       </div>
       <div className="flex flex-col gap-3">
         <label
           htmlFor="hablemos-company"
-          className="t-texto font-bold uppercase"
+          className="font-body font-bold text-sm sm:text-base md:text-lg lg:text-xl uppercase"
         >
           {f.q3_empresa}
         </label>
@@ -138,13 +138,13 @@ export default function ContactForm({
           name="company"
           type="text"
           autoComplete="organization"
-          className="t-texto font-bold w-full bg-[#E5E5E5] text-gray-700 rounded-full px-6 py-3 outline-none"
+          className="w-full bg-[#E5E5E5] text-gray-700 font-bold rounded-full px-6 py-3 outline-none"
         />
       </div>
       <div className="flex flex-col gap-3">
         <label
           htmlFor="hablemos-email"
-          className="t-texto font-bold uppercase"
+          className="font-body font-bold text-sm sm:text-base md:text-lg lg:text-xl uppercase"
         >
           {f.q3_email}
         </label>
@@ -154,7 +154,7 @@ export default function ContactForm({
           required
           type="email"
           autoComplete="email"
-          className="t-texto font-bold w-full bg-[#E5E5E5] text-gray-700 rounded-full px-6 py-3 outline-none"
+          className="w-full bg-[#E5E5E5] text-gray-700 font-bold rounded-full px-6 py-3 outline-none"
         />
       </div>
 

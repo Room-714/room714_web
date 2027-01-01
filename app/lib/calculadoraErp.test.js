@@ -175,7 +175,7 @@ describe("textos de la landing", () => {
       expect(todo.slice(Math.max(0, m.index - 12), m.index)).toMatch(/hasta un $/);
     }
     expect(ERP_CRM.calculadora.nota).toBe(
-      "Cálculo orientativo con precios de lista públicos y supuestos medios. El ahorro real depende de tus procesos y se concreta en la revisión.",
+      "Cálculo orientativo con precios de lista públicos y supuestos medios. El ahorro real depende de tus procesos y se concreta cuando conocemos tu caso.",
     );
     // Fuera de la calculadora no se promete ningún porcentaje.
     expect(ERP_CRM.seo.description).not.toMatch(/%/);

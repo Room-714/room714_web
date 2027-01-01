@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { SOFTWARE_A_MEDIDA } from "./softwareAMedida";
 import { AUTOMATIZACION_IA } from "./automatizacionIa";
-import { ENLACES_SERVICIOS } from "./enlacesServicios";
+import { ERP_CRM } from "./erpCrmAMedida";
+import { ENLACES_CASOS } from "./enlacesCasos";
+import { ENLACES_PIE, ENLACES_SERVICIOS } from "./enlacesServicios";
 import { faqSchema } from "@/app/lib/seo/schema";
 import { path } from "@/app/lib/routes.mjs";
 import es from "@/app/dictionaries/es.json";
@@ -45,7 +47,7 @@ describe("metadatos de las páginas de servicio", () => {
     const T = AUTOMATIZACION_IA;
     expect(T.seo.title).toBe("Automatización de procesos con IA para empresas | Room 714");
     expect(T.seo.description).toBe(
-      "Rediseñamos tus procesos con clientes y empleados y los llevamos a producto digital con agentes de IA que trabajan en producción. Revisión gratuita.",
+      "Rediseñamos tus procesos con clientes y empleados y los llevamos a producto digital con agentes de IA que trabajan en producción. Cuéntanos tu caso.",
     );
     expect(T.hero.titular).toBe("Automatiza tus procesos con agentes de IA que funcionan en producción");
   });
@@ -58,18 +60,22 @@ describe("metadatos de las páginas de servicio", () => {
 });
 
 describe("contenido", () => {
-  it.each(Object.entries(PAGINAS))("%s: entre 4 y 8 preguntas frecuentes, y el FAQPage las repite tal cual", (clave, T) => {
+  it.each(Object.entries(PAGINAS))("%s: entre 4 y 6 preguntas frecuentes, y el FAQPage las repite tal cual", (clave, T) => {
     expect(T.faq.items.length).toBeGreaterThanOrEqual(4);
-    expect(T.faq.items.length).toBeLessThanOrEqual(8);
+    expect(T.faq.items.length).toBeLessThanOrEqual(6);
     const url = `https://www.room714.com${path(clave, "es")}`;
     const faq = faqSchema({ url, items: T.faq.items });
     expect(faq["@type"]).toBe("FAQPage");
     expect(faq.mainEntity.map((q) => [q.name, q.acceptedAnswer.text])).toEqual(T.faq.items.map(({ q, a }) => [q, a]));
   });
 
-  it("los formularios llevan el título del encargo", () => {
-    expect(SOFTWARE_A_MEDIDA.formulario.titulo).toBe("Pide tu revisión gratuita (45 min)");
-    expect(AUTOMATIZACION_IA.formulario.titulo).toBe("Pide tu revisión de procesos gratuita (45 min)");
+  it("los tres formularios llevan la fórmula de contacto", () => {
+    for (const T of [SOFTWARE_A_MEDIDA, AUTOMATIZACION_IA, ERP_CRM]) {
+      expect(T.hero.ctaRevision).toBe("Cuéntanos tu caso");
+      expect(T.formulario.titulo).toBe("Cuéntanos tu caso");
+      expect(T.formulario.texto).toBe("30 minutos para que nos cuentes qué te pasa.");
+      expect(T.formulario.enviar).toBe("Hablemos 30 minutos");
+    }
   });
 
   it("Automatización con IA no tiene calculadora y enlaza a la de Software a medida", () => {
@@ -92,8 +98,26 @@ describe("contenido", () => {
     for (const e of todos) expect(() => path(e.clave, "es"), e.clave).not.toThrow();
   });
 
-  it("Cómo trabajamos enlaza a las dos páginas", () => {
-    expect(enlaces(ENLACES_SERVICIOS.comoTrabajamos).map((e) => e.clave)).toEqual(["softwareAMedida", "automatizacionIa"]);
+  it("la home y el pie enlazan a las tres páginas; Cómo trabajamos, a dos", () => {
+    const tres = ["softwareAMedida", "automatizacionIa", "erpCrm"];
+    expect(enlaces(ENLACES_SERVICIOS.home).map((e) => e.clave)).toEqual(tres);
+    expect(ENLACES_PIE.map((e) => e.clave)).toEqual(tres);
+    expect(enlaces(ENLACES_SERVICIOS.comoTrabajamos).map((e) => e.clave)).toEqual(tres.slice(0, 2));
+  });
+
+  it("los casos: cada frase enlazada está una sola vez y tal cual en su apartado", () => {
+    for (const [caso, apartados] of Object.entries(ENLACES_CASOS)) {
+      const t = es.casos[caso];
+      const { hicimos = {}, ...resto } = apartados;
+      const pares = [
+        ...Object.entries(hicimos).map(([i, e]) => [t.hicimos[i].body, e]),
+        ...Object.entries(resto).map(([k, e]) => [t[k], e]),
+      ];
+      for (const [texto, e] of pares) {
+        expect(texto.split(e.texto).length - 1, e.texto).toBe(1);
+        expect(() => path(e.clave, "es")).not.toThrow();
+      }
+    }
   });
 
   it("Producto para tu equipo y Producto para tus clientes enlazan a Software a medida; IA en el producto, a Automatización", () => {
@@ -105,8 +129,8 @@ describe("contenido", () => {
 });
 
 describe("NDA: casos anónimos y sin cifras", () => {
-  it.each(Object.entries(PAGINAS))("%s: ningún número en los textos, salvo los 45 minutos de la revisión", (_, T) => {
-    const conCifras = textos(T).filter((t) => tieneCifra(t.replace(/\b45\b/g, "")));
+  it.each(Object.entries(PAGINAS))("%s: ningún número en los textos, salvo los 30 minutos del primer contacto", (_, T) => {
+    const conCifras = textos(T).filter((t) => tieneCifra(t.replace(/\b30\b/g, "")));
     expect(conCifras).toEqual([]);
   });
 
@@ -122,5 +146,17 @@ describe("NDA: casos anónimos y sin cifras", () => {
       const caso = es.casos[clave];
       for (const t of [etiqueta, caso.heroTitle, caso.resumen]) expect(tieneCifra(t), `${clave}: ${t}`).toBe(false);
     }
+  });
+});
+
+describe("el primer contacto no promete revisión ni diagnóstico", () => {
+  // Los pasos «Revisión de procesos» sí se quedan: son trabajo del proyecto.
+  const PROMESAS = /\b(la|tu|mi|una) revisión|revisión gratuita|diagnóstico|45 min/i;
+  it.each([
+    ["software a medida", SOFTWARE_A_MEDIDA],
+    ["automatización con IA", AUTOMATIZACION_IA],
+    ["ERP y CRM", ERP_CRM],
+  ])("%s", (_, datos) => {
+    expect(JSON.stringify(datos)).not.toMatch(PROMESAS);
   });
 });

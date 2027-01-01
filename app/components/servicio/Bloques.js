@@ -3,11 +3,14 @@ import Link from "next/link";
 import PrimaryButton from "@/app/components/PrimaryButton";
 import { path } from "@/app/lib/routes.mjs";
 import { CANAL } from "@/app/lib/layout";
-import { CALCULADORA } from "@/app/lib/calculadoraErp";
 
 // Bloques de las páginas de servicio de campaña (Software a medida y
-// Automatización de procesos con IA). La tipografía sale de docs/guia-de-estilo.md. Componentes
+// Automatización de procesos con IA). Son las mismas clases que la landing de
+// ERP y CRM a medida, sacadas aquí para no copiarlas dos veces. Componentes
 // de servidor: los datos llegan de app/data/<página>.js.
+
+export const H2 = "font-title font-black text-2xl md:text-4xl lg:text-5xl leading-tight";
+export const TEXTO = "font-body text-lg md:text-xl lg:text-2xl leading-normal";
 
 // La tarjeta clara con cuadrícula de "Lo hemos hecho antes".
 const TARJETA = `rounded-4xl bg-[#F2F2F2]
@@ -18,22 +21,22 @@ const TARJETA = `rounded-4xl bg-[#F2F2F2]
 export function Seccion({ id, titulo, children, className = "" }) {
   return (
     <section id={id} className={`mb-16 lg:mb-24 scroll-mt-20 ${className}`}>
-      <h2 className="t-h2 text-white mb-8 max-w-4xl text-balance">{titulo}</h2>
+      <h2 className={`${H2} text-white mb-8 max-w-4xl text-balance`}>{titulo}</h2>
       {children}
     </section>
   );
 }
 
-/** Lista con el punto rojo de las páginas de situación. */
+/** Lista con el punto manuscrito de las páginas de situación. */
 export function Puntos({ puntos, color = "text-gray-300", punto = "text-red-500" }) {
   return (
     <ul className="flex flex-col gap-5">
       {puntos.map((p) => (
-        <li key={p} className="flex gap-4 items-baseline">
-          <span className={`t-numero ${punto} shrink-0`} aria-hidden="true">
+        <li key={p} className="flex gap-4">
+          <span className={`font-hand ${punto} text-2xl shrink-0 leading-tight`} aria-hidden="true">
             ·
           </span>
-          <p className={`t-texto ${color}`}>{p}</p>
+          <p className={`${TEXTO} ${color}`}>{p}</p>
         </li>
       ))}
     </ul>
@@ -45,11 +48,11 @@ export function Pasos({ pasos }) {
   return (
     <ol className="flex flex-col gap-6">
       {pasos.map((paso, i) => (
-        <li key={paso.titulo} className="flex gap-4 lg:gap-6 items-baseline">
-          <span className="t-numero text-red-500 shrink-0">
+        <li key={paso.titulo} className="flex gap-4 lg:gap-6">
+          <span className="font-hand text-xl md:text-2xl text-red-500 shrink-0 pt-1">
             {`0${i + 1}`}
           </span>
-          <p className="t-texto text-gray-300">
+          <p className={`${TEXTO} text-gray-300`}>
             <strong className="font-bold text-white">{paso.titulo}</strong>{" "}
             {paso.texto}
           </p>
@@ -78,10 +81,10 @@ export function Tarjetas({ bloques }) {
     <div className="grid md:grid-cols-2 gap-4">
       {bloques.map((b) => (
         <div key={b.titulo} className={TARJETA}>
-          <h3 className="t-h3 text-black mb-4">
+          <h3 className="font-title font-black text-xl md:text-2xl lg:text-3xl text-black mb-4 leading-tight">
             <Destacado texto={b.titulo} parte={b.destacado} />
           </h3>
-          <p className="t-texto text-gray-900">
+          <p className="font-body text-base md:text-lg lg:text-xl text-gray-900 leading-normal">
             {b.texto}
           </p>
         </div>
@@ -91,69 +94,28 @@ export function Tarjetas({ bloques }) {
 }
 
 /**
- * Textos y enlaces internos seguidos. `partes`: textos y
- * { clave, texto, ancla? } con una clave de routes.mjs, o { href, texto } para
- * un artículo del blog. Sin target ni rel: son enlaces internos.
+ * Una frase con enlaces internos, en gris pequeño como los «ver también» de
+ * las páginas de situación. `partes`: textos y { clave, texto, ancla? } con
+ * una clave de routes.mjs. Sin target ni rel: son enlaces internos.
  */
-function conEnlaces(partes, placement, enlace) {
-  return partes.map((p, i) =>
-    typeof p === "string" ? (
-      p
-    ) : (
-      <Link
-        key={i}
-        href={p.href ?? `${path(p.clave, "es")}${p.ancla ? `#${p.ancla}` : ""}`}
-        data-track="cta_click"
-        data-track-placement={`${placement}_${p.clave ?? "blog"}`}
-        className={`${enlace} underline hover:text-red-500`}
-      >
-        {p.texto}
-      </Link>
-    ),
-  );
-}
-
-/** Párrafos de texto corrido: cada uno, un texto o partes con enlaces. */
-export function Parrafos({ parrafos, placement, className = "" }) {
-  return (
-    <div className={`flex flex-col gap-6 ${className}`}>
-      {parrafos.map((p, i) => (
-        <p key={i} className="t-texto text-gray-300">
-          {conEnlaces([p].flat(), placement, "text-white")}
-        </p>
-      ))}
-    </div>
-  );
-}
-
-/** Título de un apartado dentro de una sección sobre negro. */
-export function Apartado({ titulo, children }) {
-  return (
-    <div className="mt-10">
-      <h3 className="t-h3 text-white mb-6 max-w-4xl text-balance">{titulo}</h3>
-      {children}
-    </div>
-  );
-}
-
-/**
- * Los supuestos de la calculadora, leídos de ella: si cambian allí, cambian
- * aquí. `claves`: las de CALCULADORA.supuestos que se enseñan.
- */
-export function SupuestosCalculadora({ claves }) {
-  const linea = (clave) => {
-    const { etiqueta, valor, unidad, explicacion } = CALCULADORA.supuestos[clave];
-    const cifra = String(valor).replace(".", ",");
-    return `${etiqueta}: ${cifra} ${unidad}. ${explicacion}`;
-  };
-  return <Puntos puntos={claves.map(linea)} />;
-}
-
-/** Una frase con enlaces, en gris pequeño como los «ver también». */
 export function FraseConEnlaces({ partes, placement, className = "text-gray-400", enlace = "text-white" }) {
   return (
-    <p className={`t-pequeno ${className}`}>
-      {conEnlaces(partes, placement, enlace)}
+    <p className={`font-body text-base md:text-lg leading-normal ${className}`}>
+      {partes.map((p, i) =>
+        typeof p === "string" ? (
+          p
+        ) : (
+          <Link
+            key={i}
+            href={`${path(p.clave, "es")}${p.ancla ? `#${p.ancla}` : ""}`}
+            data-track="cta_click"
+            data-track-placement={`${placement}_${p.clave}`}
+            className={`${enlace} underline hover:text-red-500`}
+          >
+            {p.texto}
+          </Link>
+        ),
+      )}
     </p>
   );
 }
@@ -170,11 +132,11 @@ export function CasosAnonimos({ casos, dict, placement }) {
         const c = dict.casos[clave];
         return (
           <div key={clave} className={TARJETA}>
-            <p className="t-texto font-bold text-red-500 mb-1">{etiqueta}</p>
-            <h3 className="t-h3 text-black mb-3">
+            <p className="font-hand text-red-500 text-lg md:text-xl leading-[1.45] mb-1">{etiqueta}</p>
+            <h3 className="font-title font-black text-xl md:text-2xl lg:text-3xl text-black mb-3 leading-tight">
               {c.heroTitle}
             </h3>
-            <p className="t-texto text-gray-900 mb-6">
+            <p className="font-body text-base md:text-lg lg:text-xl text-gray-900 leading-normal mb-6">
               {c.resumen}
             </p>
             <PrimaryButton
@@ -197,16 +159,16 @@ export function Faq({ items }) {
     <div className="border-t border-white/20 max-w-4xl">
       {items.map(({ q, a }) => (
         <details key={q} className="group border-b border-white/20 py-5">
-          <summary className="flex justify-between items-center gap-6 cursor-pointer list-none t-h4 text-white hover:text-red-500">
+          <summary className="flex justify-between items-center gap-6 cursor-pointer list-none font-title font-black text-xl md:text-2xl text-white hover:text-red-500">
             {q}
             <span
-              className="t-numero text-red-500 transition-transform group-open:rotate-45"
+              className="font-hand text-red-500 text-3xl leading-none transition-transform group-open:rotate-45"
               aria-hidden="true"
             >
               +
             </span>
           </summary>
-          <p className="t-texto text-gray-300 mt-4">{a}</p>
+          <p className={`${TEXTO} text-gray-300 mt-4`}>{a}</p>
         </details>
       ))}
     </div>
@@ -223,8 +185,8 @@ export function CierreConFormulario({ id, titulo, texto, children }) {
       >
         <div className="grid lg:grid-cols-2 gap-x-16 gap-y-10">
           <div>
-            <h2 className="t-h2 mb-6 text-balance">{titulo}</h2>
-            <p className="t-texto text-gray-700">{texto}</p>
+            <h2 className={`${H2} mb-6 text-balance`}>{titulo}</h2>
+            <p className={`${TEXTO} text-gray-700`}>{texto}</p>
           </div>
           {children}
         </div>

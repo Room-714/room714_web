@@ -4,10 +4,10 @@ import { CIERRE } from "./perfilPersonal";
 
 describe("escaparLittleText", () => {
   it("el cierre del perfil sale con los paréntesis escapados", () => {
-    const cierre = "Si te pasa algo parecido, escríbeme o pide una sesión de diagnóstico (enlace en mi perfil).";
+    const cierre = "Si te suena, escríbeme y me lo cuentas en 30 minutos (enlace en mi perfil).";
     expect(CIERRE).toBe(cierre);
     expect(escaparLittleText(cierre)).toBe(
-      "Si te pasa algo parecido, escríbeme o pide una sesión de diagnóstico \\(enlace en mi perfil\\).",
+      "Si te suena, escríbeme y me lo cuentas en 30 minutos \\(enlace en mi perfil\\).",
     );
   });
 

@@ -4,7 +4,7 @@
 // sin revisión. Por eso las reglas que se pueden comprobar se comprueban en
 // código y no se dejan al prompt:
 // - sin enlaces, sin emojis y como mucho 3 hashtags: se limpian;
-// - el cierre con la invitación al diagnóstico: se añade siempre igual;
+// - el cierre con la invitación a escribir: se añade siempre igual;
 // - entre 600 y 1.200 caracteres. El prompt pide como mucho 1.000 para dejar
 //   margen; si aun así se pasa de 1.200, el siguiente intento no empieza de
 //   cero: se le pide al modelo que acorte ese mismo texto a 1.100;
@@ -19,7 +19,7 @@ import { getAnthropicClient, MODEL } from "@/app/lib/ai/anthropic";
 import { terminosClave } from "@/app/lib/ai/duplicados";
 
 export const CIERRE =
-  "Si te pasa algo parecido, escríbeme o pide una sesión de diagnóstico (enlace en mi perfil).";
+  "Si te suena, escríbeme y me lo cuentas en 30 minutos (enlace en mi perfil).";
 export const MIN_CARACTERES = 600;
 export const MAX_CARACTERES = 1200;
 export const MAX_HASHTAGS = 3;
@@ -102,7 +102,7 @@ function frases(parrafo) {
  * Último recurso cuando el modelo no consigue acortar: quita párrafos del
  * final del cuerpo hasta que el texto montado (cuerpo + cierre + hashtags)
  * quepa en `max`. Si ni el primer párrafo cabe, lo corta por la última frase
- * completa. Nunca quita el cierre (la invitación al diagnóstico, con la
+ * completa. Nunca quita el cierre (la invitación a escribir, con la
  * referencia al enlace del perfil) ni los hashtags, y nunca corta una frase.
  * Devuelve el texto final, o null si no queda nada que publicar.
  */
@@ -191,7 +191,7 @@ const TOOL = {
       texto: {
         type: "string",
         description:
-          "El cuerpo de la publicación, SIN el cierre de la invitación al diagnóstico y SIN hashtags (se añaden aparte).",
+          "El cuerpo de la publicación, SIN el cierre de la invitación a escribir y SIN hashtags (se añaden aparte).",
       },
       hashtags: {
         type: "array",
@@ -272,7 +272,7 @@ ${String(anterior || "").trim()}
 
 1. Conserva el problema del cliente: qué pasaba, a quién le dolía y qué había detrás. Recorta lo accesorio, no eso.
 2. Conserva la frase inicial y la idea central: acorta este texto, no escribas otro.
-3. La invitación a la sesión de diagnóstico («${CIERRE}») se añade después, como siempre: no la escribas en el texto, pero que lo que quede lleve a ella.
+3. La invitación a escribir («${CIERRE}») se añade después, como siempre: no la escribas en el texto, pero que lo que quede lleve a ella.
 4. Sin enlaces, sin emojis y sin hashtags en el texto. Devuelve los mismos hashtags (como mucho ${MAX_HASHTAGS}) y la misma idea.
 
 Llama a la herramienta ${TOOL.name}.`;
