@@ -43,8 +43,13 @@
         {
           "buscar": "La sesión de diagnóstico con la que arrancamos esa conversación es gratuita.",
           "poner": "Esa conversación empieza por 30 minutos gratuitos para que nos cuentes qué te pasa."
+        },
+        {
+          "buscar": "merece la pena dedicar una hora a entender por qué antes de",
+          "poner": "merece la pena dedicar media hora a contárnoslo antes de"
         }
-      ]
+      ],
+      "metaDescription": "Qué incluye el discovery de producto digital, cómo hacerlo antes de desarrollar y qué errores encarecen tu producto. Cuéntanos tu caso."
     },
     {
       "slug": "what-is-digital-product-discovery",
@@ -52,6 +57,10 @@
         {
           "buscar": "The diagnostic session we use to start that conversation is free.",
           "poner": "That conversation starts with a free 30 minutes for you to tell us what's going on."
+        },
+        {
+          "buscar": "it's worth spending an hour understanding why before",
+          "poner": "it's worth spending half an hour telling us about it before"
         }
       ]
     },
@@ -232,6 +241,69 @@
         {
           "buscar": "we offer a free diagnostic session at Room 714.",
           "poner": "we offer you 30 minutes at Room 714 to tell us what's going on."
+        }
+      ]
+    },
+    {
+      "slug": "el-prototipo-que-miente-por-que-tus-tests-de-usabilidad-estan-contaminados",
+      "textos": [
+        {
+          "buscar": "Una conversación de una hora puede ahorrarte",
+          "poner": "Una conversación de 30 minutos puede ahorrarte"
+        }
+      ]
+    },
+    {
+      "slug": "dashboards-que-deciden-visualizacion-de-datos-ux",
+      "textos": [
+        {
+          "buscar": "podemos empezar con una conversación de una hora.",
+          "poner": "podemos empezar con 30 minutos para que nos cuentes qué te pasa."
+        }
+      ]
+    },
+    {
+      "slug": "dashboards-that-decide-data-visualization-ux",
+      "textos": [
+        {
+          "buscar": "we can start with a one-hour conversation.",
+          "poner": "we can start with 30 minutes for you to tell us what's going on."
+        }
+      ]
+    },
+    {
+      "slug": "rag-no-es-magia-como-elegir-arquitectura-de-recuperacion",
+      "textos": [
+        {
+          "buscar": "y necesitas un diagnóstico sin compromiso previo con ninguna tecnología,",
+          "poner": "y necesitas elegir sin compromiso previo con ninguna tecnología,"
+        }
+      ]
+    },
+    {
+      "slug": "rag-is-not-magic-how-to-choose-retrieval-architecture",
+      "textos": [
+        {
+          "buscar": "and need a diagnosis without prior commitment to any technology,",
+          "poner": "and need to choose without prior commitment to any technology,"
+        }
+      ]
+    },
+    {
+      "slug": "como-estructurar-el-business-case-de-un-producto-digital",
+      "textos": [
+        {
+          "buscar": "el primer paso suele ser un diagnóstico del problema desde fuera.",
+          "poner": "el primer paso suele ser mirar el problema desde fuera."
+        }
+      ]
+    },
+    {
+      "slug": "how-to-build-a-business-case-for-a-digital-product",
+      "textos": [
+        {
+          "buscar": "the first step is usually a diagnosis of the problem from outside.",
+          "poner": "the first step is usually to look at the problem from outside."
         }
       ]
     }
