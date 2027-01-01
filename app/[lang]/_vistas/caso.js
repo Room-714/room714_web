@@ -13,6 +13,7 @@ import {
 } from "@/app/lib/seo/schema";
 import { path, pathsOf } from "@/app/lib/routes.mjs";
 import { AIRE_TRAS_BOTON, CANAL } from "@/app/lib/layout";
+import { ENLACES_CASOS } from "@/app/data/enlacesCasos";
 
 // Plantilla única de las tres páginas de caso. Cada ruta la instancia con su
 // clave, así que la maqueta se mantiene en un solo sitio.
@@ -29,6 +30,30 @@ function Seccion({ titulo, children }) {
       </h2>
       {children}
     </section>
+  );
+}
+
+/**
+ * El texto con una de sus frases convertida en enlace, si la hay (las páginas
+ * de ENLACES_CASOS solo existen en castellano). Mismo aspecto que los enlaces
+ * de las páginas de situación, en negro porque aquí el fondo es claro.
+ */
+function ConEnlace({ texto, enlace, placement }) {
+  const i = enlace ? texto.indexOf(enlace.texto) : -1;
+  if (i < 0) return texto;
+  return (
+    <>
+      {texto.slice(0, i)}
+      <Link
+        href={path(enlace.clave, "es")}
+        data-track="cta_click"
+        data-track-placement={`${placement}_${enlace.clave}`}
+        className="text-black underline hover:text-red-500"
+      >
+        {enlace.texto}
+      </Link>
+      {texto.slice(i + enlace.texto.length)}
+    </>
   );
 }
 
@@ -58,6 +83,7 @@ export function caso(clave) {
     const dict = await getDictionary(lang);
     const t = dict.casos[clave];
     const labels = dict.casos.labels;
+    const enlaces = (lang === "es" && ENLACES_CASOS[clave]) || {};
     const rutas = pathsOf(clave);
     const pageUrl = `${SITE_URL}${rutas[lang]}`;
 
@@ -170,7 +196,7 @@ export function caso(clave) {
                       <strong className="font-bold text-black">
                         {paso.title}
                       </strong>{" "}
-                      {paso.body}
+                      <ConEnlace texto={paso.body} enlace={enlaces.hicimos?.[index]} placement={`caso_${clave}`} />
                     </p>
                   </div>
                 ))}
@@ -179,7 +205,7 @@ export function caso(clave) {
 
             <Seccion titulo={labels.donde}>
               <p className="font-body text-lg md:text-xl lg:text-2xl text-gray-800 leading-normal">
-                {t.donde}
+                <ConEnlace texto={t.donde} enlace={enlaces.donde} placement={`caso_${clave}`} />
               </p>
             </Seccion>
 
@@ -194,7 +220,7 @@ export function caso(clave) {
 
             <Seccion titulo={labels.llevamos}>
               <p className="font-body text-lg md:text-xl lg:text-2xl text-gray-800 leading-normal">
-                {t.llevamos}
+                <ConEnlace texto={t.llevamos} enlace={enlaces.llevamos} placement={`caso_${clave}`} />
               </p>
             </Seccion>
           </div>
