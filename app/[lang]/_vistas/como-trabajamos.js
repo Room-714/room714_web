@@ -7,13 +7,15 @@ import { ArrowRight, Phone } from "lucide-react";
 import Navbar from "@/app/components/Navbar";
 import PrimaryButton from "@/app/components/PrimaryButton";
 import RulesSlider from "@/app/components/RulesSlider";
+import VideoRoom714 from "@/app/components/VideoRoom714";
 import { getRules } from "@/app/data/Rules";
+import { VIDEO_ROOM714 } from "@/app/data/videoRoom714";
 import { SITE_URL, buildAlternates, langPaths } from "@/app/lib/seo/urls";
 import { socialMeta } from "@/app/lib/seo/social";
 import { path, pathsOf } from "@/app/lib/routes.mjs";
 import { LINKEDIN_FOUNDER, withUtm } from "@/app/lib/links";
 import { AIRE_TRAS_BOTON, CANAL, FILETE, TARJETA } from "@/app/lib/layout";
-import { faqSchema, jsonLdGraph, serviceSchema } from "@/app/lib/seo/schema";
+import { faqSchema, jsonLdGraph, serviceSchema, videoSchema } from "@/app/lib/seo/schema";
 import { CLUSTERS, pillarHref } from "@/app/lib/seo/clusters";
 
 export async function generateMetadata({ params }) {
@@ -68,6 +70,8 @@ export default async function ComoTrabajamosPage({ params }) {
       },
     },
     faqSchema({ url, items: t.faq.items }),
+    // El vídeo solo está en la versión en castellano.
+    lang === "es" && videoSchema({ url, video: VIDEO_ROOM714 }),
   );
 
   return (
@@ -88,10 +92,8 @@ export default async function ComoTrabajamosPage({ params }) {
             señalaba a nada en ninguna anchura. El gesto lo dan ahora las dos
             alineaciones, titular a la izquierda y entradilla a la derecha. */}
         <section className={`w-full ${CANAL} py-16 bg-white flex flex-col`}>
-          {/* Una frase por línea. La primera es el titular; la segunda va en
-              la letra manuscrita roja, como el "…y así de bien solemos
-              terminar" de Casos. Sigue dentro del h1 a propósito: "estudio de
-              producto digital" es la búsqueda de esta página. */}
+          {/* En castellano el titular es una sola frase. En inglés son dos:
+              la segunda va en la letra manuscrita roja, dentro del h1. */}
           <h1 className="font-body font-extrabold text-3xl md:text-5xl lg:text-7xl leading-tight text-black text-left mb-8">
             {t.hero.title
               .split(". ")
@@ -296,6 +298,12 @@ export default async function ComoTrabajamosPage({ params }) {
                     height={30}
                   />
                 </a>
+                {/* El vídeo de presentación: el único sitio de la web donde va */}
+                {lang === "es" && (
+                  <div className="mt-8 max-w-[820px]">
+                    <VideoRoom714 />
+                  </div>
+                )}
               </div>
             </div>
           </div>
@@ -326,7 +334,7 @@ export default async function ComoTrabajamosPage({ params }) {
           <RulesSlider rules={rules} />
         </section>
 
-        {/* Preguntas frecuentes y lo que no hacemos. En blanco y redondeada arriba, como la roja:
+        {/* Preguntas frecuentes (y, en inglés, lo que no hacemos). En blanco y redondeada arriba, como la roja:
             las dos son tarjetas apiladas. Cierra la página, así que el botón
             va dentro y ya no hace falta una sección aparte para él. */}
         <section
@@ -351,24 +359,28 @@ export default async function ComoTrabajamosPage({ params }) {
               ))}
             </div>
 
-            <h2 className="font-title font-black text-2xl md:text-4xl lg:text-5xl text-black mb-10 leading-tight">
-              {t.noHacemos.title}
-            </h2>
-            <ul className="flex flex-col gap-5 mb-12">
-              {t.noHacemos.items.map((item) => (
-                <li key={item} className="flex gap-4">
-                  <span
-                    className="font-hand text-red-500 text-2xl md:text-3xl shrink-0"
-                    aria-hidden="true"
-                  >
-                    ·
-                  </span>
-                  <p className="font-body text-xl md:text-2xl lg:text-3xl text-gray-700 leading-normal">
-                    {item}
-                  </p>
-                </li>
-              ))}
-            </ul>
+            {t.noHacemos && (
+              <>
+                <h2 className="font-title font-black text-2xl md:text-4xl lg:text-5xl text-black mb-10 leading-tight">
+                  {t.noHacemos.title}
+                </h2>
+                <ul className="flex flex-col gap-5 mb-12">
+                  {t.noHacemos.items.map((item) => (
+                    <li key={item} className="flex gap-4">
+                      <span
+                        className="font-hand text-red-500 text-2xl md:text-3xl shrink-0"
+                        aria-hidden="true"
+                      >
+                        ·
+                      </span>
+                      <p className="font-body text-xl md:text-2xl lg:text-3xl text-gray-700 leading-normal">
+                        {item}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
             <div className={`flex justify-center ${AIRE_TRAS_BOTON}`}>
               <PrimaryButton
                 text={t.cta}

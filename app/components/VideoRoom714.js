@@ -47,7 +47,7 @@ export default function VideoRoom714() {
             alt=""
             fill
             loading="lazy"
-            sizes="(min-width: 1024px) 896px, 100vw"
+            sizes="(min-width: 1024px) 820px, 100vw"
             className="object-cover"
           />
           <span className="absolute inset-0 flex items-center justify-center" aria-hidden="true">

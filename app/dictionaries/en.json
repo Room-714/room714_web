@@ -249,7 +249,7 @@
       "noHacemos": "Campaigns, branding or “visual redesigns” with no metric behind them. If what you need is a coat of paint, others do it cheaper.",
       "cierre": {
         "title": "Start with 30 minutes",
-        "body": "Tell us which flow is losing customers. We reply within 24 working hours and leave the session with a hypothesis of where the problem is and what we would do first."
+        "body": "Tell us which flow is losing customers. We reply within 24 working hours and set a time."
       }
     },
     "productoEquipo": {
@@ -305,7 +305,7 @@
       "convivido": ".NET and Java monoliths, Angular and React front-ends, MariaDB, SQL Server, Azure and AWS, CRMs such as Zoho and Salesforce, ERPs such as Sage, contact centre platforms such as Five9, SIEM/SOAR in security environments.",
       "cierre": {
         "title": "Start with 30 minutes",
-        "body": "Tell us which tool is slowing your team down. We leave with a hypothesis of where to start without stopping the operation."
+        "body": "Tell us which tool is slowing your team down. We reply within 24 working hours and set a time."
       }
     },
     "iaProducto": {
@@ -366,7 +366,7 @@
       "noHacemos": "We don't sell a model or a platform. If your problem can be solved without AI, we will tell you; it will be cheaper.",
       "cierre": {
         "title": "Start with 30 minutes",
-        "body": "Bring the pilot. We leave the session knowing what it needs in order to become a product."
+        "body": "Tell us what's going on with your pilot. We reply within 24 working hours and set a time."
       }
     },
     "empezarDeCero": {
@@ -415,7 +415,7 @@
       "otros": "a premium security app with Zero-Trust architecture for high-net-worth profiles.",
       "cierre": {
         "title": "Start with 30 minutes",
-        "body": "Bring the idea. You will leave knowing what would need validating first and what it would cost to reach production."
+        "body": "Tell us about the idea. We reply within 24 working hours and set a time."
       }
     },
     "labels": {
@@ -493,7 +493,7 @@
     "cierre": {
       "title": "Tired of talking about metrics?",
       "subtitle": "Let's go build them.",
-      "description": "A 30-minute diagnostic session. You write to us, we reply within 24 working hours and set a time. We tell you what we would do, in what order and what it would cost. If we are not the right team, we tell you that too."
+      "description": "30 minutes for you to tell us what's going on. You write to us, we reply within 24 working hours and set a time. If we are not the right team, we tell you that too."
     },
     "seo": {
       "title": "Digital product company in Madrid | Room 714",
@@ -537,21 +537,21 @@
     },
     "hero": {
       "title": "What is bugging you?",
-      "subtitle": "In 30 minutes I give you a diagnosis",
-      "description": "A free diagnostic session. It is not a sales meeting: it is the first half hour of work. You write to us, we reply within 24 working hours and set a time."
+      "subtitle": "In 30 minutes you tell me what's going on",
+      "description": "A free half hour for you to tell us what's going on. It is not a sales meeting. You write to us, we reply within 24 working hours and set a time."
     },
     "sesion": {
       "title": "What happens in the session",
       "items": [
         "You tell us what product you have, what isn't performing and what you have tried.",
         "We ask the uncomfortable questions about product, technology and business.",
-        "We tell you what we think is going on, what we would do first and what investment range it would take.",
+        "We tell you whether we can help.",
         "If we are not the right team for your case, we say so and, if we can, we tell you who is."
       ]
     },
     "llevas": {
       "title": "What you take away",
-      "body": "An email within 48 hours with the diagnostic hypothesis, the first steps we recommend and a rough estimate. It's yours, whether you do it with us or not."
+      "body": "Knowing whether we are the right team and what the next step would be, whether you do it with us or not."
     },
     "paraQuien": {
       "title": "Who it's for",
@@ -579,8 +579,8 @@
       "enlace": "Answer 4 questions →"
     },
     "seo": {
-      "title": "Free diagnostic session | Room 714",
-      "description": "30 minutes to find out what's wrong with your digital product and what we would do first. Free. Write to us and we reply within 24 working hours."
+      "title": "Tell us about your case | Room 714",
+      "description": "30 minutes for you to tell us what's going on with your digital product. Free. Write to us and we reply within 24 working hours."
     }
   },
   "about": {
@@ -721,7 +721,7 @@
       "items": [
         {
           "q": "How much does a digital product project cost?",
-          "a": "It depends on where you are and what needs solving: validating an idea doesn't cost the same as redesigning sign-up for a product with thousands of customers or modernising the system your team uses. We don't work with hourly rates or fixed packages. In the diagnostic session we give you a rough investment range and, if we carry on, a prioritised plan with an estimate per phase, so you decide with the cost in front of you."
+          "a": "It depends on where you are and what needs solving: validating an idea doesn't cost the same as redesigning sign-up for a product with thousands of customers or modernising the system your team uses. We don't work with hourly rates or fixed packages. Once we know your case we give you a rough investment range and, if we carry on, a prioritised plan with an estimate per phase, so you decide with the cost in front of you."
         },
         {
           "q": "How long does a digital product project take?",
@@ -732,12 +732,12 @@
           "a": "Yes. We are based in Madrid and work remotely with the client's team, using the tools they already use. What matters is not where we are, but that product, design and technology decisions are made together and with the people who know the business."
         },
         {
-          "q": "What is the diagnostic session?",
-          "a": "A free half hour to understand what is going on with your digital product. It is not a sales meeting: it is the first half hour of work. You tell us what product you have, what isn't performing and what you have tried; we ask the uncomfortable questions about product, technology and business, and tell you what we think is going on and what we would do first. If we are not the right team for your case, we say so."
+          "q": "What is the first conversation like?",
+          "a": "A free half hour for you to tell us what's going on. It is not a sales meeting. You tell us what product you have, what isn't performing and what you have tried, and we ask the questions we need to understand it. If we are not the right team for your case, we say so."
         },
         {
-          "q": "How do I book the diagnostic session?",
-          "a": "From the \"Let's talk\" page: three questions about what the product is, what isn't working and how to reach you. A person replies, not a form, within 24 working hours, and we set a time. You take away a preliminary diagnosis, the first steps we recommend and a rough estimate, whether you work with us or not."
+          "q": "How do I tell you about my case?",
+          "a": "From the \"Let's talk\" page: three questions about what the product is, what isn't working and how to reach you. A person replies, not a form, within 24 working hours, and we set a time."
         }
       ]
     },

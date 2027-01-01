@@ -255,7 +255,7 @@
       "noHacemos": "Campañas, branding ni «rediseños visuales» sin métrica detrás. Si lo que necesitas es una capa de pintura, hay quien lo hace más barato.",
       "cierre": {
         "title": "Empieza por 30 minutos",
-        "body": "Cuéntanos qué flujo pierde clientes. Te respondemos en 24 h laborables y salimos de la sesión con una hipótesis de dónde está el problema y qué haríamos primero."
+        "body": "Cuéntanos qué flujo pierde clientes. Te respondemos en 24 h laborables y fijamos la hora."
       }
     },
     "productoEquipo": {
@@ -325,7 +325,7 @@
       "convivido": "Monolitos .NET y Java, frontales Angular y React, MariaDB, SQL Server, Azure y AWS, CRMs como Zoho y Salesforce, ERPs como Sage, plataformas de contact center como Five9, SIEM/SOAR en entornos de seguridad.",
       "cierre": {
         "title": "Empieza por 30 minutos",
-        "body": "Cuéntanos qué herramienta frena a tu equipo. Salimos con una hipótesis de por dónde empezar sin parar la operación."
+        "body": "Cuéntanos qué herramienta frena a tu equipo. Te respondemos en 24 h laborables y fijamos la hora."
       }
     },
     "iaProducto": {
@@ -392,7 +392,7 @@
       },
       "cierre": {
         "title": "Empieza por 30 minutos",
-        "body": "Trae el piloto. Salimos de la sesión sabiendo qué le falta para ser producto."
+        "body": "Cuéntanos qué pasa con tu piloto. Te respondemos en 24 h laborables y fijamos la hora."
       }
     },
     "empezarDeCero": {
@@ -441,7 +441,7 @@
       "otros": "app de seguridad premium con arquitectura Zero-Trust para perfiles de alto patrimonio.",
       "cierre": {
         "title": "Empieza por 30 minutos",
-        "body": "Trae la idea. Saldrás sabiendo qué habría que validar primero y cuánto costaría llegar a producción."
+        "body": "Cuéntanos la idea. Te respondemos en 24 h laborables y fijamos la hora."
       }
     },
     "labels": {
@@ -457,7 +457,7 @@
   "home": {
     "hero": {
       "title": "¿Tu producto digital te da resultados o te da trabajo?",
-      "description": "Mejoramos el producto que usan tus clientes y el que usa tu equipo. Y si no lo tienes lo creamos. Experiencia de usuario, tecnología y negocio en el mismo proyecto con foco en lo que importa."
+      "description": "Somos un estudio de producto digital. Mejoramos el producto que usan tus clientes y el que usa tu equipo. Y si no lo tienes lo creamos. Experiencia de usuario, tecnología y negocio en el mismo proyecto con foco en lo que importa."
     },
     "buttons": {
       "tell_us": "Cuéntanos tu caso",
@@ -519,7 +519,7 @@
     "cierre": {
       "title": "¿Cansado de hablar de métricas?",
       "subtitle": "Vamos a construirlas.",
-      "description": "Sesión de diagnóstico de 30 minutos. Nos escribes, te respondemos en 24 h laborables y fijamos hora. Te decimos qué haríamos, en qué orden y qué costaría. Si no somos los adecuados, también te lo decimos."
+      "description": "30 minutos para que nos cuentes qué te pasa. Nos escribes, te respondemos en 24 h laborables y fijamos hora. Si no somos los adecuados, también te lo decimos."
     },
     "seo": {
       "title": "Empresa de producto digital en Madrid | Room 714",
@@ -563,21 +563,21 @@
     },
     "hero": {
       "title": "¿Qué te pica?",
-      "subtitle": "En 30 minutos te hago un diagnóstico",
-      "description": "Una sesión de diagnóstico gratuita. No es una reunión comercial: es la primera media hora de trabajo. Nos escribes, te respondemos en 24 horas laborables y fijamos la hora."
+      "subtitle": "En 30 minutos me cuentas qué te pasa",
+      "description": "Media hora gratuita para que nos cuentes qué te pasa. No es una reunión comercial. Nos escribes, te respondemos en 24 horas laborables y fijamos la hora."
     },
     "sesion": {
       "title": "Qué pasa en la sesión",
       "items": [
         "Nos cuentas qué producto tienes, qué no rinde y qué has intentado.",
         "Hacemos las preguntas incómodas sobre producto, tecnología y negocio.",
-        "Te decimos qué creemos que pasa, qué haríamos primero y qué rango de inversión tendría.",
+        "Te decimos si podemos ayudarte.",
         "Si no somos los adecuados para tu caso, te lo decimos y, si podemos, te decimos quién sí."
       ]
     },
     "llevas": {
       "title": "Qué te llevas",
-      "body": "Un diagnóstico preliminar, los primeros pasos que recomendamos y una estimación orientativa de tiempos y pasta. Es tuyo, lo hagas con nosotros o no."
+      "body": "Saber si somos el equipo adecuado y cuál sería el siguiente paso, lo hagas con nosotros o no."
     },
     "paraQuien": {
       "title": "Para quién es",
@@ -605,8 +605,8 @@
       "enlace": "Responde 4 preguntas →"
     },
     "seo": {
-      "title": "Sesión de diagnóstico gratuita | Room 714",
-      "description": "30 minutos para saber qué le pasa a tu producto digital y qué haríamos primero. Gratuita. Escríbenos y te respondemos en 24 h laborables."
+      "title": "Cuéntanos tu caso | Room 714",
+      "description": "30 minutos para que nos cuentes qué le pasa a tu producto digital. Gratis. Escríbenos y te respondemos en 24 h laborables."
     }
   },
   "about": {
@@ -639,7 +639,7 @@
       }
     },
     "hero": {
-      "title": "No somos una agencia al uso ni una consultora. Somos un estudio de producto digital",
+      "title": "Somos un estudio de producto digital",
       "description": "Somos un equipo de ingenieros especialistas en producto digital: en su diseño, en su usabilidad y en su arquitectura, con la experiencia de cliente como medida. Nos centramos en lo que puede cambiar tu cuenta de resultados."
     },
     "metodo": {
@@ -669,15 +669,6 @@
       "cargo": "Fundador y CEO",
       "bio": "Ingeniero de Telecomunicación por la Politécnica de Madrid con más de treinta años de experiencia en producto B2B. Desde sus inicios en Ericsson como programador se ha desarrollado en product management y desarrollo de negocio, primero en Telefónica y luego como profesional independiente creando Room 714 en el año 2016. En paralelo fundó The Wise Seeker, un SaaS de gestión del talento, ejerciendo como COO hasta 2024. Ha trabajado como consultor senior de transformación digital para empresas como LaLiga, Ingenico, GMV, Cobas Asset Management, Sercide, Zelenza, Teldat, MasOrange o Señalizaciones Villar.",
       "cita": "Conmigo la promesa de la transformación digital deja de ser un Power Point para convertirse en un hecho"
-    },
-    "noHacemos": {
-      "title": "Lo que no hacemos",
-      "items": [
-        "Branding, campañas ni contenidos de marketing.",
-        "Body-shopping: no alquilamos personas por horas para que las dirija otro.",
-        "Vender un modelo, una plataforma o una nube. Elegimos la que aplica a tu caso.",
-        "Decir que sí a todo. Si el problema no es de producto, te lo diremos en la primera sesión."
-      ]
     },
     "fases": {
       "title": "Diseño y desarrollo de producto digital",
@@ -747,7 +738,7 @@
       "items": [
         {
           "q": "¿Cuánto cuesta un proyecto de producto digital?",
-          "a": "Depende de dónde estés y de qué haya que resolver: no cuesta lo mismo validar una idea que rediseñar el alta de un producto con miles de clientes o modernizar el sistema que usa tu equipo. No trabajamos con tarifas por horas ni con paquetes cerrados. En la sesión de diagnóstico te damos un rango de inversión orientativo y, si seguimos, un plan priorizado con estimación por fases, para que decidas con el coste delante."
+          "a": "Depende de dónde estés y de qué haya que resolver: no cuesta lo mismo validar una idea que rediseñar el alta de un producto con miles de clientes o modernizar el sistema que usa tu equipo. No trabajamos con tarifas por horas ni con paquetes cerrados. Cuando conocemos tu caso te damos un rango de inversión orientativo y, si seguimos, un plan priorizado con estimación por fases, para que decidas con el coste delante."
         },
         {
           "q": "¿Cuánto dura un proyecto de producto digital?",
@@ -758,12 +749,12 @@
           "a": "Sí. Tenemos base en Madrid y trabajamos en remoto con el equipo del cliente, con las herramientas que ya use. Lo que importa no es dónde estemos, sino que las decisiones de producto, diseño y tecnología se tomen juntas y con las personas que conocen el negocio."
         },
         {
-          "q": "¿Qué es la sesión de diagnóstico?",
-          "a": "Media hora gratuita para entender qué le pasa a tu producto digital. No es una reunión comercial: es la primera media hora de trabajo. Nos cuentas qué producto tienes, qué no rinde y qué has intentado; hacemos las preguntas incómodas sobre producto, tecnología y negocio, y te decimos qué creemos que pasa y qué haríamos primero. Si no somos el equipo adecuado para tu caso, te lo decimos."
+          "q": "¿Cómo es la primera conversación?",
+          "a": "Media hora gratuita para que nos cuentes qué te pasa. No es una reunión comercial. Nos cuentas qué producto tienes, qué no rinde y qué has intentado, y te hacemos las preguntas que necesitamos para entenderlo. Si no somos el equipo adecuado para tu caso, te lo decimos."
         },
         {
-          "q": "¿Cómo pido la sesión de diagnóstico?",
-          "a": "Desde la página «Hablemos»: tres preguntas sobre qué producto es, qué no está funcionando y cómo contactarte. Te responde una persona, no un formulario, en 24 horas laborables, y fijamos la hora. Te llevas un diagnóstico preliminar, los primeros pasos que recomendamos y una estimación orientativa, lo hagas con nosotros o no."
+          "q": "¿Cómo os cuento mi caso?",
+          "a": "Desde la página «Hablemos»: tres preguntas sobre qué producto es, qué no está funcionando y cómo contactarte. Te responde una persona, no un formulario, en 24 horas laborables, y fijamos la hora."
         }
       ]
     },

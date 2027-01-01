@@ -1,4 +1,5 @@
 import "@/app/globals.css";
+import { Fragment } from "react";
 import Link from "next/link";
 import Script from "next/script";
 import Image from "next/image";
@@ -12,6 +13,7 @@ import {
 import { GoogleTagManager } from "@next/third-parties/google";
 import CookieBanner from "@/app/components/CookieBanner";
 import ConfigurarCookies from "@/app/components/ConfigurarCookies";
+import { ENLACES_PIE } from "@/app/data/enlacesServicios";
 import BreadcrumbSchema from "@/app/components/BreadcrumbSchema";
 import { SITE_URL } from "@/app/lib/seo/urls";
 import { socialMeta } from "@/app/lib/seo/social";
@@ -255,6 +257,25 @@ export default async function RootLayout({ children, params }) {
                 </div>
               </div>
             </div>
+
+            {/* PÁGINAS DE SERVICIO: solo existen en castellano. Misma fila que
+                la de abajo; mb-3 es la separación que esa fila usa entre
+                líneas (gap-y-3). */}
+            {lang === "es" && (
+              <div className="flex flex-wrap justify-center items-center gap-x-3 gap-y-3 md:gap-x-6 px-6 text-white text-sm sm:text-base md:text-xl lg:text-2xl font-light mb-3">
+                {ENLACES_PIE.map(({ clave, texto }, i) => (
+                  <Fragment key={clave}>
+                    {i > 0 && <span className="w-px h-5 bg-white" aria-hidden="true" />}
+                    <Link
+                      href={path(clave, "es")}
+                      className="hover:text-red-500 transition-colors duration-300"
+                    >
+                      {texto}
+                    </Link>
+                  </Fragment>
+                ))}
+              </div>
+            )}
 
             {/* LINKS PRIVACY, COOKIES AND TERMS */}
             {/* Diagnóstico y Empleo bajan aquí desde el menú: conservan su
