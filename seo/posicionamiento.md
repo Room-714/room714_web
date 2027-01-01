@@ -13,7 +13,7 @@ Fuente de verdad para todo lo que Google lee de room714.com y para todo lo que s
 **Room 714 es una empresa especialista en producto digital —ideación, diseño y desarrollo de software— con un foco especial en la experiencia de cliente.** Hacemos tanto el producto que usan los clientes de la empresa como el que usa su equipo interno.
 
 - **Comprador:** CEO/DG de pyme con producto digital, CTO, directores de producto o digital, y startups/scale-ups. Sobre todo, **dueños de un producto existente que no rinde**.
-- **Conversión:** sesión de diagnóstico gratuita — `/es/hablemos` · `/en/lets-talk`.
+- **Conversión:** 30 minutos para que el cliente cuente qué le pasa (sin prometer diagnóstico, revisión, plan ni precio) — `/es/hablemos` · `/en/lets-talk`.
 - **Modalidad:** base en Madrid; trabajamos en remoto con el equipo del cliente.
 - **Idiomas:** ES y EN, con la misma estrategia (cada búsqueda EN es la equivalente de la ES).
 - **Clientes y casos:** siempre anónimos. Nunca un nombre de cliente, ni en páginas ni en posts.
@@ -195,7 +195,7 @@ Páginas que solo existen en castellano (`SOLO_ES` en `app/lib/routes.mjs`), des
 | Caso: IA en e-commerce · ES<br>`/es/casos/ia-ecommerce-sin-tocar-la-tienda` | Caso: IA sobre un e-commerce sin tocar el e-commerce · Room 714 (63)<br><br>Plataforma autónoma de IA para un comercio online de alimentación: catálogo enriquecido, sustitutos ante roturas de stock, recompra inteligente y nutricionista virtual, sin cambiar nada en la tienda del cliente. Caso real anonimizado. (234) | **Caso: IA sobre un e-commerce sin tocar la tienda \| Room 714** (59)<br><br>IA para un e-commerce de alimentación: catálogo enriquecido, sustitutos ante roturas de stock y recompra, sin tocar la tienda. Caso anonimizado. (144) |
 | Caso: IA en e-commerce · EN<br>`/en/cases/ai-ecommerce-without-touching-the-store` | Case: AI on top of an e-commerce without touching it · Room 714 (63)<br><br>A standalone AI platform for an online grocery: enriched catalogue, substitutes for stock-outs, intelligent repeat purchase and a virtual nutritionist, without changing anything in the client's store. Real anonymised case. (222) | **Case: AI on an e-commerce without touching it \| Room 714** (56)<br><br>AI for an online grocery: enriched catalogue, substitutes for stock-outs and repeat purchase, without touching the store. Real anonymised case. (143) |
 
-**Fuera de la tabla, sin cambios:** Hablemos / Let's talk (página de conversión; su title actual ya describe la oferta, "Sesión de diagnóstico gratuita") y el índice del blog.
+**Fuera de la tabla, sin cambios:** Hablemos / Let's talk (página de conversión; desde enero de 2027 su title es "Cuéntanos tu caso") y el índice del blog.
 
 ## 6. Pendiente para más adelante (no hacer ahora)
 

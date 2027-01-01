@@ -98,7 +98,7 @@ export const AUTOMATIZACION_IA = {
           "Informes que se preparan solos a partir de tus datos, explicados en lenguaje natural.",
       },
     ],
-    nota: "Son ejemplos orientativos: el proceso que automatizamos sale de la revisión.",
+    nota: "Son ejemplos orientativos: el proceso que automatizamos depende de tu empresa.",
   },
 
   comoTrabajamos: {
@@ -187,7 +187,7 @@ export const AUTOMATIZACION_IA = {
     items: [
       {
         q: "¿Qué procesos se pueden automatizar con IA?",
-        a: "Los que se repiten, siguen unas reglas reconocibles y hoy consumen horas de tu equipo: atención a clientes, documentos y facturas, pedidos y presupuestos, onboarding o reporting. En la revisión vemos cuáles compensan en tu empresa.",
+        a: "Los que se repiten, siguen unas reglas reconocibles y hoy consumen horas de tu equipo: atención a clientes, documentos y facturas, pedidos y presupuestos, onboarding o reporting. Cuáles compensan en tu empresa lo vemos cuando conocemos tus procesos.",
       },
       {
         q: "¿En qué se diferencia un agente de IA de la automatización clásica (RPA, Make, Zapier)?",
@@ -199,11 +199,11 @@ export const AUTOMATIZACION_IA = {
       },
       {
         q: "¿Cuánto cuesta automatizar un proceso con IA?",
-        a: "No hay inversión inicial: es una cuota mensual adaptada a tu caso, con el mantenimiento y la evolución incluidos. La concretamos después de la revisión de procesos.",
+        a: "No hay inversión inicial: es una cuota mensual adaptada a tu caso, con el mantenimiento y la evolución incluidos. La concretamos cuando conocemos tus procesos.",
       },
       {
         q: "¿Cuánto se tarda en automatizar un proceso con IA?",
-        a: "Depende del proceso, y no damos plazos antes de la revisión. Empezamos por un solo proceso, lo ponemos en producción por entregas y seguimos con el siguiente.",
+        a: "Depende del proceso, y no damos plazos sin conocerlo antes. Empezamos por un solo proceso, lo ponemos en producción por entregas y seguimos con el siguiente.",
       },
     ],
   },

@@ -73,8 +73,8 @@ export const ERP_CRM = {
     // «hasta» y con la nota debajo.
     mensaje:
       "Con Room 714 podrías ahorrar hasta un 80 % de este coste (unos {ahorro} en {anios}), sin renunciar a nada de lo que usas hoy e incluso mejorándolo: un entorno hecho a la medida de tus procesos, con agentes de IA que trabajan para tu equipo. Y no te dejamos dependiendo de nosotros: formamos a tu equipo para que gane autonomía y pueda hacer evolucionar el nuevo entorno.",
-    nota: "Cálculo orientativo con precios de lista públicos y supuestos medios. El ahorro real depende de tus procesos y se concreta en la revisión.",
-    cta: "Quiero mi revisión gratuita",
+    nota: "Cálculo orientativo con precios de lista públicos y supuestos medios. El ahorro real depende de tus procesos y se concreta cuando conocemos tu caso.",
+    cta: "Cuéntanos tu caso",
     supuestos: {
       titulo: "Ver supuestos",
       texto:
@@ -132,7 +132,7 @@ export const ERP_CRM = {
     items: [
       {
         q: "¿Cuánto cuesta un ERP o un CRM a medida?",
-        a: "Una cuota mensual adaptada a tu caso, sin inversión inicial. La concretamos después de la revisión de procesos, cuando sabemos qué hay que construir.",
+        a: "Una cuota mensual adaptada a tu caso, sin inversión inicial. La concretamos cuando conocemos tus procesos y sabemos qué hay que construir.",
       },
       {
         q: "¿Y el mantenimiento y la evolución?",

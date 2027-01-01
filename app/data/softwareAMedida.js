@@ -160,11 +160,11 @@ export const SOFTWARE_A_MEDIDA = {
     items: [
       {
         q: "¿Cuánto cuesta el software a medida?",
-        a: "No hay inversión inicial: es una cuota mensual adaptada a tu caso, con el mantenimiento y la evolución incluidos. La concretamos después de la revisión de procesos, cuando sabemos qué hay que construir.",
+        a: "No hay inversión inicial: es una cuota mensual adaptada a tu caso, con el mantenimiento y la evolución incluidos. La concretamos cuando conocemos tus procesos y sabemos qué hay que construir.",
       },
       {
         q: "¿Cuánto tarda un desarrollo de software a medida?",
-        a: "Depende del alcance, y no damos plazos antes de la revisión. Construimos por entregas: lo primero que sale a producción es el proceso que más compensa, y el resto llega proceso a proceso.",
+        a: "Depende del alcance, y no damos plazos sin conocer antes tus procesos. Construimos por entregas: lo primero que sale a producción es el proceso que más compensa, y el resto llega proceso a proceso.",
       },
       {
         q: "¿Software a medida o SaaS?",

@@ -471,7 +471,7 @@
       "closing": "The person you talk to is the person who does the work. No sales layer in between.",
       "num_1": {
         "title": "Diagnosis",
-        "description": "Product, technology and business on the table. You leave with a prioritised plan even if you don't continue with us."
+        "description": "Product, technology and business on the table. It is the first phase of the project and ends with a prioritised plan."
       },
       "num_2": {
         "title": "Design and architecture",
@@ -985,7 +985,7 @@
     "rights_text": "You can exercise your rights of access, rectification, deletion, and objection by sending an email to hello@room714.com.",
     "cv_title": "Job applications and CVs",
     "forms_title": "Contact forms",
-    "forms_text": "When you write to us from «Let's talk» or request a review from our service pages, we store the data you give us (name, company, email, message, number of employees and, depending on the form, the tool or process you tell us about and the calculator result, if you used it), together with the campaign that brought you to the website, if any (utm and gclid parameters). We use them to reply to you and manage a potential commercial relationship. If you answered the AI questionnaire that was published on our website until December 2026, we also keep your answers, for the same purpose and for the same period. We do not share them with third parties: only the providers that host the website, the database and our email sending have access to them. We keep them for a maximum of two years from your last message; after that they are deleted automatically. If we end up working together, the data from that relationship is governed by what we agree and by the periods required by law. You can ask us to delete them earlier by writing to hello@room714.com.",
+    "forms_text": "When you write to us from «Let's talk» or from our service pages, we store the data you give us (name, company, email, message, number of employees and, depending on the form, the tool or process you tell us about and the calculator result, if you used it), together with the campaign that brought you to the website, if any (utm and gclid parameters). We use them to reply to you and manage a potential commercial relationship. If you answered the AI questionnaire that was published on our website until December 2026, we also keep your answers, for the same purpose and for the same period. We do not share them with third parties: only the providers that host the website, the database and our email sending have access to them. We keep them for a maximum of two years from your last message; after that they are deleted automatically. If we end up working together, the data from that relationship is governed by what we agree and by the periods required by law. You can ask us to delete them earlier by writing to hello@room714.com.",
     "cv_text": "If you send us your CV through our Careers page, we retain the data it contains (including the PDF itself) for a maximum of 1 month for the sole purpose of evaluating you for current or future selection processes. After that period, the CV and all associated data are automatically deleted. You can request early deletion by writing to rrhh@room714.com.",
     "last_update": {
       "text": "Last updated",

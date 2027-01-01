@@ -148,3 +148,15 @@ describe("NDA: casos anónimos y sin cifras", () => {
     }
   });
 });
+
+describe("el primer contacto no promete revisión ni diagnóstico", () => {
+  // Los pasos «Revisión de procesos» sí se quedan: son trabajo del proyecto.
+  const PROMESAS = /\b(la|tu|mi|una) revisión|revisión gratuita|diagnóstico|45 min/i;
+  it.each([
+    ["software a medida", SOFTWARE_A_MEDIDA],
+    ["automatización con IA", AUTOMATIZACION_IA],
+    ["ERP y CRM", ERP_CRM],
+  ])("%s", (_, datos) => {
+    expect(JSON.stringify(datos)).not.toMatch(PROMESAS);
+  });
+});
