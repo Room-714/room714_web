@@ -230,7 +230,7 @@ export default async function RootLayout({ children, params }) {
                       target="_blank"
                       rel="noopener noreferrer"
                       data-track-placement="footer"
-                      className="p-2 bg-white rounded-full hover:opacity-70 transition-opacity"
+                      className="shrink-0 p-2 bg-white rounded-full hover:opacity-70 transition-opacity"
                     >
                       <Image
                         src="/linkedin.svg"
@@ -251,7 +251,7 @@ export default async function RootLayout({ children, params }) {
                       rel="noopener noreferrer"
                       aria-label={dict.footer.instagram_label}
                       data-track-placement="footer"
-                      className="p-2 bg-white rounded-full hover:opacity-70 transition-opacity"
+                      className="shrink-0 p-2 bg-white rounded-full hover:opacity-70 transition-opacity"
                     >
                       <svg
                         width="30"
@@ -273,7 +273,7 @@ export default async function RootLayout({ children, params }) {
                     {/* Blog */}
                     <Link
                       href={path("blog", lang)}
-                      className="p-2 bg-white rounded-full hover:opacity-70 transition-opacity"
+                      className="shrink-0 p-2 bg-white rounded-full hover:opacity-70 transition-opacity"
                     >
                       <Image
                         src="/blog.svg"
