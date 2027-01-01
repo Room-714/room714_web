@@ -8,7 +8,6 @@ import { Phone } from "lucide-react";
 import ServiceCard from "@/app/components/ServiceCard";
 import PrimaryButton from "@/app/components/PrimaryButton";
 import Navbar from "@/app/components/Navbar";
-import BloqueVideo from "@/app/components/BloqueVideo";
 import BlogCard from "@/app/components/BlogCard";
 import { getSituacionesData } from "@/app/data/Situaciones";
 import { getAllPosts, ordenarPorSlugs } from "@/app/lib/blog";
@@ -144,14 +143,6 @@ export default async function Home({ params }) {
           className="h-auto w-24 md:w-32 lg:w-40 animate-bounce"
         />
       </section>
-
-      {/* El vídeo de presentación, solo en castellano. El aire de abajo cuenta
-          con los 40 px que se come el -mt-10 de la sección siguiente. */}
-      {lang === "es" && (
-        <section className={`w-full bg-white ${CANAL} pt-4 pb-28 lg:pb-32`}>
-          <BloqueVideo claro claseTitulo={`font-title font-bold ${TITULAR}`} />
-        </section>
-      )}
 
       {/* ¿Cuál es tu caso? Sustituye al bloque de cinco servicios con la misma
           tarjeta numerada; ahora las cuatro llevan a su página.

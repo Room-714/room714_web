@@ -11,7 +11,6 @@ import {
 } from "next/font/google";
 import { GoogleTagManager } from "@next/third-parties/google";
 import CookieBanner from "@/app/components/CookieBanner";
-import FondoVideo from "@/app/components/FondoVideo";
 import ConfigurarCookies from "@/app/components/ConfigurarCookies";
 import BreadcrumbSchema from "@/app/components/BreadcrumbSchema";
 import { SITE_URL } from "@/app/lib/seo/urls";
@@ -162,7 +161,16 @@ export default async function RootLayout({ children, params }) {
       >
         {/* CAPA 1: EL VÍDEO (FIJO AL FONDO DE TODO) */}
         <div className="fixed inset-0 w-full h-full -z-10">
-          <FondoVideo />
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            className="w-full h-full object-cover"
+          >
+            {/* Verifica que esta ruta sea exacta en tu carpeta public */}
+            <source src="/videos/background.mp4" type="video/mp4" />
+          </video>
           {/* Oscurecemos un poco el vídeo para que no distraiga en los laterales */}
           <div className="absolute inset-0" />
         </div>
