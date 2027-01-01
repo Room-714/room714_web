@@ -4,6 +4,7 @@
 // de la misma empresa (/company/room714 y /company/room-714).
 
 export const LINKEDIN_COMPANY = "https://www.linkedin.com/company/room-714/";
+export const INSTAGRAM_COMPANY = "https://www.instagram.com/room714.studio/";
 export const LINKEDIN_FOUNDER = "https://www.linkedin.com/in/josecesfranjo/";
 
 /**

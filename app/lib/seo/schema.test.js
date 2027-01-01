@@ -25,10 +25,13 @@ describe("organizationSchema", () => {
     });
   });
 
-  it("solo enlaza el LinkedIn de la empresa", () => {
-    const { sameAs } = organizationSchema("es");
-    expect(sameAs).toHaveLength(1);
-    expect(sameAs[0]).toContain("linkedin.com/company/room-714");
+  it("enlaza el LinkedIn y el Instagram de la empresa, sin UTM", () => {
+    for (const lang of ["es", "en"]) {
+      expect(organizationSchema(lang).sameAs).toEqual([
+        "https://www.linkedin.com/company/room-714/",
+        "https://www.instagram.com/room714.studio/",
+      ]);
+    }
   });
 
   it("describe el estudio en el idioma de la página", () => {
