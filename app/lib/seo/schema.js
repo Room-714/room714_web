@@ -3,7 +3,7 @@
 // descripción ligeramente distinta cada una.
 
 import { SITE_URL } from "./urls";
-import { LINKEDIN_COMPANY, LINKEDIN_FOUNDER } from "../links";
+import { INSTAGRAM_COMPANY, LINKEDIN_COMPANY, LINKEDIN_FOUNDER } from "../links";
 
 export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 export const FOUNDER_ID = `${SITE_URL}/#jose-antonio-ces-franjo`;
@@ -30,7 +30,7 @@ export function organizationSchema(lang) {
       addressLocality: "Madrid",
       addressCountry: "ES",
     },
-    sameAs: [LINKEDIN_COMPANY],
+    sameAs: [LINKEDIN_COMPANY, INSTAGRAM_COMPANY],
     founder: { "@id": FOUNDER_ID },
     // Posicionamiento: seo/posicionamiento.md. Si cambia allí, cambia aquí.
     description:

@@ -22,7 +22,7 @@ import {
   jsonLdGraph,
   organizationSchema,
 } from "@/app/lib/seo/schema";
-import { LINKEDIN_COMPANY, withUtm } from "@/app/lib/links";
+import { INSTAGRAM_COMPANY, LINKEDIN_COMPANY, withUtm } from "@/app/lib/links";
 import { path } from "@/app/lib/routes.mjs";
 import AnalyticsEvents from "@/app/components/AnalyticsEvents";
 import CapturaCampana from "@/app/components/CapturaCampana";
@@ -230,7 +230,7 @@ export default async function RootLayout({ children, params }) {
                       target="_blank"
                       rel="noopener noreferrer"
                       data-track-placement="footer"
-                      className="p-2 bg-white rounded-full hover:opacity-70 transition-opacity"
+                      className="shrink-0 p-2 bg-white rounded-full hover:opacity-70 transition-opacity"
                     >
                       <Image
                         src="/linkedin.svg"
@@ -240,10 +240,40 @@ export default async function RootLayout({ children, params }) {
                         className="filter"
                       />
                     </Link>
+                    {/* Instagram: SVG en línea para que herede el color
+                        (currentColor); dentro de un <img> saldría negro. */}
+                    <Link
+                      href={withUtm(INSTAGRAM_COMPANY, {
+                        campaign: "web",
+                        content: "footer",
+                      })}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={dict.footer.instagram_label}
+                      data-track-placement="footer"
+                      className="shrink-0 p-2 bg-white rounded-full hover:opacity-70 transition-opacity"
+                    >
+                      <svg
+                        width="30"
+                        height="30"
+                        viewBox="0 0 36 36"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="text-[#FF0000]"
+                        aria-hidden="true"
+                      >
+                        <path d="M5.33203 17.9994C5.33203 12.0288 5.33203 9.0421 7.1867 7.18743C9.04136 5.33276 12.0267 5.33276 17.9987 5.33276C23.9694 5.33276 26.956 5.33276 28.8107 7.18743C30.6654 9.0421 30.6654 12.0274 30.6654 17.9994C30.6654 23.9701 30.6654 26.9568 28.8107 28.8114C26.956 30.6661 23.9707 30.6661 17.9987 30.6661C12.028 30.6661 9.04136 30.6661 7.1867 28.8114C5.33203 26.9568 5.33203 23.9714 5.33203 17.9994Z" />
+                        <circle cx="18" cy="18" r="5.33" />
+                        <path d="M24.672 11.3328H24.66" strokeWidth="2.66667" />
+                      </svg>
+                    </Link>
                     {/* Blog */}
                     <Link
                       href={path("blog", lang)}
-                      className="p-2 bg-white rounded-full hover:opacity-70 transition-opacity"
+                      className="shrink-0 p-2 bg-white rounded-full hover:opacity-70 transition-opacity"
                     >
                       <Image
                         src="/blog.svg"

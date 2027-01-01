@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { LINKEDIN_COMPANY, LINKEDIN_FOUNDER, withLinkedInUtm, withUtm } from "@/app/lib/links";
+import { INSTAGRAM_COMPANY, LINKEDIN_COMPANY, LINKEDIN_FOUNDER, withLinkedInUtm, withUtm } from "@/app/lib/links";
 
 describe("withUtm", () => {
   it("marca origen y medio", () => {
@@ -38,6 +38,14 @@ describe("withUtm", () => {
   it("los dos perfiles apuntan a la URL canónica de cada uno", () => {
     expect(LINKEDIN_COMPANY).toContain("/company/room-714");
     expect(LINKEDIN_FOUNDER).toContain("/in/josecesfranjo");
+  });
+});
+
+describe("Instagram", () => {
+  it("el enlace del footer lleva los mismos UTM que el de LinkedIn", () => {
+    expect(withUtm(INSTAGRAM_COMPANY, { campaign: "web", content: "footer" })).toBe(
+      "https://www.instagram.com/room714.studio/?utm_source=room714.com&utm_medium=referral&utm_campaign=web&utm_content=footer",
+    );
   });
 });
 
