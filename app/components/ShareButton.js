@@ -85,7 +85,7 @@ export default function ShareButton({ title, dict }) {
         >
           {/* Cabecera con Título y Cruz de Cierre */}
           <div className="flex items-center justify-between mb-4 px-1">
-            <p className="t-legal font-bold uppercase tracking-widest text-gray-400">
+            <p className="text-[10px] font-black uppercase tracking-widest text-gray-400">
               {dict.share_article}
             </p>
             <button
@@ -105,9 +105,9 @@ export default function ShareButton({ title, dict }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 title={op.name}
-                className={`t-legal font-bold flex flex-col items-center justify-center gap-2 py-4 rounded-xl transition-all bg-gray-50 ${op.color} hover:scale-105 shadow-sm border border-transparent hover:border-current`}
+                className={`flex flex-col items-center justify-center gap-2 py-4 rounded-xl transition-all font-bold text-[10px] bg-gray-50 ${op.color} hover:scale-105 shadow-sm border border-transparent hover:border-current`}
               >
-                <span className="text-h4">{op.icon}</span>
+                <span className="text-xl">{op.icon}</span>
                 <span className="truncate w-full text-center px-1">
                   {op.name}
                 </span>
@@ -118,7 +118,7 @@ export default function ShareButton({ title, dict }) {
           {/* Botón de copiar extendido */}
           <button
             onClick={copyToClipboard}
-            className="t-pequeno font-bold w-full flex items-center justify-center gap-3 p-3 rounded-xl transition-all bg-gray-100 hover:bg-gray-200 text-gray-600"
+            className="w-full flex items-center justify-center gap-3 p-3 rounded-xl transition-all text-sm font-bold bg-gray-100 hover:bg-gray-200 text-gray-600"
           >
             <Copy size={16} />
             <span>{dict.copy_link || "Copiar enlace"}</span>

@@ -639,7 +639,7 @@
       }
     },
     "hero": {
-      "title": "Somos un estudio de producto digital",
+      "title": "No somos una agencia al uso ni una consultora. Somos un estudio de producto digital",
       "description": "Somos un equipo de ingenieros especialistas en producto digital: en su diseño, en su usabilidad y en su arquitectura, con la experiencia de cliente como medida. Nos centramos en lo que puede cambiar tu cuenta de resultados."
     },
     "metodo": {
@@ -669,6 +669,15 @@
       "cargo": "Fundador y CEO",
       "bio": "Ingeniero de Telecomunicación por la Politécnica de Madrid con más de treinta años de experiencia en producto B2B. Desde sus inicios en Ericsson como programador se ha desarrollado en product management y desarrollo de negocio, primero en Telefónica y luego como profesional independiente creando Room 714 en el año 2016. En paralelo fundó The Wise Seeker, un SaaS de gestión del talento, ejerciendo como COO hasta 2024. Ha trabajado como consultor senior de transformación digital para empresas como LaLiga, Ingenico, GMV, Cobas Asset Management, Sercide, Zelenza, Teldat, MasOrange o Señalizaciones Villar.",
       "cita": "Conmigo la promesa de la transformación digital deja de ser un Power Point para convertirse en un hecho"
+    },
+    "noHacemos": {
+      "title": "Lo que no hacemos",
+      "items": [
+        "Branding, campañas ni contenidos de marketing.",
+        "Body-shopping: no alquilamos personas por horas para que las dirija otro.",
+        "Vender un modelo, una plataforma o una nube. Elegimos la que aplica a tu caso.",
+        "Decir que sí a todo. Si el problema no es de producto, te lo diremos en la primera sesión."
+      ]
     },
     "fases": {
       "title": "Diseño y desarrollo de producto digital",
@@ -1330,8 +1339,9 @@
     "blog": "blog",
     "beyond": "amplía la conversación",
     "headerConfig": {
-      "yourPos": "left-[0.4em] -top-[1.2em]",
-      "crossConfig": "w-[50%] scale-90 translate-y-1"
+      "yourPos": "left-6 -top-20 md:left-10 md:-top-28 lg:left-14 lg:-top-38",
+      "squarePos": "right-48 -bottom-18 sm:right-58 sm:-bottom-21 md:right-78 md:-bottom-28 lg:right-95 lg:-bottom-36",
+      "crossConfig": "w-[50%] -translate-x-2 scale-80 translate-y-4"
     },
     "categories": {
       "ALL": "Todos",

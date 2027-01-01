@@ -19,6 +19,7 @@ import {
   AIRE_TRAS_BOTON,
   CANAL,
   TARJETA_ROJA,
+  TITULAR,
 } from "@/app/lib/layout";
 
 export async function generateMetadata({ params }) {
@@ -72,11 +73,11 @@ export default async function Home({ params }) {
       <Navbar dict={dict} isDark={false} />
 
       {/* Hero Section */}
-      <section className="bg-white flex flex-col lg:flex-row items-center z-10">
-        <div className="flex pb-2 md:pb-10 justify-center w-full">
+      <section className="bg-white text-center flex flex-col lg:flex-row items-center z-10">
+        <div className="flex pb-4 md:pb-10 justify-center w-full">
           <div
             className="relative transition-all duration-300
-                 w-[48%] sm:w-[60%] md:w-[70%] lg:w-[80%] xl:w-[68%]
+                 w-[74%] sm:w-[80%] md:w-[70%] lg:w-[80%] xl:w-[68%]
                  max-w-200
                  aspect-square
                  overflow-hidden"
@@ -94,18 +95,20 @@ export default async function Home({ params }) {
           </div>
         </div>
 
-        {/* En móvil el vídeo va a la mitad del ancho y el aire se recorta para
-            que los botones entren en la primera pantalla con el titular y la
-            entradilla a los tamaños de la guía. */}
-        <div className={`${CANAL} flex flex-col justify-center items-start w-full ${AIRE_TRAS_BOTON}`}>
-          <h1 className="t-h1 text-red-500 mb-4 md:mb-8 lg:mb-12">
+        {/* En móvil el aire se recorta y el interlineado se aprieta para que
+            los dos botones entren en la primera pantalla en cualquier
+            dispositivo: eran 8 y 16 de margen entre bloques, más el
+            interlineado del titular a mano, y no cabían. */}
+        <div className={`px-4 md:px-12 flex flex-col justify-center items-center w-full ${AIRE_TRAS_BOTON}`}>
+          <h1 className="font-hand font-black text-red-500 text-2xl md:text-3xl lg:text-5xl leading-[1.35] md:leading-[1.45] mb-5 md:mb-8 lg:mb-12 md:px-4">
             {t.hero.title}
           </h1>
-          <p className="t-entradilla mb-5 md:mb-8 lg:mb-12">
+          <p className="font-body text-sm md:text-xl lg:text-2xl leading-normal mb-6 md:mb-8 lg:mb-12 md:px-4">
             {t.hero.description}
           </p>
-          {/* Los dos botones del sistema: primario y secundario. */}
-          <div className="flex flex-row items-center gap-3 sm:gap-4 flex-wrap">
+          {/* Los dos botones del sistema: primario y secundario. En móvil van
+              en fila, que es lo que hace que quepan. */}
+          <div className="flex flex-row items-center justify-center gap-3 sm:gap-4 flex-wrap">
             <PrimaryButton
               text={t.buttons.tell_us}
               isRed={true}
@@ -130,7 +133,7 @@ export default async function Home({ params }) {
           recorta todo lo que cae fuera de su región. De la flecha solo se
           pintaba una tira vertical de 13 px. Corregida la región a los
           375 × 293 del lienzo, en public/arrow.svg. */}
-      <section className={`py-12 bg-white ${CANAL} flex flex-col items-start z-10 w-full`}>
+      <section className="py-12 bg-white text-center flex flex-col items-center z-10 w-full">
         <Image
           src="/arrow.svg"
           alt=""
@@ -146,7 +149,7 @@ export default async function Home({ params }) {
           con los 40 px que se come el -mt-10 de la sección siguiente. */}
       {lang === "es" && (
         <section className={`w-full bg-white ${CANAL} pt-4 pb-28 lg:pb-32`}>
-          <BloqueVideo claro />
+          <BloqueVideo claro claseTitulo={`font-title font-bold ${TITULAR}`} />
         </section>
       )}
 
@@ -158,8 +161,8 @@ export default async function Home({ params }) {
           arriba. */}
       <section className="bg-black rounded-t-[50px] -mt-10 pt-20 pb-8 mb-4 z-20 relative">
         <div className="block w-full mx-auto">
-          <div className={`md:sticky top-12 mb-16 lg:mb-20 h-12 flex items-center ${CANAL}`}>
-            <h2 className="t-h2 text-white z-30">
+          <div className="md:sticky top-12 mb-16 lg:mb-20 h-12 flex items-center justify-center px-4 md:px-8 lg:px-40">
+            <h2 className="text-white z-30 font-title font-bold text-2xl md:text-4xl lg:text-5xl text-center px-2 md:px-8 lg:px-16 leading-tight">
               {t.situaciones.title}
             </h2>
           </div>
@@ -195,24 +198,24 @@ export default async function Home({ params }) {
           donde antes vivía el bloque de clientes. */}
       <section className={`bg-white rounded-t-[50px] overflow-hidden ${CANAL} py-16 lg:py-16 z-50 relative`}>
         <div className="w-full">
-          <h2 className="t-h2 text-red-500 mb-8">
+          <h2 className={`font-title font-bold text-red-500 ${TITULAR} mb-8`}>
             {t.diferencia.title}
           </h2>
-          <p className="t-destacado text-black mb-12">
+          <p className="font-body text-xl lg:text-3xl leading-normal text-black mb-12">
             {t.diferencia.lead}
           </p>
 
           <div className="flex flex-col gap-6 lg:gap-8 mb-20">
             {diferencia.map((entrada, index) => (
-              <div key={entrada.title} className="flex items-baseline gap-4 lg:gap-8">
-                <span className="t-numero text-red-500 shrink-0">
+              <div key={entrada.title} className="flex gap-4 lg:gap-8">
+                <span className="font-hand text-xl md:text-2xl lg:text-3xl text-red-500 shrink-0 pt-1">
                   {`0${index + 1}`}
                 </span>
                 <div>
-                  <h3 className="t-h3 text-black mb-2 uppercase">
+                  <h3 className="font-title font-bold text-xl md:text-2xl lg:text-3xl text-black mb-2 uppercase">
                     {entrada.title}
                   </h3>
-                  <p className="t-texto text-gray-700">
+                  <p className="font-body text-lg md:text-xl lg:text-2xl leading-normal text-gray-700">
                     {entrada.description}
                   </p>
                 </div>
@@ -234,7 +237,7 @@ export default async function Home({ params }) {
           )}
 
           {/* Rótulo a mano que separa la lista numerada de las tarjetas */}
-          <p className="t-acento text-red-500 mb-8">
+          <p className={`font-hand text-red-500 ${TITULAR} leading-[1.45] mb-8`}>
             {t.prueba.rotulo}
           </p>
 
@@ -251,7 +254,7 @@ export default async function Home({ params }) {
             {casosDePrueba.map((caso) => (
               <div key={caso.clave} className={TARJETA_ROJA}>
                 <div className="p-6 lg:p-10">
-                  <p className="t-texto text-gray-900">
+                  <p className="font-hand text-lg md:text-xl lg:text-2xl leading-[1.45] text-gray-900">
                     {caso.texto}
                   </p>
                 </div>
@@ -274,28 +277,29 @@ export default async function Home({ params }) {
       {/* Cómo trabajamos: el método en cuatro pasos */}
       <section className={`bg-black rounded-t-[50px] -mt-10 ${CANAL} py-16 relative z-50`}>
         <div className="w-full">
-          {/* Mismo tamaño de titular que el bloque anterior. */}
-          <h2 className="t-h2 text-white mb-8">
+          {/* Mismo tamaño de titular que el bloque anterior: este iba a
+              text-6xl y el de "¿qué hacéis?" a text-5xl, y se notaba. */}
+          <h2 className={`font-title font-bold text-white ${TITULAR} mb-8`}>
             {t.metodo.title}
           </h2>
 
           {/* "Quien te atiende es quien hace el trabajo" va ENCIMA de la
               lista, no debajo: es la premisa, no la conclusión. */}
-          <p className="t-destacado text-white mb-10">
+          <p className="font-hand text-2xl md:text-3xl lg:text-4xl text-white leading-[1.45] mb-10">
             {t.metodo.closing}
           </p>
 
           <div className="flex flex-col gap-6 lg:gap-8 mb-12">
             {metodo.map((paso, index) => (
-              <div key={paso.title} className="flex items-baseline gap-4 lg:gap-8">
-                <span className="t-numero text-red-500 shrink-0">
+              <div key={paso.title} className="flex gap-4 lg:gap-8">
+                <span className="font-hand text-xl md:text-2xl lg:text-3xl text-red-500 shrink-0 pt-1">
                   {`0${index + 1}`}
                 </span>
                 <div>
-                  <h3 className="t-h3 text-white mb-2 uppercase">
+                  <h3 className="font-title font-bold text-xl md:text-2xl lg:text-3xl text-white mb-2 uppercase">
                     {paso.title}
                   </h3>
-                  <p className="t-texto text-gray-300">
+                  <p className="font-body text-lg md:text-xl lg:text-2xl leading-normal text-gray-300">
                     {paso.description}
                   </p>
                 </div>
@@ -324,12 +328,12 @@ export default async function Home({ params }) {
         >
           <div>
             <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-12">
-              <h2 className="t-h2 text-black">
+              <h2 className={`font-title font-bold text-black ${TITULAR}`}>
                 {t.latest.title}
               </h2>
               <Link
                 href={path("blog", lang)}
-                className="t-acento-sm text-red-500 hover:text-red-700 transition-colors shrink-0"
+                className="font-hand text-xl md:text-2xl text-red-500 hover:text-red-700 transition-colors shrink-0"
               >
                 {t.latest.viewAll}
               </Link>
@@ -350,17 +354,17 @@ export default async function Home({ params }) {
       )}
 
       {/* Cierre, con el mismo patrón que el CTA final de Casos */}
-      <section className="relative z-50 -mt-10 w-full bg-white rounded-t-[50px] px-6 py-16 lg:px-16 lg:py-16 text-black">
-        <h2 className="t-h2 mb-4">
+      <section className="relative z-50 -mt-10 w-full bg-white rounded-t-[50px] px-6 py-16 lg:px-16 lg:py-16 text-center text-black">
+        <h2 className={`font-title font-black ${TITULAR} mb-4`}>
           {t.cierre.title}
         </h2>
-        <p className="t-acento text-red-500 mb-8">
+        <p className="font-hand text-red-500 text-3xl md:text-4xl lg:text-5xl mb-8 leading-[1.45]">
           {t.cierre.subtitle}
         </p>
-        <p className="t-entradilla text-gray-700 mb-10 max-w-3xl">
+        <p className="font-body text-lg md:text-xl lg:text-2xl text-gray-700 mb-10 max-w-3xl mx-auto leading-normal">
           {t.cierre.description}
         </p>
-        <div className="flex">
+        <div className="flex justify-center">
           <PrimaryButton
             text={t.buttons.tell_us}
             isRed={true}

@@ -34,7 +34,7 @@ export default function PrimaryButton({
   const ButtonInner = (
     <>
       <span
-        className={`t-boton mr-4 uppercase tracking-tighter ${isRed ? "text-white" : "text-red-500"}`}
+        className={`font-title mr-4 text-base font-black uppercase tracking-tighter ${isRed ? "text-white" : "text-red-500"}`}
       >
         {text}
       </span>

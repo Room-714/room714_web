@@ -1,12 +1,10 @@
 import { getDictionary } from "@/app/dictionaries";
 import { getAllPosts } from "@/app/lib/blog";
-import { Fragment } from "react";
 import Image from "next/image";
 import Navbar from "@/app/components/Navbar";
 import BlogClient from "@/app/components/BlogClient";
 import { CATEGORY_IDS } from "@/app/data/BlogCategories";
 import { SITE_URL, buildAlternates, samePath } from "@/app/lib/seo/urls";
-import { CANAL } from "@/app/lib/layout";
 import { socialMeta } from "@/app/lib/seo/social";
 
 const baseUrl = SITE_URL;
@@ -54,16 +52,16 @@ export default async function BlogPage({ params }) {
       <Navbar dict={dict} isDark={false} />
 
       {/* Header del Blog */}
-      <header className={`w-full pt-32 pb-24 ${CANAL} flex flex-col gap-20 overflow-x-clip`}>
+      <header className="w-full my-20 py-20 px-4 flex flex-col justify-between items-between gap-8">
         {/* Un solo <h1> para las dos palabras (antes eran dos). Dentro de un
             h1 solo cabe contenido en línea, así que los div pasan a span con
             las mismas clases: los hijos del flex y los absolutos se siguen
             comportando como bloque, y "our" lleva `block` porque ya no es hijo
             directo del flex. La cruz es decorativa (alt vacío) para que el
             encabezado no se lea "nuestro Cross vuestro blog". */}
-        <h1 className="t-h1 flex flex-wrap items-center gap-x-4">
+        <h1 className="flex flex-wrap items-center mx-2 md:mx-4 lg:mx-8 gap-4">
           <span className="relative">
-            <span className="block text-black">
+            <span className="block text-7xl md:text-8xl lg:text-9xl font-black text-black leading-14">
               {dict.blog.our}
             </span>
 
@@ -84,42 +82,36 @@ export default async function BlogPage({ params }) {
             <span
               className={`absolute select-none ${dict.blog.headerConfig.yourPos}`}
             >
-              <span className="text-gray-500 -rotate-12 inline-block">
+              <span className="text-6xl md:text-7xl lg:text-8xl font-hand text-gray-500 -rotate-12 inline-block">
                 {dict.blog.your}
               </span>
             </span>
           </span>
 
-          <span className="text-black">
+          <span className="text-7xl md:text-8xl lg:text-9xl font-black text-black leading-14">
             {dict.blog.blog}
           </span>
         </h1>
 
-        {/* Subtítulo, con el cuadrado de adorno */}
-        <div className="flex">
-          <div className="relative">
-            <h2 className="t-h2 text-black">
-              {dict.blog.beyond.split(" ").map((palabra, i, todas) => (
-                <Fragment key={palabra}>
-                  {i > 0 && " "}
-                  {i === (lang === "es" ? 0 : todas.length - 1) ? (
-                    <span className="relative inline-block">
-                      {palabra}
-                      {/* El recuadro a mano, siempre a la medida de su palabra */}
-                      <Image
-                        src="/blog-square.svg"
-                        alt=""
-                        width={120}
-                        height={150}
-                        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[116%] max-w-none h-auto pointer-events-none"
-                      />
-                    </span>
-                  ) : (
-                    palabra
-                  )}
-                </Fragment>
-              ))}
+        {/* Lado Derecho */}
+        <div className="w-full flex flex-col items-end mt-30 pr-4">
+          <div className="relative text-right">
+            <h2 className="font-hand text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-black leading-none">
+              {dict.blog.beyond}
             </h2>
+
+            {/* Cuadrado dinámico */}
+            <div
+              className={`absolute point-events-none ${dict.blog.headerConfig.squarePos} w-27 h-27 sm:w-31 sm:h-31 md:w-40 md:h-40 lg:w-52 lg:h-52`}
+            >
+              <Image
+                src="/blog-square.svg"
+                alt="Square"
+                width={120}
+                height={150}
+                className="h-auto w-full priority scale-90"
+              />
+            </div>
           </div>
         </div>
       </header>

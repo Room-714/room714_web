@@ -23,7 +23,7 @@ const KIT_CONSULTING_URL = "https://www.acelerapyme.gob.es/kit-consulting";
 
 export default function KitConsultingFooter({ dict }) {
   return (
-    <section aria-label={dict.aria_label} className={`font-body ${styles.band} text-white`}>
+    <section aria-label={dict.aria_label} className={`${styles.band} text-white font-body font-light`}>
       <p className={styles.claim}>
         <a href={KIT_CONSULTING_URL} target="_blank" rel="noopener">
           {dict.text}

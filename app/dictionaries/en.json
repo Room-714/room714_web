@@ -613,7 +613,7 @@
       }
     },
     "hero": {
-      "title": "We are a digital product studio",
+      "title": "We are not your usual agency, nor a consultancy. We are a digital product studio",
       "description": "We are a team of engineers specialising in digital product: its design, its usability and its architecture, with customer experience as the yardstick. We concentrate on what can change your P&L."
     },
     "metodo": {
@@ -643,6 +643,15 @@
       "cargo": "Founder and CEO",
       "bio": "Telecommunications engineer from the Polytechnic University of Madrid with more than thirty years of experience in B2B product. From his start at Ericsson as a programmer he moved into product management and business development, first at Telefónica and later as an independent professional, founding Room 714 in 2016. In parallel he founded The Wise Seeker, a talent management SaaS, serving as COO until 2024. He has worked as a senior digital transformation consultant for companies such as LaLiga, Ingenico, GMV, Cobas Asset Management, Sercide, Zelenza, Teldat, MasOrange and Señalizaciones Villar.",
       "cita": "With me, the promise of digital transformation stops being a PowerPoint and becomes a fact"
+    },
+    "noHacemos": {
+      "title": "What we don't do",
+      "items": [
+        "Branding, campaigns or marketing content.",
+        "Body-shopping: we don't rent out people by the hour for someone else to manage.",
+        "Selling a model, a platform or a cloud. We choose the one that fits your case.",
+        "Saying yes to everything. If the problem isn't a product problem, we'll tell you in the first session."
+      ]
     },
     "fases": {
       "title": "Digital product design and development",
@@ -1304,8 +1313,9 @@
     "blog": "blog",
     "beyond": "beyond the button",
     "headerConfig": {
-      "yourPos": "left-[0.1em] top-[1.1em]",
-      "crossConfig": "w-full scale-90 translate-y-1"
+      "yourPos": "left-2 top-20 md:top-25 lg:left-4 lg:top-30",
+      "squarePos": "-right-3 -bottom-18 sm:-bottom-21 md:-right-4 md:-bottom-28 lg:-right-5 lg:-bottom-36",
+      "crossConfig": "w-full translate-x-0 scale-90 translate-y-3"
     },
     "categories": {
       "ALL": "All",

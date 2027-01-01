@@ -34,10 +34,10 @@ export default function ProjectCard({
             del mismo sitio. */}
         <div className="flex justify-between items-start gap-3">
           <div className="flex justify-start items-start gap-4 lg:gap-6 min-w-0">
-            <span className="t-numero text-red-500 shrink-0">
+            <span className="font-hand font-black text-red-500 text-2xl md:text-3xl lg:text-4xl shrink-0">
               {numero ?? project.id}
             </span>
-            <h3 className="t-h3 text-black">
+            <h3 className="font-title font-bold text-black text-xl md:text-2xl lg:text-4xl leading-tight">
               {project.title}
             </h3>
           </div>
@@ -72,30 +72,30 @@ export default function ProjectCard({
               {/* TEXTOS */}
               <div className="flex-1 space-y-4 mt-6">
                 <div>
-                  <p className="t-texto font-bold text-red-500 mb-1">
+                  <p className="font-hand text-xl md:text-2xl lg:text-3xl font-black text-red-500 mb-1">
                     {dict.projects.subtitle_challenge}
                   </p>
-                  <p className="t-texto text-gray-700">
+                  <p className="text-gray-700 text-base leading-5 md:text-lg md:leading-6 lg:text-2xl lg:leading-8">
                     {project.challenge}
                   </p>
                 </div>
 
                 <div>
-                  <p className="t-texto font-bold text-red-500 mb-1">
+                  <p className="font-hand text-xl md:text-2xl lg:text-3xl font-black text-red-500 mb-1">
                     {dict.projects.subtitle_solution}
                   </p>
-                  <p className="t-texto text-gray-900">
+                  <p className="text-gray-900 text-base leading-5 md:text-lg md:leading-6 lg:text-2xl lg:leading-8">
                     {project.idea}
                   </p>
                 </div>
 
                 <div>
-                  <p className="t-texto font-bold text-red-500 mb-1">
+                  <p className="font-hand text-xl md:text-2xl lg:text-3xl font-black text-red-500 mb-1">
                     {project.status === "in_progress"
                       ? dict.projects.subtitle_results_expected
                       : dict.projects.subtitle_results}
                   </p>
-                  <p className="t-texto text-gray-900">
+                  <p className="text-gray-900 text-base leading-5 md:text-lg md:leading-6 lg:text-2xl lg:leading-8">
                     {project.outcome}
                   </p>
                 </div>
