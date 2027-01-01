@@ -1,7 +1,11 @@
 // Aplica en posts YA PUBLICADOS los cambios preparados en
 // seo/compra-2027.data.json: enlaces a las páginas de venta (Software a
 // medida, ERP y CRM a medida, Automatización) y mejoras de los posts de coste
-// y de medir la experiencia de cliente. Solo las traducciones en castellano.
+// y de medir la experiencia de cliente.
+//
+// Con --datos=<fichero> aplica otro lote con el mismo formato, por ejemplo
+// seo/cierres-contacto-2027.data.json (la fórmula de contacto en los cierres).
+// Cada post va por slug, que es único por idioma.
 //
 // NO ejecutar con --apply sin una orden expresa de José.
 //
@@ -24,6 +28,8 @@ import { problemasDeTraducciones } from "../app/lib/seo/headTerms.js";
 const prisma = new PrismaClient();
 const APLICAR = process.argv.includes("--apply");
 const REVERTIR = process.argv.find((a) => a.startsWith("--revertir="))?.split("=")[1];
+const DATOS = process.argv.find((a) => a.startsWith("--datos="))?.split("=")[1] ?? "seo/compra-2027.data.json";
+const LOTE = path.basename(DATOS, ".data.json");
 const BACKUPS = path.join(process.cwd(), "scripts", "backups");
 
 async function revertir(fichero) {
@@ -38,9 +44,9 @@ async function revertir(fichero) {
 }
 
 async function aplicar() {
-  const { posts } = JSON.parse(fs.readFileSync(path.join(process.cwd(), "seo", "compra-2027.data.json"), "utf8"));
+  const { posts } = JSON.parse(fs.readFileSync(path.resolve(DATOS), "utf8"));
   const filas = await prisma.postTranslation.findMany({
-    where: { lang: "es", slug: { in: posts.map((p) => p.slug) } },
+    where: { slug: { in: posts.map((p) => p.slug) } },
     select: { id: true, slug: true, lang: true, title: true, content: true, metaTitle: true, metaDescription: true },
   });
 
@@ -70,7 +76,7 @@ async function aplicar() {
   }
 
   if (fallos) {
-    console.log(`\n${fallos} error(es): no se escribe nada. Revisa seo/compra-2027.data.json.`);
+    console.log(`\n${fallos} error(es): no se escribe nada. Revisa ${DATOS}.`);
     process.exitCode = 1;
     return;
   }
@@ -79,7 +85,7 @@ async function aplicar() {
     return;
   }
   fs.mkdirSync(BACKUPS, { recursive: true });
-  const copia = path.join(BACKUPS, `seo-compra-2027-${new Date().toISOString().replace(/[:.]/g, "-")}.json`);
+  const copia = path.join(BACKUPS, `seo-${LOTE}-${new Date().toISOString().replace(/[:.]/g, "-")}.json`);
   const previas = cambios.map(({ f, data }) => ({
     slug: f.slug,
     ...Object.fromEntries(Object.keys(data).map((k) => [k, f[k]])),

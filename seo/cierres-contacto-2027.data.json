@@ -1,0 +1,239 @@
+{
+  "nota": "Cierres de posts publicados que prometían un diagnóstico o una sesión en el primer contacto. Preparado el 2027-01-01. NO se aplica sin el visto bueno de José a la lista: scripts/seo-aplicar-compra-2027.mjs --datos=seo/cierres-contacto-2027.data.json",
+  "posts": [
+    {
+      "slug": "contexto-vs-memoria-ia-sistemas-produccion",
+      "textos": [
+        {
+          "buscar": "Una conversación de diagnóstico puede ahorrar meses de iteración a ciegas.",
+          "poner": "Una conversación de 30 minutos puede ahorrar meses de iteración a ciegas."
+        }
+      ]
+    },
+    {
+      "slug": "context-vs-memory-ai-systems-production",
+      "textos": [
+        {
+          "buscar": "A diagnostic conversation can save months of guesswork.",
+          "poner": "A 30-minute conversation can save months of guesswork."
+        }
+      ]
+    },
+    {
+      "slug": "roi-de-ux-que-sobrevive-al-comite-defender-decision-de-diseno",
+      "textos": [
+        {
+          "buscar": "Una conversación de diagnóstico puede desbloquearlo antes de lo que crees.",
+          "poner": "Una conversación de 30 minutos puede desbloquearlo antes de lo que crees."
+        }
+      ]
+    },
+    {
+      "slug": "ux-business-case-defend-design-decisions-boardroom",
+      "textos": [
+        {
+          "buscar": "A diagnostic conversation might unblock it sooner than you'd expect.",
+          "poner": "A 30-minute conversation might unblock it sooner than you'd expect."
+        }
+      ]
+    },
+    {
+      "slug": "que-es-el-discovery-de-producto-digital",
+      "textos": [
+        {
+          "buscar": "La sesión de diagnóstico con la que arrancamos esa conversación es gratuita.",
+          "poner": "Esa conversación empieza por 30 minutos gratuitos para que nos cuentes qué te pasa."
+        }
+      ]
+    },
+    {
+      "slug": "what-is-digital-product-discovery",
+      "textos": [
+        {
+          "buscar": "The diagnostic session we use to start that conversation is free.",
+          "poner": "That conversation starts with a free 30 minutes for you to tell us what's going on."
+        }
+      ]
+    },
+    {
+      "slug": "software-a-medida-o-estandar-como-decidir",
+      "textos": [
+        {
+          "buscar": "Una conversación de diagnóstico puede ahorrarte meses de proyecto en la dirección equivocada.",
+          "poner": "Una conversación de 30 minutos puede ahorrarte meses de proyecto en la dirección equivocada."
+        }
+      ]
+    },
+    {
+      "slug": "custom-software-vs-off-the-shelf-how-to-decide",
+      "textos": [
+        {
+          "buscar": "A diagnostic conversation can save you months of project in the wrong direction.",
+          "poner": "A 30-minute conversation can save you months of project in the wrong direction."
+        }
+      ]
+    },
+    {
+      "slug": "como-priorizar-funcionalidades-de-un-producto-digital",
+      "textos": [
+        {
+          "buscar": "Puedes empezar con una <a href=\"/es/empezar-de-cero\">sesión de diagnóstico de producto sin coste</a> para ver si tiene sentido ir más lejos juntos.",
+          "poner": "Puedes empezar por <a href=\"/es/empezar-de-cero\">30 minutos para que nos cuentes qué te pasa</a> y ver si tiene sentido ir más lejos juntos."
+        }
+      ]
+    },
+    {
+      "slug": "how-to-prioritize-features-in-a-digital-product",
+      "textos": [
+        {
+          "buscar": "You can start with a <a href=\"/en/starting-from-scratch\">free product diagnostic session</a> to see whether it makes sense to go further together.",
+          "poner": "You can start with <a href=\"/en/starting-from-scratch\">30 minutes for you to tell us what's going on</a> and see whether it makes sense to go further together."
+        }
+      ]
+    },
+    {
+      "slug": "como-modernizar-software-interno-heredado",
+      "textos": [
+        {
+          "buscar": "arranca con un diagnóstico sin coste que responde a esas preguntas antes de escribir una línea de código.",
+          "poner": "empieza por 30 minutos para que nos cuentes qué te pasa."
+        }
+      ]
+    },
+    {
+      "slug": "how-to-modernize-legacy-internal-software",
+      "textos": [
+        {
+          "buscar": "starts with a no-cost diagnostic that answers those questions before a single line of code is written.",
+          "poner": "starts with 30 minutes for you to tell us what's going on."
+        }
+      ]
+    },
+    {
+      "slug": "errores-al-lanzar-un-producto-digital",
+      "textos": [
+        {
+          "buscar": "Una conversación de diagnóstico puede ahorrarte semanas de problemas que ya tienen solución conocida.",
+          "poner": "Una conversación de 30 minutos puede ahorrarte semanas de problemas que ya tienen solución conocida."
+        }
+      ]
+    },
+    {
+      "slug": "mistakes-when-launching-a-digital-product",
+      "textos": [
+        {
+          "buscar": "A diagnostic conversation can save you weeks of problems that already have known solutions.",
+          "poner": "A 30-minute conversation can save you weeks of problems that already have known solutions."
+        }
+      ]
+    },
+    {
+      "slug": "como-definir-el-mvp-de-un-producto-digital",
+      "textos": [
+        {
+          "buscar": "Una conversación de diagnóstico puede ser el punto de partida más útil que tengas esta semana.",
+          "poner": "Una conversación de 30 minutos puede ser el punto de partida más útil que tengas esta semana."
+        }
+      ]
+    },
+    {
+      "slug": "how-to-define-mvp-digital-product",
+      "textos": [
+        {
+          "buscar": "A diagnostic conversation might be the most useful hour you spend this week.",
+          "poner": "A 30-minute conversation might be the most useful half hour you spend this week."
+        }
+      ]
+    },
+    {
+      "slug": "que-hace-una-empresa-de-producto-digital-y-cuando-contratarla",
+      "textos": [
+        {
+          "buscar": "el primer paso suele ser una conversación de diagnóstico: sin compromiso, pero con honestidad sobre lo que realmente está pasando.",
+          "poner": "el primer paso suele ser una conversación de 30 minutos para que nos cuentes qué te pasa, sin compromiso."
+        }
+      ]
+    },
+    {
+      "slug": "what-does-a-digital-product-company-do-and-when-to-hire-one",
+      "textos": [
+        {
+          "buscar": "the first step is usually a diagnostic conversation.",
+          "poner": "the first step is usually a 30-minute conversation for you to tell us what's going on."
+        }
+      ]
+    },
+    {
+      "slug": "como-integrar-ia-en-un-producto-existente-marco-de-decision",
+      "textos": [
+        {
+          "buscar": "en Room 714 hacemos sesiones de diagnóstico gratuitas para exactamente eso.",
+          "poner": "en Room 714 empezamos por 30 minutos para que nos cuentes qué te pasa."
+        }
+      ]
+    },
+    {
+      "slug": "how-to-integrate-ai-into-an-existing-product-decision-framework",
+      "textos": [
+        {
+          "buscar": "we run free diagnostic sessions for exactly that.",
+          "poner": "we start with 30 minutes for you to tell us what's going on."
+        }
+      ]
+    },
+    {
+      "slug": "design-sprint-para-validar-un-producto",
+      "textos": [
+        {
+          "buscar": "podemos revisarlo juntos en una sesión de diagnóstico sin compromiso.",
+          "poner": "empieza por 30 minutos para que nos cuentes qué te pasa, sin compromiso."
+        }
+      ]
+    },
+    {
+      "slug": "design-sprint-to-validate-a-product",
+      "textos": [
+        {
+          "buscar": "we can review it together in a no-commitment diagnostic session.",
+          "poner": "start with 30 minutes for you to tell us what's going on, no commitment."
+        }
+      ]
+    },
+    {
+      "slug": "entregables-diseno-de-producto-digital-que-esperar",
+      "textos": [
+        {
+          "buscar": "la sesión de diagnóstico gratuita es el mejor punto de partida.",
+          "poner": "el mejor punto de partida son 30 minutos para que nos cuentes qué te pasa."
+        }
+      ]
+    },
+    {
+      "slug": "digital-product-designer-deliverables-what-to-expect",
+      "textos": [
+        {
+          "buscar": "the free diagnostic session is the best starting point.",
+          "poner": "the best starting point is 30 minutes for you to tell us what's going on."
+        }
+      ]
+    },
+    {
+      "slug": "como-elegir-un-estudio-de-producto-digital-en-madrid",
+      "textos": [
+        {
+          "buscar": "en Room 714 ofrecemos una sesión de diagnóstico gratuita.",
+          "poner": "en Room 714 te ofrecemos 30 minutos para que nos cuentes qué te pasa."
+        }
+      ]
+    },
+    {
+      "slug": "how-to-choose-a-digital-product-studio-in-madrid",
+      "textos": [
+        {
+          "buscar": "we offer a free diagnostic session at Room 714.",
+          "poner": "we offer you 30 minutes at Room 714 to tell us what's going on."
+        }
+      ]
+    }
+  ]
+}
