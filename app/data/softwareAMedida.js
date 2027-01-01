@@ -34,7 +34,7 @@ export const SOFTWARE_A_MEDIDA = {
   },
 
   problema: {
-    titulo: "Por qué el software estándar no encaja en tu empresa",
+    titulo: "El problema del café para todos",
     texto:
       "Los SaaS de café para todos (el ERP, el CRM, las herramientas sueltas) están hechos para todas las empresas a la vez. Al final, es tu empresa la que se adapta a la herramienta.",
     puntos: [
@@ -74,109 +74,8 @@ export const SOFTWARE_A_MEDIDA = {
     ],
   },
 
-  tipos: {
-    titulo: "Qué software a medida desarrollamos",
-    parrafos: [
-      "Casi todos los proyectos empiezan por una de estas cinco piezas. A veces basta con una; otras, la primera abre el camino a las demás, porque comparten datos, usuarios y permisos.",
-    ],
-    bloques: [
-      {
-        titulo: "ERP a medida",
-        texto:
-          "Compras, almacén, pedidos, producción o facturación, con los pasos que sigue tu empresa y sin los módulos que nadie abre. Puede sustituir a tu ERP o cubrir solo la parte que hoy se lleva en hojas de cálculo.",
-      },
-      {
-        titulo: "CRM a medida",
-        texto:
-          "Contactos, oportunidades, presupuestos y seguimiento según cómo vende tu equipo, conectados con el correo y con lo que ocurre después de la venta.",
-      },
-      {
-        titulo: "Portales de cliente",
-        texto:
-          "Un sitio donde tus clientes hacen pedidos, consultan su estado, descargan documentos y resuelven dudas sin llamarte. Lo diseñamos desde su experiencia, porque si no es cómodo no lo usan.",
-      },
-      {
-        titulo: "Back office",
-        texto:
-          "La trastienda de tu operación: revisar, aprobar, corregir y hacer seguimiento desde una sola pantalla, en lugar de saltar entre varias herramientas y un buzón compartido.",
-      },
-      {
-        titulo: "Aplicaciones internas",
-        texto:
-          "Partes de trabajo, inventarios, turnos, incidencias o inspecciones, en el ordenador o en el móvil de quien está en la calle o en el almacén.",
-      },
-    ],
-    enlaces: [
-      [
-        "Si lo que buscas es cambiar tus herramientas de gestión, lo contamos con detalle en ",
-        { clave: "erpCrm", texto: "ERP y CRM a medida" },
-        ". Y si ya tienes las herramientas pero sobra trabajo manual entre ellas, empieza por la ",
-        { clave: "automatizacionIa", texto: "automatización de procesos con IA" },
-        ".",
-      ],
-    ],
-  },
-
-  saas: {
-    titulo: "Software a medida o SaaS: cuándo compensa cada uno",
-    parrafos: [
-      "Un SaaS es un programa ya hecho que se paga por suscripción. Está listo desde el primer día y lo mantiene otro, a cambio de trabajar como el programa espera. El software a medida se construye a partir de tus procesos: exige decidir qué necesitas, pero encaja con tu forma de trabajar y cambia cuando tú cambias.",
-      "La pregunta útil no es cuál es mejor, sino qué procesos te diferencian. Para lo que todas las empresas hacen igual, lo estándar suele ganar. Para lo que tus clientes notan o tu equipo hace de otra manera, adaptarte a un programa genérico sale caro aunque la licencia parezca barata.",
-    ],
-    conviene: [
-      {
-        titulo: "Cuándo compensa un SaaS",
-        texto:
-          "El proceso es común a cualquier empresa, como la contabilidad o las nóminas. Sois pocos usuarios. La herramienta cubre lo que necesitas sin personalizaciones y se conecta con el resto. Necesitas algo funcionando ya y puedes adaptarte a cómo está hecho.",
-      },
-      {
-        titulo: "Cuándo compensa el software a medida",
-        texto:
-          "El proceso es propio de tu negocio. Pagas licencias por personas que apenas entran. Cada cambio depende del partner. Hay hojas de cálculo que completan lo que el programa no hace. O tus clientes sufren las limitaciones de tu herramienta.",
-      },
-    ],
-    cierre: [
-      "También hay un punto intermedio, y suele ser el más práctico: mantener el SaaS para lo que hace bien y construir a medida solo la parte que te diferencia, con los datos conectados entre los dos.",
-      [
-        "Si estás en esa decisión, en el blog explicamos ",
-        { href: "/es/blog/software-a-medida-o-estandar-como-decidir", texto: "cómo elegir entre software a medida y estándar" },
-        " proceso a proceso.",
-      ],
-    ],
-  },
-
-  coste: {
-    titulo: "¿Cuánto cuesta un software a medida?",
-    parrafos: [
-      "Con nosotros no hay inversión inicial: pagas una cuota mensual adaptada a tu caso, con el mantenimiento y la evolución incluidos. La concretamos después de la revisión de procesos, porque antes de saber qué hay que construir cualquier cifra sería inventada.",
-    ],
-    factoresTitulo: "De qué depende el precio",
-    factores: [
-      "Cuántos procesos cubre y cuántas excepciones tiene cada uno. Las excepciones pesan más que las pantallas.",
-      "Con qué sistemas se conecta y si esos sistemas permiten conectarse con facilidad.",
-      "Los datos que hay que traer: dónde están, en qué estado y cuánto historial hace falta conservar.",
-      "Quién lo usa. Un portal abierto a tus clientes exige más diseño y más seguridad que una herramienta para un equipo pequeño.",
-      "Los agentes de IA, si aportan: qué deciden solos y qué tiene que aprobar una persona.",
-    ],
-    comparacionTitulo: "Con qué compararlo: lo que pagas hoy",
-    comparacion: [
-      "El coste de un software a medida se entiende mejor junto al de lo que ya tienes, que casi nunca es solo la licencia. Nuestra calculadora suma tres partidas (licencias, partner y trabajo manual fuera del sistema) con estos supuestos de partida:",
-    ],
-    // Claves de CALCULADORA.supuestos: las cifras se leen de la calculadora.
-    supuestos: ["erpPrecio", "crmPrecio", "otrosPrecio", "partner", "costeHora", "crecimiento", "subidaPrecios", "anios"],
-    cierre: [
-      [
-        "Son medias orientativas de mercado, no tus cifras: puedes cambiarlas todas en la ",
-        { clave: "softwareAMedida", ancla: "calculadora", texto: "calculadora de coste" },
-        " y ver el resultado al momento. Si prefieres empezar por los rangos habituales de un proyecto, los explicamos en ",
-        { href: "/es/blog/cuanto-cuesta-desarrollar-un-producto-digital", texto: "cuánto cuesta desarrollar un producto digital" },
-        ".",
-      ],
-    ],
-  },
-
   comoTrabajamos: {
-    titulo: "Cómo es un desarrollo de software a medida, paso a paso",
+    titulo: "Cómo trabajamos",
     pasos: [
       {
         titulo: "Revisión de procesos.",
@@ -269,14 +168,6 @@ export const SOFTWARE_A_MEDIDA = {
       {
         q: "¿Software a medida o SaaS?",
         a: "No siempre compensa salir de un SaaS: a veces basta con integrarlo y poner agentes de IA encima, y si es tu caso te lo decimos. El software a medida compensa cuando el SaaS te obliga a cambiar cómo trabajas, las licencias crecen con la plantilla o el trabajo se hace fuera del sistema.",
-      },
-      {
-        q: "¿De quién es el código?",
-        a: "Tuyo. Si el día de mañana lo lleva otro equipo, podrá hacerlo.",
-      },
-      {
-        q: "¿Se integra con lo que ya tengo?",
-        a: "Sí, es la forma habitual de empezar: lo nuevo se conecta con tu ERP, tu CRM, el correo o los programas que ya uses, siempre que tengan una vía de conexión. En la revisión comprobamos cuál tiene cada uno y, si alguno no la tiene, te lo decimos y buscamos la alternativa.",
       },
       {
         q: "¿Qué pasa con mis datos y con mi ERP actual?",

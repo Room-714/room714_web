@@ -58,9 +58,9 @@ describe("metadatos de las páginas de servicio", () => {
 });
 
 describe("contenido", () => {
-  it.each(Object.entries(PAGINAS))("%s: entre 4 y 8 preguntas frecuentes, y el FAQPage las repite tal cual", (clave, T) => {
+  it.each(Object.entries(PAGINAS))("%s: entre 4 y 6 preguntas frecuentes, y el FAQPage las repite tal cual", (clave, T) => {
     expect(T.faq.items.length).toBeGreaterThanOrEqual(4);
-    expect(T.faq.items.length).toBeLessThanOrEqual(8);
+    expect(T.faq.items.length).toBeLessThanOrEqual(6);
     const url = `https://www.room714.com${path(clave, "es")}`;
     const faq = faqSchema({ url, items: T.faq.items });
     expect(faq["@type"]).toBe("FAQPage");
@@ -92,8 +92,10 @@ describe("contenido", () => {
     for (const e of todos) expect(() => path(e.clave, "es"), e.clave).not.toThrow();
   });
 
-  it("Cómo trabajamos enlaza a las dos páginas", () => {
-    expect(enlaces(ENLACES_SERVICIOS.comoTrabajamos).map((e) => e.clave)).toEqual(["softwareAMedida", "automatizacionIa"]);
+  it("la home y Cómo trabajamos enlazan a las dos páginas", () => {
+    for (const frase of Object.values(ENLACES_SERVICIOS)) {
+      expect(enlaces(frase).map((e) => e.clave)).toEqual(["softwareAMedida", "automatizacionIa"]);
+    }
   });
 
   it("Producto para tu equipo y Producto para tus clientes enlazan a Software a medida; IA en el producto, a Automatización", () => {

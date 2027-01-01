@@ -3,7 +3,6 @@ import Link from "next/link";
 import PrimaryButton from "@/app/components/PrimaryButton";
 import { path } from "@/app/lib/routes.mjs";
 import { CANAL } from "@/app/lib/layout";
-import { CALCULADORA } from "@/app/lib/calculadoraErp";
 
 // Bloques de las páginas de servicio de campaña (Software a medida y
 // Automatización de procesos con IA). La tipografía sale de docs/guia-de-estilo.md. Componentes
@@ -91,69 +90,28 @@ export function Tarjetas({ bloques }) {
 }
 
 /**
- * Textos y enlaces internos seguidos. `partes`: textos y
- * { clave, texto, ancla? } con una clave de routes.mjs, o { href, texto } para
- * un artículo del blog. Sin target ni rel: son enlaces internos.
+ * Una frase con enlaces internos, en gris pequeño como los «ver también» de
+ * las páginas de situación. `partes`: textos y { clave, texto, ancla? } con
+ * una clave de routes.mjs. Sin target ni rel: son enlaces internos.
  */
-function conEnlaces(partes, placement, enlace) {
-  return partes.map((p, i) =>
-    typeof p === "string" ? (
-      p
-    ) : (
-      <Link
-        key={i}
-        href={p.href ?? `${path(p.clave, "es")}${p.ancla ? `#${p.ancla}` : ""}`}
-        data-track="cta_click"
-        data-track-placement={`${placement}_${p.clave ?? "blog"}`}
-        className={`${enlace} underline hover:text-red-500`}
-      >
-        {p.texto}
-      </Link>
-    ),
-  );
-}
-
-/** Párrafos de texto corrido: cada uno, un texto o partes con enlaces. */
-export function Parrafos({ parrafos, placement, className = "" }) {
-  return (
-    <div className={`flex flex-col gap-6 ${className}`}>
-      {parrafos.map((p, i) => (
-        <p key={i} className="t-texto text-gray-300">
-          {conEnlaces([p].flat(), placement, "text-white")}
-        </p>
-      ))}
-    </div>
-  );
-}
-
-/** Título de un apartado dentro de una sección sobre negro. */
-export function Apartado({ titulo, children }) {
-  return (
-    <div className="mt-10">
-      <h3 className="t-h3 text-white mb-6 max-w-4xl text-balance">{titulo}</h3>
-      {children}
-    </div>
-  );
-}
-
-/**
- * Los supuestos de la calculadora, leídos de ella: si cambian allí, cambian
- * aquí. `claves`: las de CALCULADORA.supuestos que se enseñan.
- */
-export function SupuestosCalculadora({ claves }) {
-  const linea = (clave) => {
-    const { etiqueta, valor, unidad, explicacion } = CALCULADORA.supuestos[clave];
-    const cifra = String(valor).replace(".", ",");
-    return `${etiqueta}: ${cifra} ${unidad}. ${explicacion}`;
-  };
-  return <Puntos puntos={claves.map(linea)} />;
-}
-
-/** Una frase con enlaces, en gris pequeño como los «ver también». */
 export function FraseConEnlaces({ partes, placement, className = "text-gray-400", enlace = "text-white" }) {
   return (
     <p className={`t-pequeno ${className}`}>
-      {conEnlaces(partes, placement, enlace)}
+      {partes.map((p, i) =>
+        typeof p === "string" ? (
+          p
+        ) : (
+          <Link
+            key={i}
+            href={`${path(p.clave, "es")}${p.ancla ? `#${p.ancla}` : ""}`}
+            data-track="cta_click"
+            data-track-placement={`${placement}_${p.clave}`}
+            className={`${enlace} underline hover:text-red-500`}
+          >
+            {p.texto}
+          </Link>
+        ),
+      )}
     </p>
   );
 }

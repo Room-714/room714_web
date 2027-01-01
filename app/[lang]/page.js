@@ -2,7 +2,8 @@
 import { getDictionary } from "@/app/dictionaries";
 import Image from "next/image";
 import Link from "next/link";
-import { SERVICIOS } from "@/app/data/servicios";
+import { FraseConEnlaces } from "@/app/components/servicio/Bloques";
+import { ENLACES_SERVICIOS } from "@/app/data/enlacesServicios";
 import { Phone } from "lucide-react";
 import ServiceCard from "@/app/components/ServiceCard";
 import PrimaryButton from "@/app/components/PrimaryButton";
@@ -17,7 +18,6 @@ import { buildAlternates, samePath } from "@/app/lib/seo/urls";
 import {
   AIRE_TRAS_BOTON,
   CANAL,
-  TARJETA_ENLACE,
   TARJETA_ROJA,
 } from "@/app/lib/layout";
 
@@ -220,28 +220,16 @@ export default async function Home({ params }) {
             ))}
           </div>
 
-          {/* Las páginas de venta, que solo existen en castellano. El enlace
-              es el título; su `after` lo extiende a toda la tarjeta. */}
+          {/* Enlaces de texto a las páginas de servicio, que solo existen
+              en castellano. */}
           {lang === "es" && (
-            <div className="mb-20">
-              <h2 className="t-h2 text-red-500 mb-8">Servicios</h2>
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
-                {SERVICIOS.map((s) => (
-                  <div key={s.clave} className={`${TARJETA_ENLACE} relative p-6 lg:p-10`}>
-                    <h3 className="t-h3 text-black mb-4">
-                      <Link
-                        href={path(s.clave, "es")}
-                        data-track="cta_click"
-                        data-track-placement={`home_servicios_${s.clave}`}
-                        className="underline hover:text-red-500 transition-colors after:absolute after:inset-0"
-                      >
-                        {s.enlace}
-                      </Link>
-                    </h3>
-                    <p className="t-texto text-gray-900">{s.frase}</p>
-                  </div>
-                ))}
-              </div>
+            <div className="-mt-12 mb-20">
+              <FraseConEnlaces
+                partes={ENLACES_SERVICIOS.home}
+                placement="home_servicios"
+                className="text-gray-700"
+                enlace="text-black"
+              />
             </div>
           )}
 

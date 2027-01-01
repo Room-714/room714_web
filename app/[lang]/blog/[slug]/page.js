@@ -24,8 +24,6 @@ import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { CANAL } from "@/app/lib/layout";
 import { normalizarEnlaces } from "@/app/lib/enlacesContenido";
-import { enlazarPaginasDeVenta, paginaAfin } from "@/app/lib/enlacesDeVenta";
-import CierreArticulo from "@/app/components/CierreArticulo";
 
 async function maybeRedirect(rawSlug, lang) {
   // Igual que en getPostBySlug: el param llega percent-encoded.
@@ -287,14 +285,8 @@ export default async function PostPage({ params }) {
           className="prose prose-red max-w-none t-texto text-black"
           // target y rel según el href: los posts guardados desde el editor
           // llevan nofollow y pestaña nueva también en los enlaces internos.
-          // En castellano, además, los enlaces automáticos a las páginas de
-          // venta (en inglés no existen).
-          dangerouslySetInnerHTML={{
-            __html: normalizarEnlaces(lang === "es" ? enlazarPaginasDeVenta(content) : content),
-          }}
+          dangerouslySetInnerHTML={{ __html: normalizarEnlaces(content) }}
         />
-
-        {lang === "es" && <CierreArticulo clave={paginaAfin({ title, content })} />}
 
         <ShareButton title={title} lang={lang} dict={dict.blog} />
       </article>

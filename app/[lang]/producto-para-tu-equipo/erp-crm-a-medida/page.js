@@ -7,11 +7,10 @@ import PrimaryButton from "@/app/components/PrimaryButton";
 import CalculadoraErp from "@/app/components/erpCrm/CalculadoraErp";
 import FormularioRevision from "@/app/components/erpCrm/FormularioRevision";
 import { CafeHumeante, RelojArena, RobotAgentico } from "@/app/components/erpCrm/Dibujos";
-import { Faq, Parrafos, Puntos, Seccion } from "@/app/components/servicio/Bloques";
 import { getDictionary } from "@/app/dictionaries";
 import { SITE_URL } from "@/app/lib/seo/urls";
 import { socialMeta } from "@/app/lib/seo/social";
-import { faqSchema, jsonLdGraph, serviceSchema } from "@/app/lib/seo/schema";
+import { jsonLdGraph, serviceSchema } from "@/app/lib/seo/schema";
 import { path } from "@/app/lib/routes.mjs";
 import { CANAL } from "@/app/lib/layout";
 import { ANCLAS, ERP_CRM as T, ORIGEN_ERP_CRM } from "@/app/data/erpCrmAMedida";
@@ -23,21 +22,20 @@ import { ANCLAS, ERP_CRM as T, ORIGEN_ERP_CRM } from "@/app/data/erpCrmAMedida";
 // para tu equipo, que la enlaza; el BreadcrumbList (Inicio › Producto para tu
 // equipo › ERP y CRM a medida) lo emite el layout.
 //
-// Hero → el problema → por qué ahora → vídeo → calculadora → ERP a medida → CRM a
-// medida → por dónde empezar → cómo trabajamos → honestidad → FAQ → formulario. Tipografías, tarjetas y botones son los de
+// Hero → el problema → por qué ahora → vídeo → calculadora → cómo trabajamos →
+// honestidad → FAQ → formulario. Tipografías, tarjetas y botones son los de
 // las páginas de servicio y la landing de IA en tu empresa.
 
 const CLAVE = "erpCrm";
 const URL_PAGINA = `${SITE_URL}${path(CLAVE, "es")}`;
 
-/** Texto, lista y cierre: cuándo compensa cada herramienta y por dónde empezar. */
-function Apoyo({ textos, placement }) {
+
+function Seccion({ id, titulo, children, className = "" }) {
   return (
-    <Seccion titulo={textos.titulo}>
-      <Parrafos parrafos={textos.parrafos} className="mb-8" />
-      <Puntos puntos={textos.puntos} />
-      <Parrafos parrafos={textos.cierre} placement={placement} className="mt-8" />
-    </Seccion>
+    <section id={id} className={`mb-16 lg:mb-24 scroll-mt-20 ${className}`}>
+      <h2 className="t-h2 text-white mb-8 max-w-4xl text-balance">{titulo}</h2>
+      {children}
+    </section>
   );
 }
 
@@ -75,7 +73,6 @@ export default async function ErpCrmAMedidaPage({ params }) {
       url: URL_PAGINA,
       description: T.seo.description,
     }),
-    faqSchema({ url: URL_PAGINA, items: T.faq.items }),
   );
 
   return (
@@ -162,11 +159,6 @@ export default async function ErpCrmAMedidaPage({ params }) {
           <CalculadoraErp />
         </Seccion>
 
-        {/* Cuándo compensa cada una, con enlaces a las otras dos páginas de venta */}
-        <Apoyo textos={T.erp} placement="erp_crm_erp" />
-        <Apoyo textos={T.crm} placement="erp_crm_crm" />
-        <Apoyo textos={T.porDondeEmpezar} />
-
         {/* e) Cómo trabajamos: los pasos numerados de las páginas de servicio */}
         <Seccion titulo={T.comoTrabajamos.titulo}>
           <ol className="flex flex-col gap-6">
@@ -209,9 +201,24 @@ export default async function ErpCrmAMedidaPage({ params }) {
           </div>
         </section>
 
-        {/* g) Preguntas frecuentes (FAQPage en el JSON-LD de arriba) */}
+        {/* g) Preguntas frecuentes, desplegables */}
         <Seccion titulo={T.faq.titulo}>
-          <Faq items={T.faq.items} />
+          <div className="border-t border-white/20 max-w-4xl">
+            {T.faq.items.map(({ q, a }) => (
+              <details key={q} className="group border-b border-white/20 py-5">
+                <summary className="flex justify-between items-center gap-6 cursor-pointer list-none t-h4 text-white hover:text-red-500">
+                  {q}
+                  <span
+                    className="t-numero text-red-500 transition-transform group-open:rotate-45"
+                    aria-hidden="true"
+                  >
+                    +
+                  </span>
+                </summary>
+                <p className="t-texto text-gray-300 mt-4">{a}</p>
+              </details>
+            ))}
+          </div>
         </Seccion>
       </main>
 

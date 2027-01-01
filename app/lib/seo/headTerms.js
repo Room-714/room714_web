@@ -13,7 +13,6 @@
 
 import { aboutHref, pillarHref } from "./clusters.js";
 import { path } from "../routes.mjs";
-import { paginaDeVenta } from "./compra.js";
 
 export const HEAD_TERMS = [
   {
@@ -134,16 +133,6 @@ export function headTermsIn(texto) {
   return HEAD_TERMS.filter((t) => encontrados.has(t.es));
 }
 
-/**
- * Los términos (en castellano) que un tema de la cola de compra puede usar en
- * slug, título, metaTitle y cuerpo: los de su página de venta, a la que el post
- * enlaza. Vacío con cualquier otra búsqueda.
- */
-export function terminosPermitidos(targetQuery) {
-  const venta = paginaDeVenta(targetQuery);
-  return new Set(venta ? HEAD_TERMS.filter((t) => t.owner.es === venta.href).map((t) => t.es) : []);
-}
-
 // Los términos cuya dueña es el propio post: el post de fases puede llevar
 // "desarrollo de producto digital" en el título porque es su dueño.
 function propios(lang, slugsPropios = {}) {
@@ -158,12 +147,11 @@ function propios(lang, slugsPropios = {}) {
  * - un término repetido en el cuerpo más de MAX_MENCIONES_CUERPO veces.
  * Cada problema: { lang, campo, termino, veces?, detalle }. Vacío si cumple.
  * `slugsPropios`: los slugs actuales del post, si ya existe.
- * `permitidos`: los de terminosPermitidos, si el tema es de la cola de compra.
  */
-export function problemasHeadTerms(data, { slugsPropios, permitidos = [] } = {}) {
+export function problemasHeadTerms(data, { slugsPropios } = {}) {
   const problemas = [];
   for (const lang of ["es", "en"]) {
-    const exentos = new Set([...propios(lang, slugsPropios), ...permitidos]);
+    const exentos = propios(lang, slugsPropios);
     for (const campo of [`slug_${lang}`, `title_${lang}`, `meta_title_${lang}`, `target_query_${lang}`]) {
       if (!data[campo]) continue;
       for (const es of contarMenciones(data[campo], lang).keys()) {

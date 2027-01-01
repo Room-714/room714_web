@@ -39,7 +39,7 @@ El script propone los términos que aún no cubre el blog, ordenados por convers
 
 1. Elegir **entre 4 y 6** propuestas. Se publican unas 8 o 9 entradas al mes: así queda hueco para los otros dos clusters.
 2. Escribirlas como preguntas de comprador ("migrar de Sage" → "cómo migrar de Sage a otro programa sin parar la empresa") y añadirlas a `BUSQUEDAS_DE_COMPRA` (`app/lib/seo/compra.js`) con su página de venta. Primero, las que hayan traído conversiones.
-3. Actualizar la lista en `compra.test.js` y lanzar los tests: avisan si una búsqueda se repite o lleva un término que no es de la página a la que enlaza.
+3. Lanzar los tests: avisan si una búsqueda se repite o pertenece a una página.
 4. Subir el cambio en una PR.
 
 Los términos descartados por ser "de una página de venta" también sirven: si uno trae muchos clics y la página no lo menciona, se añade a la página, no al blog.

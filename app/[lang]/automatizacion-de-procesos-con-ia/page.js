@@ -9,7 +9,6 @@ import {
   CierreConFormulario,
   Faq,
   FraseConEnlaces,
-  Parrafos,
   Pasos,
   Puntos,
   Seccion,
@@ -32,9 +31,8 @@ import { AUTOMATIZACION_IA as T, ORIGEN_AUTOMATIZACION } from "@/app/data/automa
 // en routes.mjs) y aquí cualquier otro idioma es un 404. El BreadcrumbList
 // lo emite el layout.
 //
-// Hero → problema → qué hacemos → qué es un agente → vídeo → qué procesos → IA o
-// RPA → cómo trabajamos → por qué Room 714 → cuánto cuesta → casos → FAQ →
-// formulario. Sin calculadora: enlaza a la de Software a
+// Hero → problema → qué hacemos → vídeo → ejemplos → cómo trabajamos → por qué Room
+// 714 → casos → FAQ → formulario. Sin calculadora: enlaza a la de Software a
 // medida. Mismas clases que la landing de ERP y CRM a medida.
 
 const CLAVE = "automatizacionIa";
@@ -136,13 +134,6 @@ export default async function AutomatizacionIaPage({ params }) {
           <RobotAgentico className="w-52 md:w-full max-w-xs mx-auto" />
         </section>
 
-        {/* Qué es un agente de IA */}
-        <Seccion titulo={T.agente.titulo}>
-          <Parrafos parrafos={T.agente.parrafos} className="mb-8" />
-          <Puntos puntos={T.agente.puntos} />
-          <Parrafos parrafos={T.agente.cierre} className="mt-8" />
-        </Seccion>
-
         {/* El vídeo de presentación, con el botón al formulario debajo */}
         <section className="mb-16 lg:mb-24">
           <BloqueVideo anclaRevision={ANCLAS.revision} placement={`${PLACEMENT}_video_revision`} />
@@ -150,18 +141,10 @@ export default async function AutomatizacionIaPage({ params }) {
 
         {/* 3. Ejemplos de procesos, genéricos */}
         <Seccion id={ANCLA_EJEMPLOS} titulo={T.ejemplos.titulo}>
-          <Parrafos parrafos={T.ejemplos.parrafos} className="mb-10" />
           <Tarjetas bloques={T.ejemplos.bloques} />
           <p className="t-pequeno text-gray-400 mt-8">
             {T.ejemplos.nota}
           </p>
-        </Seccion>
-
-        {/* IA o RPA */}
-        <Seccion titulo={T.rpa.titulo}>
-          <Parrafos parrafos={T.rpa.parrafos} className="mb-10" />
-          <Tarjetas bloques={T.rpa.bloques} />
-          <Parrafos parrafos={T.rpa.cierre} className="mt-10" />
         </Seccion>
 
         {/* 4. Cómo trabajamos */}
@@ -179,13 +162,6 @@ export default async function AutomatizacionIaPage({ params }) {
           <div className="mt-8">
             <FraseConEnlaces partes={T.verTambien} placement={`${PLACEMENT}_ver_tambien`} />
           </div>
-        </Seccion>
-
-        {/* Cuánto cuesta: de qué depende, sin cifras */}
-        <Seccion titulo={T.coste.titulo}>
-          <Parrafos parrafos={T.coste.parrafos} className="mb-8" />
-          <Puntos puntos={T.coste.factores} />
-          <Parrafos parrafos={T.coste.cierre} placement={`${PLACEMENT}_coste`} className="mt-8" />
         </Seccion>
 
         {/* 6. Casos anónimos */}
