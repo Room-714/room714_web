@@ -5,6 +5,7 @@ import { notifyUrlUpdated, buildPostUrls } from "@/app/lib/seo/indexingApi";
 // imposible servir keyLocation con scope global. Reactivar con import +
 // llamada cuando se resuelva.
 // import { notifyIndexNow } from "@/app/lib/seo/indexNow";
+import { crearEncargos } from "@/app/lib/reels/reels";
 import { NextResponse } from "next/server";
 
 // Mapeo: hora Madrid → source que se publica en ese tick
@@ -63,6 +64,16 @@ export async function GET(request) {
     });
 
     const results = [];
+
+    // Encargo de reel de cada post con versión española. Un fallo aquí no puede
+    // parar la publicación ni el aviso a Google.
+    try {
+      const creados = await crearEncargos(postsToProcess);
+      results.push(`Encargos de reel creados: ${creados}`);
+    } catch (err) {
+      console.error("No se pudieron crear los encargos de reel:", err.message);
+      results.push(`Encargos de reel ERR: ${err.message}`);
+    }
 
     for (const post of postsToProcess) {
       const esData =

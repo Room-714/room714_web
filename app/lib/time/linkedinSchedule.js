@@ -1,7 +1,7 @@
 // Tomas de LinkedIn de un artículo del blog.
 //
 // Desde noviembre de 2026 (publicación automática, sin aprobaciones) el blog
-// publica lunes y jueves a las 07:30 de Madrid, y cada artículo lleva UNA toma:
+// publica lunes y miércoles a las 07:30 de Madrid, y cada artículo lleva UNA toma:
 // el texto para la página de empresa. No sale a su hora: el viernes a las 08:30
 // el cron publish-linkedin elige el mejor artículo de la semana y publica su
 // toma (app/lib/linkedin/autopost.js). scheduledFor queda como referencia (ese
@@ -11,17 +11,17 @@
 // momento de publicar (app/lib/linkedin/perfilPersonal.js). Por eso tampoco
 // hay acciones cruzadas (recompartir, comentar): nada pide trabajo manual.
 //
-// Sumar milisegundos es seguro: de lunes o jueves a viernes no se cruza
+// Sumar milisegundos es seguro: de lunes o miércoles a viernes no se cruza
 // ningún domingo de cambio de hora.
 import { getMadridWeekday } from "./madrid";
 
 const MIN_MS = 60 * 1000;
 
 // offsetMin: minutos desde la publicación del artículo (07:30) hasta el viernes
-// a las 08:30. 5820 = 4 días y 1 hora; 1500 = 1 día y 1 hora.
+// a las 08:30. 5820 = 4 días y 1 hora; 2940 = 2 días y 1 hora.
 const TAKE_PLAN = {
   Mon: [{ offsetMin: 5820, jitter: { min: 0, max: 0 }, canal: "empresa", cross: null }],
-  Thu: [{ offsetMin: 1500, jitter: { min: 0, max: 0 }, canal: "empresa", cross: null }],
+  Wed: [{ offsetMin: 2940, jitter: { min: 0, max: 0 }, canal: "empresa", cross: null }],
 };
 
 // Si un artículo cae en un día no previsto (recuperación manual, cambio de

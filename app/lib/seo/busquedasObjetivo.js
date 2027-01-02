@@ -2,7 +2,7 @@
 // prioridad, y la regla que decide qué cluster y qué búsqueda toca a cada post.
 //
 // Lo usa el orquestador del generador (app/lib/ai/orchestrator.js): el cron de
-// lunes y jueves toma el cluster que lleva más tiempo sin post (clusterQueToca)
+// lunes y miércoles toma el cluster que lleva más tiempo sin post (clusterQueToca)
 // y, dentro de él, la primera búsqueda que ningún título publicado cubre todavía. Si no queda ninguna, el
 // generador vuelve a su comportamiento anterior y el correo lo avisa.
 //
@@ -21,7 +21,7 @@ import { headTermsIn } from "./headTerms.js";
  * José el 2026-12-02 aunque cinco contienen búsquedas reservadas a páginas:
  * para ellos (y solo para ellos) el generador admite esas palabras en el
  * título y el metaTitle. Van al principio de la cola de su cluster, en este
- * orden. Cuál sale cada lunes o jueves lo sigue decidiendo clusterQueToca.
+ * orden. Cuál sale cada lunes o miércoles lo sigue decidiendo clusterQueToca.
  */
 export const TEMAS_APROBADOS_DIC_2026 = [
   { cluster: "C2", tema: "Qué hace una empresa de producto digital (y cuándo contratar una)" },

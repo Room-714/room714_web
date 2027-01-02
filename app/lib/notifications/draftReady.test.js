@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildSeoSection } from "./draftReady";
+import { buildSeoSection, tieneAvisos } from "./draftReady";
 
 const base = {
   cluster: "C1",
@@ -10,6 +10,20 @@ const base = {
   clusterDelDia: "C1",
   sinEnlaceCluster: [],
 };
+
+describe("tieneAvisos", () => {
+  it("un post sin problemas no manda correo", () => {
+    expect(tieneAvisos(base)).toBe(false);
+    expect(tieneAvisos({ ...base, borradorPorTerminos: null })).toBe(false);
+    expect(tieneAvisos(null)).toBe(false);
+  });
+
+  it("borrador, lista agotada o enlace ausente sí lo mandan", () => {
+    expect(tieneAvisos({ ...base, borradorPorTerminos: ["x"] })).toBe(true);
+    expect(tieneAvisos({ ...base, sinBusquedas: true })).toBe(true);
+    expect(tieneAvisos({ ...base, sinEnlaceCluster: ["es"] })).toBe(true);
+  });
+});
 
 describe("buildSeoSection", () => {
   it("muestra el cluster y la búsqueda objetivo con su posición en la lista", () => {

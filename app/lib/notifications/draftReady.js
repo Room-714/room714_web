@@ -39,6 +39,13 @@ export function buildSeoSection(seo) {
   ${avisos.map((a) => `<p style="${AVISO}">⚠ ${a}</p>`).join("\n  ")}`;
 }
 
+/** ¿Hay algo que revisar en el post? Sin avisos no se manda el correo. */
+export function tieneAvisos(seo) {
+  return Boolean(
+    seo?.borradorPorTerminos?.length || seo?.sinBusquedas || seo?.sinEnlaceCluster?.length,
+  );
+}
+
 export async function sendDraftReadyEmail({
   post,
   translationEs,
@@ -72,7 +79,7 @@ export async function sendDraftReadyEmail({
       to: [to],
       subject: seo?.borradorPorTerminos?.length
         ? `Post de hoy en BORRADOR (revisar): ${translationEs.title}`
-        : `Post de hoy listo: ${translationEs.title}`,
+        : `Post de hoy con avisos: ${translationEs.title}`,
       html: `
 <div style="font-family: sans-serif; color: #333; max-width: 640px;">
   <h2 style="border-bottom: 1px solid #eee; padding-bottom: 10px;">Post generado y programado</h2>

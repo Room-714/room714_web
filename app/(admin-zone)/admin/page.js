@@ -15,6 +15,7 @@ import LinkedInPanel from "./components/LinkedInPanel";
 import { CLUSTERS, clusterOfContent } from "@/app/lib/seo/clusters";
 import { describirProblemas, problemasDeTraducciones } from "@/app/lib/seo/headTerms";
 import { pedirGeneracion } from "./generacionIa";
+import { ETIQUETA_REEL } from "@/app/lib/reels/estados";
 
 // Marca de LinkedIn en el listado. SOLO_WEB no lleva marca: es lo normal.
 const MARCA_LINKEDIN = {
@@ -370,10 +371,10 @@ Desaparecerá del blog, del sitemap, de los relacionados y de los enlaces intern
     // publicados no se tocan.
     const problemasTerminos = isLivePost(post) ? [] : problemasDeTraducciones(post.translations);
     return (
+      <div key={post.id} className="mb-1">
       <button
-        key={post.id}
         onClick={() => handleEdit(post)}
-        className={`w-full text-left p-4 rounded-2xl mb-1 transition-all ${
+        className={`w-full text-left p-4 rounded-2xl transition-all ${
           formData.id === post.id
             ? "bg-gray-200 text-black"
             : "hover:bg-gray-100"
@@ -413,6 +414,16 @@ Desaparecerá del blog, del sitemap, de los relacionados y de los enlaces intern
           </span>
         )}
       </button>
+      {/* Fuera del botón: un enlace no puede ir dentro de otro control. */}
+      {post.reel && (
+        <Link
+          href={`/admin/reels/${post.reel.id}`}
+          className={`mx-4 mb-2 inline-flex items-center min-h-11 lg:min-h-8 px-3 rounded-xl border text-xs font-bold hover:underline ${ETIQUETA_REEL[post.reel.estado].clase}`}
+        >
+          Reel: {ETIQUETA_REEL[post.reel.estado].texto} →
+        </Link>
+      )}
+      </div>
     );
   };
 

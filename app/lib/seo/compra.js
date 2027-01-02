@@ -1,7 +1,7 @@
 // Cola de compra: lo que busca en España quien está a punto de contratar
 // (cuánto cuesta, cuándo cambiar de ERP, qué automatizar primero). Desde
 // enero de 2027 va por delante de la rotación de clusters de busquedasObjetivo.js:
-// mientras quede alguna sin cubrir, el post del lunes o del jueves sale de aquí.
+// mientras quede alguna sin cubrir, el post del lunes o del miércoles sale de aquí.
 //
 // Cada búsqueda lleva la página de venta (SOLO_ES, routes.mjs) a la que el post
 // enlaza en castellano, además de los enlaces de siempre. En inglés no existe
