@@ -4,6 +4,8 @@ const sesion = vi.hoisted(() => ({ valor: null }));
 vi.mock("next-auth/next", () => ({ getServerSession: async () => sesion.valor }));
 vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
 vi.mock("@/app/lib/authOptions", () => ({ authOptions: {} }));
+const avisoFallido = vi.hoisted(() => vi.fn());
+vi.mock("@/app/lib/notifications/correosReel", () => ({ sendReelFallidoEmail: avisoFallido }));
 vi.mock("@/app/lib/reels/reels", () => ({
   ErrorReel: class extends Error {},
   idReel: Number,
@@ -31,4 +33,15 @@ it("con sesión ejecuta la acción", async () => {
   sesion.valor = { user: { name: "Admin" } };
   expect(await rechazarReel(1, "Más corto")).toEqual({ success: true });
   expect(reels.rechazar).toHaveBeenCalledWith(1, "Más corto");
+});
+
+it("avisa por correo solo si la aprobación deja el reel fallido", async () => {
+  sesion.valor = { user: { name: "Admin" } };
+  reels.aprobar.mockRejectedValueOnce(new reels.ErrorReel("rechazado por Make"));
+  await aprobarReel(1);
+  expect(avisoFallido).not.toHaveBeenCalled();
+  const err = Object.assign(new reels.ErrorReel("sin confirmar"), { fallido: { id: 1, motivo: "sin confirmar" } });
+  reels.aprobar.mockRejectedValueOnce(err);
+  expect(await aprobarReel(1)).toEqual({ success: false, error: "sin confirmar" });
+  expect(avisoFallido).toHaveBeenCalledWith(err.fallido);
 });

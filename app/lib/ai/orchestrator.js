@@ -492,7 +492,7 @@ export async function generateDraftForToday({
 
   let emailResult = { skipped: true };
   // Un post sin problemas no manda correo: el aviso que llega es el del reel,
-  // cuando está listo para revisar (app/lib/notifications/reelListo.js).
+  // cuando está listo para revisar (app/lib/notifications/correosReel.js).
   if (sendEmail && tieneAvisos(seoCorreo)) {
     emailResult = await sendDraftReadyEmail({
       post,

@@ -3,6 +3,7 @@
 import { getServerSession } from "next-auth/next";
 import { revalidatePath } from "next/cache";
 import { authOptions } from "@/app/lib/authOptions";
+import { sendReelFallidoEmail } from "@/app/lib/notifications/correosReel";
 import { ErrorReel, aprobar, idReel, rechazar, reintentar } from "@/app/lib/reels/reels";
 
 // Las server actions se pueden invocar por POST desde cualquier ruta: la
@@ -15,6 +16,7 @@ async function ejecutar(id, accion) {
     await accion(idReel(id));
     return { success: true };
   } catch (err) {
+    if (err.fallido) await sendReelFallidoEmail(err.fallido);
     if (err instanceof ErrorReel) return { success: false, error: err.message };
     console.error("Error en la acción del reel:", err);
     return { success: false, error: "No se pudo completar. Recarga para ver el estado actual." };

@@ -115,7 +115,7 @@ export async function registrarDelWorker(id, body) {
     const motivo = texto(body.motivo).slice(0, MAX_NOTA);
     if (!motivo) throw new ErrorReel("Falta motivo");
     await cambiar(id, "PENDIENTE", { estado: "FALLIDO", motivo });
-    return { reel: { ...reel, estado: "FALLIDO", motivo }, avisar: false };
+    return { reel: { ...reel, estado: "FALLIDO", motivo }, avisar: true };
   }
 
   const videoUrl = texto(body.video_url);
@@ -132,6 +132,13 @@ export async function registrarDelWorker(id, body) {
   const data = { estado: "PARA_REVISAR", videoUrl, caption, tituloReel, motivo: null };
   await cambiar(id, "PENDIENTE", data);
   return { reel: { ...reel, ...data }, avisar: true };
+}
+
+// El reel se queda FALLIDO: se adjunta para que el panel mande el aviso.
+function sinConfirmar(reel) {
+  const err = new ErrorReel(SIN_CONFIRMAR, 502);
+  err.fallido = { ...reel, estado: "FALLIDO", motivo: SIN_CONFIRMAR };
+  return err;
 }
 
 /** «Aprobar»: manda el reel a la cola de Make y lo deja ENCOLADO. */
@@ -158,7 +165,7 @@ export async function aprobar(id, fetchImpl = fetch) {
       signal: AbortSignal.timeout(TIMEOUT_MAKE_MS),
     });
   } catch {
-    throw new ErrorReel(SIN_CONFIRMAR, 502);
+    throw sinConfirmar(reel);
   }
 
   if (res.status >= 400 && res.status < 500) {
@@ -166,7 +173,7 @@ export async function aprobar(id, fetchImpl = fetch) {
     await cambiar(id, "FALLIDO", { estado: "PARA_REVISAR", motivo: null });
     throw new ErrorReel(`Make ha rechazado el envío (${res.status}). El reel no se ha encolado.`, 502);
   }
-  if (!res.ok) throw new ErrorReel(SIN_CONFIRMAR, 502);
+  if (!res.ok) throw sinConfirmar(reel);
 
   await cambiar(id, "FALLIDO", { estado: "ENCOLADO", motivo: null, encoladoAt: new Date() });
 }
