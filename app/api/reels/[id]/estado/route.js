@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { ErrorReel, idReel, registrarDelWorker, workerAutorizado } from "@/app/lib/reels/reels";
-import { sendReelListoEmail } from "@/app/lib/notifications/reelListo";
+import { sendReelFallidoEmail, sendReelListoEmail } from "@/app/lib/notifications/correosReel";
 
 export const maxDuration = 30;
 
@@ -10,7 +10,8 @@ export async function POST(request, { params }) {
     const { id } = await params;
     const body = await request.json().catch(() => null);
     const { reel, avisar } = await registrarDelWorker(idReel(id), body);
-    const correo = avisar ? await sendReelListoEmail(reel) : null;
+    const enviar = reel.estado === "FALLIDO" ? sendReelFallidoEmail : sendReelListoEmail;
+    const correo = avisar ? await enviar(reel) : null;
     return NextResponse.json({
       ok: true,
       id: reel.id,
