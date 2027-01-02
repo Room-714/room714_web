@@ -24,7 +24,7 @@ import { generateLinkedInTakes, generatePostDraft } from "./generator";
 import { backlinkOldPosts } from "./backlinker";
 import { slugify } from "@/app/lib/slug";
 import { computeOutboundLinksForPost } from "./internalLinker";
-import { sendDraftReadyEmail } from "@/app/lib/notifications/draftReady";
+import { sendDraftReadyEmail, tieneAvisos } from "@/app/lib/notifications/draftReady";
 import {
   BUSQUEDAS_OBJETIVO,
   CATEGORIA_DEL_CLUSTER,
@@ -201,7 +201,7 @@ export async function generateDraftForToday({
   // Dos formas de acabar sin tomas y en silencio: que el cron llegue tarde y
   // nextMadridSlot salte al siguiente día laborable, o que se genere a mano
   // (p. ej. desde /api/admin/generate-draft) en un día que sí es laborable
-  // pero no tiene plan de tomas (martes, miércoles, viernes). En los dos casos
+  // pero no tiene plan de tomas (martes, jueves, viernes). En los dos casos
   // generate-linkedin no recogerá el artículo esa semana. No lo impedimos
   // —publicar sin tomas es preferible a no publicar— pero que quede en el log.
   if (!PLANNED_WEEKDAYS.includes(getMadridWeekday(publishDate))) {
@@ -491,7 +491,9 @@ export async function generateDraftForToday({
   };
 
   let emailResult = { skipped: true };
-  if (sendEmail) {
+  // Un post sin problemas no manda correo: el aviso que llega es el del reel,
+  // cuando está listo para revisar (app/lib/notifications/reelListo.js).
+  if (sendEmail && tieneAvisos(seoCorreo)) {
     emailResult = await sendDraftReadyEmail({
       post,
       translationEs,
@@ -534,7 +536,7 @@ export async function generateDraftForToday({
 }
 
 /* ─── Tomas de LinkedIn del artículo de hoy ──────────────────────────────────
- * Corre a las 08:30 de lunes y jueves, después de la ventana de revisión
+ * Corre a las 08:30 de lunes y miércoles, después de la ventana de revisión
  * manual (08:00-08:30). Lee el artículo tal y como haya quedado en base de
  * datos: si se editó, las tomas salen del texto editado; si no se tocó, del
  * generado. Nada bloquea.

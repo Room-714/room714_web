@@ -51,6 +51,38 @@ model Post {
   translations     PostTranslation[]
   linkedinVariants LinkedInVariant[]
   linkedinEnvios   LinkedInEnvio[]
+  reel             Reel?
+}
+
+// Reels de Instagram y YouTube que salen de los posts en español, uno por post.
+// El encargo lo crea /api/cron/publish; el vídeo lo produce un worker externo
+// por /api/reels; la aprobación se da en /admin/reels/[id] y publica Make.
+// Ver app/lib/reels/reels.js.
+enum ReelEstado {
+  PENDIENTE
+  PARA_REVISAR
+  ENCOLADO
+  FALLIDO
+}
+
+model Reel {
+  id          Int        @id @default(autoincrement())
+  postId      Int?       @unique
+  slug        String // copia: el registro sobrevive al borrado del post
+  titulo      String // título del post
+  estado      ReelEstado @default(PENDIENTE)
+  videoUrl    String?
+  caption     String?    @db.Text
+  tituloReel  String? // título con el que se publica; null = el del post
+  notaRechazo String?    @db.Text // lo que hay que cambiar; la lee el worker
+  motivo      String?    @db.Text // por qué está FALLIDO
+  encoladoAt  DateTime?
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  post Post? @relation(fields: [postId], references: [id], onDelete: SetNull)
+
+  @@index([estado, createdAt])
 }
 
 // Publicaciones automáticas en LinkedIn (página de empresa y perfil de José),

@@ -29,7 +29,10 @@ function slugify(text) {
 export async function getPostsList() {
   try {
     const posts = await prisma.post.findMany({
-      include: { translations: true },
+      include: {
+        translations: true,
+        reel: { select: { id: true, estado: true } },
+      },
       orderBy: { date: "desc" },
     });
     return { success: true, posts };

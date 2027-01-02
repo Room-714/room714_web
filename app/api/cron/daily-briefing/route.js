@@ -19,7 +19,7 @@ const SITE = "https://www.room714.com";
 // 2026 no pide acciones manuales (LinkedIn se publica solo).
 //
 // A las 08:50: después del cron `generate-linkedin` de las 08:30 (lunes y
-// jueves), para poder avisar si el artículo se quedó sin toma.
+// miércoles), para poder avisar si el artículo se quedó sin toma.
 //
 // Vercel programa en UTC, así que hay dos entradas en vercel.json (una por cada
 // horario estacional) y aquí se descarta la que no toca. Eso resuelve de paso
@@ -69,7 +69,7 @@ export async function GET(request) {
     const { tasks, incidents } = buildDailyTasks({
       blogPost,
       siteUrl,
-      // Hoy tocaba artículo (lunes o jueves) y no lo hay: la generación de
+      // Hoy tocaba artículo (lunes o miércoles) y no lo hay: la generación de
       // las 06:00 falló y los crones de Vercel no reintentan. Sin esto el
       // hueco de la semana se descubre cuando no llegan las publicaciones.
       expectsArticle: PLANNED_WEEKDAYS.includes(getMadridWeekday(now)),
